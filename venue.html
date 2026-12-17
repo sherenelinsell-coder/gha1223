@@ -80,13 +80,24 @@ dialog input{font:inherit;width:100%;padding:6px 8px;margin:4px 0 10px;border:1.
 
 <script>
 {
-const Z={main:['主桌','#c8371d'],guest:['一般桌','#e3b04b'],band:['樂團桌','#7b5ea7'],spare:['備用桌','#b9b2a8'],checkin:['報到','#a8781f'],fee:['收費','#8c5a10'],vip:['貴賓','#1d6a8a'],gift:['禮品・頒獎','#9b59b6'],queue:['排隊區','#e9a23b'],stage:['舞台・設備','#5c4632'],art:['書法揮毫','#6b8e5a'],door:['門','#2e8b57'],other:['其他','#8a9aa8']};
+const Z={main:['主桌','#c8371d'],guest:['一般桌','#e3b04b'],band:['樂團桌','#7b5ea7'],spare:['備用桌','#b9b2a8'],checkin:['報到','#a8781f'],fee:['收費','#8c5a10'],vip:['貴賓','#1d6a8a'],gift:['禮品・頒獎','#9b59b6'],queue:['排隊區','#e9a23b'],stage:['舞台・設備','#5c4632'],art:['書法揮毫','#6b8e5a'],door:['門','#2e8b57'],photo:['打卡拍照','#b8327a'],outside:['廳外（走廊・大廳）','#9c8f7a'],other:['其他','#8a9aa8']};
 const TXT={main:'#fff',band:'#fff',checkin:'#fff',fee:'#fff',vip:'#fff',gift:'#fff',stage:'#fff',art:'#fff',door:'#fff'};
 let uid=1;const id=()=>'i'+(uid++);
 const R=(x,y,d,label,zone,seats=10)=>({id:id(),t:'round',x,y,w:d,h:d,rot:0,label,zone,seats});
 const L=(x,y,w,h,label,zone,seats=0)=>({id:id(),t:'long',x,y,w,h,rot:0,label,zone,seats});
 const B=(x,y,w,h,label,zone)=>({id:id(),t:'block',x,y,w,h,rot:0,label,zone,seats:0});
 
+function outside(off){
+ const D0=3450;
+ return [B(off-1330,D0,6070,900,'走廊（深度約 9 m，推估）','outside'),
+  B(off+440,D0,1200,1430,'圓形大廳 12×14.3 m','outside'),
+  B(off+440,D0+1430,1200,150,'六廳前凹槽（打卡牆備選）','outside'),
+  B(off+780,D0+380,520,420,'進場隊伍整隊','queue'),
+  B(off+1700,D0+320,800,70,'打卡牆','photo'),
+  B(off+2150,D0+900,900,380,'電梯口 ↑往會場','outside'),
+  B(off-1400,D0+900,450,380,'休息室6','outside'),B(off-900,D0+900,450,380,'休息室5','outside'),
+  B(off+3700,D0+900,450,380,'休息室4','outside'),B(off+4200,D0+900,450,380,'休息室3','outside')];
+}
 function base56(){
  const it=[];
  it.push(B(400,0,1281,492,'主舞台','stage'),B(960,492,160,2080,'星光大道（升降台）','stage'),B(960,2572,160,130,'階梯','stage'));
@@ -110,18 +121,21 @@ function base56(){
  it.push(B(890,3450,300,30,'六廳門','door'),B(2595,3450,300,30,'五廳門','door'));
  return {rooms:[{label:'六廳',x:0,y:0,w:2080,h:3450},{label:'五廳',x:2080,y:0,w:1330,h:3450}],items:it};
 }
+function make56(){const b=base56();b.items.unshift(...outside(0));return b
+}
 function base67(){
  const b=base56(),W=3410;
  b.items.forEach(o=>{const ww=o.t=='round'?0:o.w;o.x=o.t=='round'?W-o.x:W-o.x-ww;o.id=id();});
  b.items.forEach(o=>{if(o.label=='五廳小舞台')o.label='七廳小舞台';if(o.label=='五廳門')o.label='七廳門'});
  const r=b.items.filter(o=>o.t=='round'&&(o.zone=='guest'||o.zone=='band'));r.sort((p,q)=>Math.abs(p.y-q.y)>120?p.y-q.y:p.x-q.x).forEach((o,i)=>o.label=String(i+1));
- b.rooms=[{label:'七廳（尺寸待確認）',x:0,y:0,w:1330,h:3450},{label:'六廳',x:1330,y:0,w:2080,h:3450}];
+ b.rooms=[{label:'七廳',x:0,y:0,w:1330,h:3450},{label:'六廳',x:1330,y:0,w:2080,h:3450}];
+ b.items.unshift(...outside(1330));
  return b;
 }
-const LAYOUTS={'56':{name:'五六廳',make:base56},'67':{name:'六七廳',make:base67,note:'六七廳是照五六廳的規劃左右對調畫的，七廳的大小先假設跟五廳一樣。到現場量好後，按「編輯」→「廳的尺寸」修改。'}};
+const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳是照五六廳的規劃左右對調畫的（七廳寬 13.3 m，飯店平面圖標示）。走廊、圓形大廳、電梯、休息室位置是照飯店平面圖推估。'}};
 let cur=localStorage.getItem('venue_cur')||'56',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue2_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const save=()=>{try{localStorage.setItem('venue2_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
 const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
@@ -156,7 +170,7 @@ function drawItem(o,g){
   const fill=o.t=='block'?col+'33':col;
   el('rect',{x:a,y:b,width:w,height:h,rx:o.t=='door'?0:12,fill:o.zone=='door'?col:fill,stroke:S?'#c8371d':col,'stroke-width':S?14:(o.t=='block'?8:4),'stroke-dasharray':o.zone=='queue'?'30 18':''},it);
   if(o.t=='long'&&o.seats>0){const n=o.seats,hor=w>=h;for(let i=0;i<n;i++){const f=(i+.5)/n;el('circle',{cx:hor?a+w*f:a-26,cy:hor?b-26:b+h*f,r:17,fill:'#fff',stroke:'#a89a88','stroke-width':4},it)}}
-  const vert=h>w*1.6&&w<140, fs=Math.max(30,Math.min(60,(vert?w:h)*0.55,(vert?h:w)/Math.max(2,o.label.length)*1.05));
+  const vert=(h>w*1.6&&w<140)||(h>w*2.5), fs=Math.max(30,Math.min(60,(vert?w:h)*0.55,(vert?h:w)/Math.max(2,o.label.length)*1.05));
   const t=el('text',{x:a+w/2,y:b+h/2+fs*0.35,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:o.t=='block'?shade(col):tc},it);
   if(vert){t.setAttribute('transform',`rotate(90 ${a+w/2} ${b+h/2})`)}
   t.textContent=o.label;
