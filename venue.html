@@ -35,6 +35,7 @@ header h1{margin:2px 0 0;font-size:22px}
 .stats b{color:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;padding:6px 12px 10px;background:var(--card);font-size:14px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.sl{padding:4px 12px 8px;background:var(--card)}.sl h3{margin:6px 0;font-size:17px;color:#7a3e00}.sl div{border-left:5px solid #e07a00;background:#fff8e6;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:15px;white-space:pre-wrap}.sl b{color:#7a3e00}
 .note{padding:6px 12px;font-size:14px;color:#8c2f1f;background:#fde8b8}
 .more{padding:10px 12px 30px;display:flex;gap:6px;flex-wrap:wrap}
 .more button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;min-height:36px}
@@ -58,16 +59,18 @@ dialog input{font:inherit;width:100%;padding:6px 8px;margin:4px 0 10px;border:1.
 <div id="wrap"><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
 
 <div class="ed" id="ed">
-<div class="row add"><button data-add="round">＋圓桌</button><button data-add="long">＋長桌</button><button data-add="block">＋區塊</button><button id="renum">重新編號</button><button id="room">廳的尺寸</button></div>
+<div class="row add"><button data-add="round">＋圓桌</button><button data-add="long">＋長桌</button><button data-add="block">＋區塊</button><button data-add="sign">＋指示牌</button><button data-add="arrow">＋箭頭</button><button id="renum">重新編號</button><button id="room">廳的尺寸</button></div>
 <div id="sel">
 <div class="row"><label>名稱</label><input id="fLabel" style="width:110px"><label>區域</label><select id="fZone"></select></div>
+<div class="row" id="rNote"><label>內容・提醒</label><textarea id="fNote" rows="3" style="font:inherit;font-size:15px;width:100%;border:1.5px solid var(--line);border-radius:8px;padding:5px 8px"></textarea></div>
 <div class="row" id="rSeats"><label>座位</label><input id="fSeats" type="number" min="0" max="20"><label id="lSize">直徑 cm</label><input id="fW" type="number" step="10"><input id="fH" type="number" step="10"></div>
 <div class="row"><button id="rot">旋轉 90°</button><button id="dup">複製</button><button id="del" class="del">刪除</button><span class="sp"></span><button id="done">完成</button></div>
 </div>
-<div class="row" id="hint"><label>點一下桌子或區塊來選取，按住拖曳可移動。</label></div>
+<div class="row" id="hint"><label>點一下桌子、區塊或指示牌來選取，按住拖曳可移動。牆面、走廊、電梯、舞台等建築本身是固定的。</label></div>
 </div>
 
 <div class="stats" id="stats"></div>
+<div id="signs"></div>
 <div class="legend" id="legend"></div>
 <div class="more">
 <button id="png">下載圖片</button>
@@ -81,34 +84,38 @@ dialog input{font:inherit;width:100%;padding:6px 8px;margin:4px 0 10px;border:1.
 
 <script>
 {
-const Z={main:['主桌','#c8371d'],guest:['一般桌','#e3b04b'],band:['樂團桌','#7b5ea7'],spare:['備用桌','#b9b2a8'],checkin:['報到','#a8781f'],fee:['收費','#8c5a10'],vip:['貴賓','#1d6a8a'],gift:['禮品・頒獎','#9b59b6'],queue:['排隊區','#e9a23b'],stage:['舞台・設備','#5c4632'],art:['書法揮毫','#6b8e5a'],door:['門','#2e8b57'],photo:['打卡拍照','#b8327a'],lift:['電梯・動線','#2f6f73'],outside:['廳外（走廊・大廳）','#9c8f7a'],other:['其他','#8a9aa8']};
+const Z={main:['主桌','#c8371d'],guest:['一般桌','#e3b04b'],band:['樂團桌','#7b5ea7'],spare:['備用桌','#b9b2a8'],checkin:['報到','#a8781f'],fee:['收費','#8c5a10'],vip:['貴賓','#1d6a8a'],gift:['禮品・頒獎','#9b59b6'],queue:['排隊區','#e9a23b'],stage:['舞台・設備','#5c4632'],art:['書法揮毫','#6b8e5a'],door:['門','#2e8b57'],photo:['打卡拍照','#b8327a'],lift:['電梯・動線','#2f6f73'],sign:['指示牌','#e07a00'],outside:['廳外（走廊・大廳）','#9c8f7a'],other:['其他','#8a9aa8']};
 const TXT={lift:'#fff',main:'#fff',band:'#fff',checkin:'#fff',fee:'#fff',vip:'#fff',gift:'#fff',stage:'#fff',art:'#fff',door:'#fff'};
 let uid=1;const id=()=>'i'+(uid++);
 const R=(x,y,d,label,zone,seats=10)=>({id:id(),t:'round',x,y,w:d,h:d,rot:0,label,zone,seats});
 const L=(x,y,w,h,label,zone,seats=0)=>({id:id(),t:'long',x,y,w,h,rot:0,label,zone,seats});
 const B=(x,y,w,h,label,zone)=>({id:id(),t:'block',x,y,w,h,rot:0,label,zone,seats:0});
+const FIX=o=>Object.assign(o,{lock:1});
+const SG=(x,y,label,note)=>({id:id(),t:'sign',x,y,w:340,h:120,rot:0,label,note,zone:'sign',seats:0});
+const AR=(x,y,len,dir)=>({id:id(),t:'arrow',x,y,w:(dir=='up'||dir=='down')?120:len,h:(dir=='up'||dir=='down')?len:120,rot:0,dir,label:'',zone:'lift',seats:0});
 
 function outside(off){
  // 依飯店二樓平面圖量的位置（以六廳左牆為 0，廳的下緣為 3450）
  const D0=3450,o=[];
- o.push(B(off-2300,D0,2730,915,'走廊（約 9 m 深）','outside'),B(off+1620,D0,2780,915,'走廊（約 9 m 深）','outside'));
- o.push(B(off+430,D0+80,1190,1435,'圓形大廳 12 × 14.3 m','outside'));
- o.push(Object.assign(R(off+1025,D0+790,1050,'','outside',0),{deco:1}));
- o.push(B(off+90,D0+915,310,690,'樓梯','outside'),B(off+1650,D0+915,310,690,'樓梯','outside'));
- o.push(B(off+430,D0+1515,1190,150,'六廳前凹槽（打卡牆備選）','photo'));
+ o.push(FIX(B(off-2300,D0,2730,915,'走廊（約 9 m 深）','outside')),FIX(B(off+1620,D0,2780,915,'走廊（約 9 m 深）','outside')));
+ o.push(FIX(B(off+430,D0+80,1190,1435,'圓形大廳 12 × 14.3 m','outside')));
+ o.push(FIX(Object.assign(R(off+1025,D0+790,1050,'','outside',0),{deco:1})));
+ o.push(FIX(B(off+90,D0+915,310,690,'樓梯','outside')),FIX(B(off+1650,D0+915,310,690,'樓梯','outside')));
+ o.push(FIX(B(off+430,D0+1515,1190,150,'六廳前凹槽（打卡牆備選）','outside')));
  o.push(B(off+780,D0+330,520,400,'進場隊伍整隊','queue'));
  o.push(B(off+1700,D0+300,800,70,'打卡牆','photo'));
- o.push(B(off+2265,D0+915,1010,600,'電梯口（賓客由此進入）','lift'));
- o.push({id:id(),t:'arrow',x:off+2620,y:D0+60,w:120,h:840,rot:0,label:'',zone:'lift',seats:0});
- o.push(B(off-2265,D0+915,615,600,'休息室7','outside'),B(off-1650,D0+915,580,600,'休息室6','outside'),B(off-1070,D0+915,610,600,'休息室5','outside'));
- o.push(B(off+3700,D0+915,615,600,'休息室4','outside'));
- o.push(B(off-850,D0-15,300,30,'七廳門','door'),B(off-2200,D0-15,300,30,'八廳門','door'),B(off+3920,D0-15,300,30,'四廳門','door'));
+ o.push(FIX(B(off+2265,D0+915,1010,600,'電梯口（賓客由此進入）','lift')));
+ o.push(FIX(B(off-2265,D0+915,615,600,'休息室7','outside')),FIX(B(off-1650,D0+915,580,600,'休息室6','outside')),FIX(B(off-1070,D0+915,610,600,'休息室5','outside')));
+ o.push(FIX(B(off+3700,D0+915,615,600,'休息室4','outside')));
+ o.push(FIX(B(off-850,D0-15,300,30,'七廳門','door')),FIX(B(off-2200,D0-15,300,30,'八廳門','door')),FIX(B(off+3920,D0-15,300,30,'四廳門','door')));
+ o.push(SG(off+3300,D0+940,'電梯口方向牌','內容：交接典禮會場 → 五廳（依實際入口改）\n提醒：一出電梯就要看到'));
+ o.push(SG(off+2300,D0+560,'會場大地圖','內容：場地配置圖（報到、收費、貴賓、打卡位置）\n提醒：電梯口、五廳門口各放 1 個'));
  return o;
 }
 function base56(){
  const it=[];
- it.push(B(400,0,1281,492,'主舞台','stage'),B(960,492,160,2080,'星光大道（升降台）','stage'),B(960,2572,160,130,'階梯','stage'));
- it.push(B(2379,0,732,246,'五廳小舞台','stage'),B(165,15,230,190,'控台・電腦','stage'));
+ it.push(FIX(B(400,0,1281,492,'主舞台','stage')),FIX(B(960,492,160,2080,'星光大道（升降台）','stage')),B(960,2572,160,130,'可移動階梯','stage'));
+ it.push(FIX(B(2379,0,732,246,'五廳小舞台','stage')),B(165,15,230,190,'控台・電腦','stage'));
  it.push(L(200,420,183,76,'禮品①感恩','gift'),L(300,225,76,183,'禮品②聘書','gift'),L(205,225,76,183,'禮品③全勤','gift'));
  it.push(B(1695,15,225,670,'頒獎排隊','queue'));
  const cols=[160,480,800,1280,1600,1920,2340,2660],rows=[870,1212,1554,1896,2238,2580,2922];let n=0;
@@ -124,11 +131,17 @@ function base56(){
  [760,980,1200].forEach(y=>it.push(L(3134,y,76,183,'收費','fee')));
  it.push(L(2170,3300,183,76,'貴賓簽到','vip'),L(1800,3300,183,76,'歷屆理事長','vip'));
  it.push(L(80,3330,183,76,'老師1','art'),L(290,3330,183,76,'晾乾','art'),L(500,3330,183,76,'老師2','art'),L(780,3180,76,183,'發放','art'));
- it.push(B(0,-30,150,30,'上菜門','door'),B(1930,-30,150,30,'上菜門','door'),B(2080,-30,150,30,'上菜門','door'),B(3260,-30,150,30,'上菜門','door'));
- it.push(B(890,3450,300,30,'六廳門','door'),B(2595,3450,300,30,'五廳門','door'));
+ it.push(FIX(B(0,-30,150,30,'上菜門','door')),FIX(B(1930,-30,150,30,'上菜門','door')),FIX(B(2080,-30,150,30,'上菜門','door')),FIX(B(3260,-30,150,30,'上菜門','door')));
+ it.push(FIX(B(890,3435,300,30,'六廳門','door')),FIX(B(2595,3435,300,30,'五廳門','door')));
+ it.push(SG(2880,3120,'門內指示牌','內容：← 貴賓　｜　會員報到請往前 ↑\n提醒：不要擋到門'));
+ it.push(SG(2400,1300,'收費','內容：收費處（會費新台幣 1 萬元）\n提醒：放在報到後面看得到的地方'));
+ it.push(SG(1900,3020,'貴賓簽到','內容：貴賓簽到・各界贈禮登記\n提醒：第 2 桌是歷屆理事長（胸花、肩帶）'));
+ it.push(SG(1690,700,'頒獎排隊','內容：頒獎排隊　第 1 位在此（靠右梯）\n提醒：3 排、每排 11 人'));
+ it.push(SG(60,2960,'書法揮毫','內容：書法揮毫・春聯\n提醒：春聯掛後牆'));
+ it.push(SG(40,620,'非請勿入','內容：工作人員區　非請勿入\n提醒：禮品桌旁'),SG(2780,700,'非請勿入','內容：工作人員區　非請勿入\n提醒：收費區旁'));
  return {rooms:[{label:'六廳',x:0,y:0,w:2080,h:3450},{label:'五廳',x:2080,y:0,w:1330,h:3450}],items:it};
 }
-function make56(){const b=base56();b.items.unshift(...outside(0));return b
+function make56(){const b=base56();b.items.unshift(...outside(0));b.items.push(AR(2680,3510,840,'up'),SG(2900,3500,'五廳門外','內容：↑ 報到請進五廳　｜　← 打卡拍照往旁邊\n提醒：門外 1 個'));return b
 }
 function base67(){
  const b=base56(),W=3410;
@@ -137,13 +150,16 @@ function base67(){
  const r=b.items.filter(o=>o.t=='round'&&(o.zone=='guest'||o.zone=='band'));r.sort((p,q)=>Math.abs(p.y-q.y)>120?p.y-q.y:p.x-q.x).forEach((o,i)=>o.label=String(i+1));
  b.rooms=[{label:'七廳',x:0,y:0,w:1330,h:3450},{label:'六廳',x:1330,y:0,w:2080,h:3450}];
  b.items.unshift(...outside(1330).filter(o=>o.label!=='七廳門'&&o.label!=='五廳門'));
- b.items.push(B(1330+2595,3435,300,30,'五廳門','door'));
+ b.items.push(FIX(B(1330+2595,3435,300,30,'五廳門','door')));
+ b.items.push(AR(1330+2620,3450+450,450,'up'),AR(560,3450+330,3420,'left'));
+ b.items.push(SG(820,3500,'七廳門外','內容：↑ 報到請進七廳　｜　打卡拍照往旁邊\n提醒：門外 1 個'));
+ b.items.forEach(o=>{if(o.t=='sign'&&o.note)o.note=o.note.replace('五廳門口','七廳門口')});
  return b;
 }
 const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳是照五六廳的規劃左右對調畫的（七廳寬 13.3 m，飯店平面圖標示）。走廊、圓形大廳、電梯、休息室位置是照飯店平面圖推估。'}};
 let cur=localStorage.getItem('venue_cur')||'56',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue4_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue4_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue5_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const save=()=>{try{localStorage.setItem('venue5_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
 const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
@@ -162,14 +178,20 @@ function draw(){
  D.rooms.forEach(r=>{el('rect',{x:r.x,y:r.y,width:r.w,height:r.h,fill:'#fbf6ec',stroke:'#7a6450','stroke-width':12},g);
   const t=el('text',{x:r.x+r.w/2,y:r.y+r.h-60,'text-anchor':'middle','font-size':90,'font-weight':700,fill:'#d9c7a8'},g);t.textContent=r.label;
   const d=el('text',{x:r.x+r.w/2,y:r.y+r.h+70,'text-anchor':'middle','font-size':48,fill:'#7a6450'},g);d.textContent=`${(r.w/100).toFixed(1)} × ${(r.h/100).toFixed(1)} m`;});
- const order=['block','door','long','round','arrow'];
+ const order=['block','door','long','round','arrow','sign'];
  [...D.items].sort((a,b)=>order.indexOf(a.t)-order.indexOf(b.t)).forEach(o=>drawItem(o,g));
  stats();
 }
 function drawItem(o,g){
  const [col]=[Z[o.zone]?Z[o.zone][1]:'#999'],tc=TXT[o.zone]||'#3a2a1a',S=sel&&sel.id===o.id;
- const it=el('g',{'data-id':o.id,style:editing?'cursor:move':''},g);
- if(o.t=='arrow'){const [a,b,c,d]=box(o),cx=(a+c)/2;el('rect',{x:a,y:b,width:c-a,height:d-b,fill:'transparent',stroke:S?'#c8371d':'none','stroke-width':10},it);el('path',{d:`M${cx},${d} L${cx},${b+90}`,stroke:col,'stroke-width':28,'stroke-linecap':'round',fill:'none'},it);el('path',{d:`M${cx-75},${b+110} L${cx},${b} L${cx+75},${b+110} Z`,fill:col},it);return}
+ const it=el('g',o.lock?{}:{'data-id':o.id,style:editing?'cursor:move':(o.t=='sign'?'cursor:pointer':'')},g);
+ if(o.t=='arrow'){const [a,b,c,d]=box(o),cx=(a+c)/2,cy=(b+d)/2,dir=o.dir||'up';el('rect',{x:a,y:b,width:c-a,height:d-b,fill:'transparent',stroke:S?'#c8371d':'none','stroke-width':10},it);
+  const P={up:[[cx,d],[cx,b],[1,0]],down:[[cx,b],[cx,d],[1,0]],left:[[c,cy],[a,cy],[0,1]],right:[[a,cy],[c,cy],[0,1]]}[dir],[s0,e0,[px,py]]=P,ux=Math.sign(e0[0]-s0[0]),uy=Math.sign(e0[1]-s0[1]);
+  el('path',{d:`M${s0[0]},${s0[1]} L${e0[0]-ux*90},${e0[1]-uy*90}`,stroke:col,'stroke-width':28,'stroke-linecap':'round',fill:'none'},it);
+  el('path',{d:`M${e0[0]-ux*110+px*75},${e0[1]-uy*110+py*75} L${e0[0]},${e0[1]} L${e0[0]-ux*110-px*75},${e0[1]-uy*110-py*75} Z`,fill:col},it);return}
+ if(o.t=='sign'){const S2=S;el('rect',{x:o.x,y:o.y,width:o.w,height:o.h,rx:24,fill:'#fff3c4',stroke:S2?'#c8371d':'#e07a00','stroke-width':S2?14:7},it);
+  el('circle',{cx:o.x+58,cy:o.y+o.h/2,r:34,fill:'#e07a00'},it);const ic=el('text',{x:o.x+58,y:o.y+o.h/2+16,'text-anchor':'middle','font-size':46,'font-weight':700,fill:'#fff'},it);ic.textContent='!';
+  const t=el('text',{x:o.x+105,y:o.y+o.h/2+17,'font-size':Math.min(50,(o.w-120)/Math.max(1,o.label.length)*1.1),'font-weight':700,fill:'#7a3e00'},it);t.textContent=o.label;return}
  if(o.t=='round'){
   const rr=o.w/2;
   for(let i=0;i<o.seats;i++){const a=i/o.seats*Math.PI*2-Math.PI/2;el('circle',{cx:o.x+Math.cos(a)*(rr+24),cy:o.y+Math.sin(a)*(rr+24),r:17,fill:'#fff',stroke:'#a89a88','stroke-width':4},it)}
@@ -188,11 +210,13 @@ function drawItem(o,g){
  }
 }
 const shade=c=>c;
+function signList(){const l=D.items.filter(o=>o.t=='sign');document.getElementById('signs').innerHTML=l.length?`<div class="sl"><h3>指示牌清單（${l.length}）</h3>${l.map(o=>`<div><b>${esc2(o.label)}</b>\n${esc2(o.note||'')}</div>`).join('')}</div>`:''}
+const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function stats(){
  const r=D.items.filter(o=>o.t=='round'&&o.zone!='outside'),c=z=>r.filter(o=>o.zone==z).length;
  const used=r.filter(o=>o.zone!='spare'),seats=used.reduce((s,o)=>s+(+o.seats||0),0);
- const lg=D.items.filter(o=>o.t=='long').length;
- document.getElementById('stats').innerHTML=`圓桌共 <b>${r.length}</b> 張：主桌 <b>${c('main')}</b>、一般 <b>${c('guest')}</b>、樂團 <b>${c('band')}</b>、備用 <b>${c('spare')}</b>｜使用中 <b>${used.length}</b> 桌、約 <b>${seats}</b> 位｜長桌 <b>${lg}</b> 張`;
+ const lg=D.items.filter(o=>o.t=='long').length,sn=D.items.filter(o=>o.t=='sign').length;
+ document.getElementById('stats').innerHTML=`圓桌共 <b>${r.length}</b> 張：主桌 <b>${c('main')}</b>、一般 <b>${c('guest')}</b>、樂團 <b>${c('band')}</b>、備用 <b>${c('spare')}</b>｜使用中 <b>${used.length}</b> 桌、約 <b>${seats}</b> 位｜長桌 <b>${lg}</b> 張｜指示牌 <b>${sn}</b> 個`;signList();
 }
 document.getElementById('legend').innerHTML=Object.entries(Z).map(([k,[n,c]])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');
 const zsel=document.getElementById('fZone');zsel.innerHTML=Object.entries(Z).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('');
@@ -206,6 +230,8 @@ const ed=document.getElementById('ed');
 document.getElementById('edit').onclick=e=>{editing=!editing;e.target.classList.toggle('on',editing);e.target.textContent=editing?'結束編輯':'編輯';ed.classList.toggle('show',editing);svg.classList.toggle('editing',editing);if(!editing)sel=null;form();draw()};
 const pt=ev=>{const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
 let drag=null;
+svg.addEventListener('click',ev=>{if(editing)return;const g=ev.target.closest('[data-id]');if(!g)return;const o=D.items.find(x=>x.id===g.dataset.id);if(!o||o.t!='sign')return;
+ dform.innerHTML=`<b style="font-size:19px;color:#7a3e00">${esc2(o.label)}</b><p style="white-space:pre-wrap;font-size:17px;margin:10px 0">${esc2(o.note||'')}</p><button style="font:inherit;padding:6px 14px">關閉</button>`;dform.onsubmit=null;dlg.showModal()});
 svg.addEventListener('pointerdown',ev=>{
  if(!editing)return;
  const g=ev.target.closest('[data-id]');
@@ -222,15 +248,17 @@ function form(){
  const s=document.getElementById('sel');s.classList.toggle('show',!!sel);document.getElementById('hint').style.display=sel?'none':'flex';
  if(!sel)return;
  fLabel.value=sel.label;fZone.value=sel.zone;fSeats.value=sel.seats;fW.value=sel.w;fH.value=sel.h;
+ fNote.value=sel.note||'';const isS=sel.t=='sign',isA=sel.t=='arrow';document.getElementById('rNote').style.display=isS?'flex':'none';document.getElementById('rSeats').style.display=(isS)?'none':'flex';fSeats.style.display=(sel.t=='round'||sel.t=='long')?'':'none';
  const rd=sel.t=='round';fH.hidden=rd;document.getElementById('lSize').textContent=rd?'直徑 cm':'寬 × 長 cm';
- document.getElementById('rot').hidden=rd;
+ document.getElementById('rot').hidden=rd||isS;if(isA)document.getElementById('rot').hidden=false;
 }
 fLabel.oninput=()=>{sel.label=fLabel.value;save();draw()};
+fNote.oninput=()=>{sel.note=fNote.value;save();signList()};
 fZone.onchange=()=>{sel.zone=fZone.value;save();draw()};
 fSeats.oninput=()=>{sel.seats=Math.max(0,Math.min(20,+fSeats.value||0));save();draw()};
 fW.oninput=()=>{const v=+fW.value;if(v>=30){sel.w=v;if(sel.t=='round')sel.h=v;save();draw()}};
 fH.oninput=()=>{const v=+fH.value;if(v>=20){sel.h=v;save();draw()}};
-document.getElementById('rot').onclick=()=>{sel.rot=(sel.rot+90)%180;save();draw()};
+document.getElementById('rot').onclick=()=>{if(sel.t=='arrow'){const n={up:'right',right:'down',down:'left',left:'up'}[sel.dir||'up'];const v=(n=='up'||n=='down');const L=Math.max(sel.w,sel.h);sel.dir=n;sel.w=v?120:L;sel.h=v?L:120}else sel.rot=(sel.rot+90)%180;save();draw()};
 document.getElementById('del').onclick=()=>{D.items=D.items.filter(o=>o!==sel);sel=null;save();form();draw()};
 document.getElementById('dup').onclick=()=>{const c={...sel,id:id(),x:sel.x+(sel.t=='round'?sel.w+60:40),y:sel.y+(sel.t=='round'?0:40)};D.items.push(c);sel=c;save();form();draw()};
 document.getElementById('done').onclick=()=>{sel=null;form();draw()};
@@ -239,6 +267,8 @@ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
  const c=center(),t=b.dataset.add;let o;
  if(t=='round')o=R(Math.round(c.x/10)*10,Math.round(c.y/10)*10,180,'新','guest');
  else if(t=='long')o=L(Math.round(c.x/10)*10,Math.round(c.y/10)*10,183,76,'長桌','other');
+ else if(t=='sign')o=SG(Math.round(c.x/10)*10,Math.round(c.y/10)*10,'新指示牌','內容：\n提醒：');
+ else if(t=='arrow')o=AR(Math.round(c.x/10)*10,Math.round(c.y/10)*10,500,'up');
  else o=B(Math.round(c.x/10)*10,Math.round(c.y/10)*10,300,200,'區塊','other');
  D.items.push(o);sel=o;save();form();draw();
 });
@@ -250,9 +280,9 @@ document.getElementById('renum').onclick=()=>{
 const dlg=document.getElementById('dlg'),dform=document.getElementById('dform');
 document.getElementById('room').onclick=()=>{
  dform.innerHTML='<b>廳的尺寸（cm）</b>'+D.rooms.map((r,i)=>`<div style="margin-top:8px">${r.label}<br>寬 <input type="number" data-i="${i}" data-k="w" value="${r.w}" style="width:90px;display:inline"> 長 <input type="number" data-i="${i}" data-k="h" value="${r.h}" style="width:90px;display:inline"><br>名稱 <input data-i="${i}" data-k="label" value="${r.label}"></div>`).join('')+'<button style="font:inherit;padding:6px 14px;margin-top:6px">確定</button>';
- dlg.showModal();
+ dform.onsubmit=roomSubmit;dlg.showModal();
 };
-dform.onsubmit=()=>{dform.querySelectorAll('input').forEach(i=>{const r=D.rooms[i.dataset.i];r[i.dataset.k]=i.dataset.k=='label'?i.value:+i.value||r[i.dataset.k]});
+const roomSubmit=()=>{dform.querySelectorAll('input').forEach(i=>{const r=D.rooms[i.dataset.i];r[i.dataset.k]=i.dataset.k=='label'?i.value:+i.value||r[i.dataset.k]});
  let x=0;D.rooms.forEach(r=>{r.x=x;x+=r.w});save();draw()};
 
 // 縮放
