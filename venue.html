@@ -81,8 +81,8 @@ dialog input{font:inherit;width:100%;padding:6px 8px;margin:4px 0 10px;border:1.
 
 <script>
 {
-const Z={main:['主桌','#c8371d'],guest:['一般桌','#e3b04b'],band:['樂團桌','#7b5ea7'],spare:['備用桌','#b9b2a8'],checkin:['報到','#a8781f'],fee:['收費','#8c5a10'],vip:['貴賓','#1d6a8a'],gift:['禮品・頒獎','#9b59b6'],queue:['排隊區','#e9a23b'],stage:['舞台・設備','#5c4632'],art:['書法揮毫','#6b8e5a'],door:['門','#2e8b57'],photo:['打卡拍照','#b8327a'],outside:['廳外（走廊・大廳）','#9c8f7a'],other:['其他','#8a9aa8']};
-const TXT={main:'#fff',band:'#fff',checkin:'#fff',fee:'#fff',vip:'#fff',gift:'#fff',stage:'#fff',art:'#fff',door:'#fff'};
+const Z={main:['主桌','#c8371d'],guest:['一般桌','#e3b04b'],band:['樂團桌','#7b5ea7'],spare:['備用桌','#b9b2a8'],checkin:['報到','#a8781f'],fee:['收費','#8c5a10'],vip:['貴賓','#1d6a8a'],gift:['禮品・頒獎','#9b59b6'],queue:['排隊區','#e9a23b'],stage:['舞台・設備','#5c4632'],art:['書法揮毫','#6b8e5a'],door:['門','#2e8b57'],photo:['打卡拍照','#b8327a'],lift:['電梯・動線','#2f6f73'],outside:['廳外（走廊・大廳）','#9c8f7a'],other:['其他','#8a9aa8']};
+const TXT={lift:'#fff',main:'#fff',band:'#fff',checkin:'#fff',fee:'#fff',vip:'#fff',gift:'#fff',stage:'#fff',art:'#fff',door:'#fff'};
 let uid=1;const id=()=>'i'+(uid++);
 const R=(x,y,d,label,zone,seats=10)=>({id:id(),t:'round',x,y,w:d,h:d,rot:0,label,zone,seats});
 const L=(x,y,w,h,label,zone,seats=0)=>({id:id(),t:'long',x,y,w,h,rot:0,label,zone,seats});
@@ -91,14 +91,15 @@ const B=(x,y,w,h,label,zone)=>({id:id(),t:'block',x,y,w,h,rot:0,label,zone,seats
 function outside(off){
  // 依飯店二樓平面圖量的位置（以六廳左牆為 0，廳的下緣為 3450）
  const D0=3450,o=[];
- o.push(B(off-2300,D0,6700,915,'走廊（約 9 m 深）','outside'));
+ o.push(B(off-2300,D0,2730,915,'走廊（約 9 m 深）','outside'),B(off+1620,D0,2780,915,'走廊（約 9 m 深）','outside'));
  o.push(B(off+430,D0+80,1190,1435,'圓形大廳 12 × 14.3 m','outside'));
  o.push(Object.assign(R(off+1025,D0+790,1050,'','outside',0),{deco:1}));
  o.push(B(off+90,D0+915,310,690,'樓梯','outside'),B(off+1650,D0+915,310,690,'樓梯','outside'));
  o.push(B(off+430,D0+1515,1190,150,'六廳前凹槽（打卡牆備選）','photo'));
  o.push(B(off+780,D0+330,520,400,'進場隊伍整隊','queue'));
  o.push(B(off+1700,D0+300,800,70,'打卡牆','photo'));
- o.push(B(off+2265,D0+915,1010,600,'電梯口 ↑往會場','outside'));
+ o.push(B(off+2265,D0+915,1010,600,'電梯口（賓客由此進入）','lift'));
+ o.push({id:id(),t:'arrow',x:off+2620,y:D0+60,w:120,h:840,rot:0,label:'',zone:'lift',seats:0});
  o.push(B(off-2265,D0+915,615,600,'休息室7','outside'),B(off-1650,D0+915,580,600,'休息室6','outside'),B(off-1070,D0+915,610,600,'休息室5','outside'));
  o.push(B(off+3700,D0+915,615,600,'休息室4','outside'));
  o.push(B(off-850,D0-15,300,30,'七廳門','door'),B(off-2200,D0-15,300,30,'八廳門','door'),B(off+3920,D0-15,300,30,'四廳門','door'));
@@ -141,8 +142,8 @@ function base67(){
 }
 const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳是照五六廳的規劃左右對調畫的（七廳寬 13.3 m，飯店平面圖標示）。走廊、圓形大廳、電梯、休息室位置是照飯店平面圖推估。'}};
 let cur=localStorage.getItem('venue_cur')||'56',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue3_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue3_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue4_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const save=()=>{try{localStorage.setItem('venue4_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
 const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
@@ -161,13 +162,14 @@ function draw(){
  D.rooms.forEach(r=>{el('rect',{x:r.x,y:r.y,width:r.w,height:r.h,fill:'#fbf6ec',stroke:'#7a6450','stroke-width':12},g);
   const t=el('text',{x:r.x+r.w/2,y:r.y+r.h-60,'text-anchor':'middle','font-size':90,'font-weight':700,fill:'#d9c7a8'},g);t.textContent=r.label;
   const d=el('text',{x:r.x+r.w/2,y:r.y+r.h+70,'text-anchor':'middle','font-size':48,fill:'#7a6450'},g);d.textContent=`${(r.w/100).toFixed(1)} × ${(r.h/100).toFixed(1)} m`;});
- const order=['block','door','long','round'];
+ const order=['block','door','long','round','arrow'];
  [...D.items].sort((a,b)=>order.indexOf(a.t)-order.indexOf(b.t)).forEach(o=>drawItem(o,g));
  stats();
 }
 function drawItem(o,g){
  const [col]=[Z[o.zone]?Z[o.zone][1]:'#999'],tc=TXT[o.zone]||'#3a2a1a',S=sel&&sel.id===o.id;
  const it=el('g',{'data-id':o.id,style:editing?'cursor:move':''},g);
+ if(o.t=='arrow'){const [a,b,c,d]=box(o),cx=(a+c)/2;el('rect',{x:a,y:b,width:c-a,height:d-b,fill:'transparent',stroke:S?'#c8371d':'none','stroke-width':10},it);el('path',{d:`M${cx},${d} L${cx},${b+90}`,stroke:col,'stroke-width':28,'stroke-linecap':'round',fill:'none'},it);el('path',{d:`M${cx-75},${b+110} L${cx},${b} L${cx+75},${b+110} Z`,fill:col},it);return}
  if(o.t=='round'){
   const rr=o.w/2;
   for(let i=0;i<o.seats;i++){const a=i/o.seats*Math.PI*2-Math.PI/2;el('circle',{cx:o.x+Math.cos(a)*(rr+24),cy:o.y+Math.sin(a)*(rr+24),r:17,fill:'#fff',stroke:'#a89a88','stroke-width':4},it)}
@@ -176,11 +178,11 @@ function drawItem(o,g){
   const t=el('text',{x:o.x,y:o.y+(o.label.length>3?16:24),'text-anchor':'middle','font-size':o.label.length>3?46:68,'font-weight':700,fill:tc},it);t.textContent=o.label;
  }else{
   const [a,b,c,d]=box(o),w=c-a,h=d-b;
-  const fill=o.t=='block'?col+'33':col;
+  const fill=(o.t=='block'&&o.zone!='lift')?col+'33':col;
   el('rect',{x:a,y:b,width:w,height:h,rx:o.t=='door'?0:12,fill:o.zone=='door'?col:fill,stroke:S?'#c8371d':col,'stroke-width':S?14:(o.t=='block'?8:4),'stroke-dasharray':o.zone=='queue'?'30 18':''},it);
   if(o.t=='long'&&o.seats>0){const n=o.seats,hor=w>=h;for(let i=0;i<n;i++){const f=(i+.5)/n;el('circle',{cx:hor?a+w*f:a-26,cy:hor?b-26:b+h*f,r:17,fill:'#fff',stroke:'#a89a88','stroke-width':4},it)}}
   const vert=(h>w*1.6&&w<140)||(h>w*2.5), fs=Math.max(30,Math.min(60,(vert?w:h)*0.55,(vert?h:w)/Math.max(2,o.label.length)*1.05));
-  const t=el('text',{x:a+w/2,y:b+h/2+fs*0.35,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:o.t=='block'?shade(col):tc},it);
+  const t=el('text',{x:a+w/2,y:b+h/2+fs*0.35,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:(o.t=='block'&&o.zone!='lift')?shade(col):tc},it);
   if(vert){t.setAttribute('transform',`rotate(90 ${a+w/2} ${b+h/2})`)}
   t.textContent=o.label;
  }
