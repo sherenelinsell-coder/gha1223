@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交接典禮 我的流程查詢</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf4e8,#211a12);--card:light-dark(#fffdf8,#2d2418);--ink:light-dark(#3a2a1a,#f5e9d6);--soft:light-dark(#7a6450,#c9b59a);--gold:light-dark(#a8781f,#e0b45a);--band:light-dark(#8c2f1f,#5a1d13);--me:light-dark(#c8371d,#ff7a5c);--hi:light-dark(#fde8b8,#4a3a1c);--line:light-dark(#ecdcc2,#43372a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif TC","PingFang TC",serif;line-height:1.2;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff3dd;padding:22px 0 84px}
+header small{display:block;color:#f3cf86;font-size:15px;margin-bottom:4px}
+header h1{font-size:clamp(28px,7vw,40px)}
+header p{margin:8px 0 0;color:#f6e3c4;font-size:16px}
+.box{background:var(--card);border-radius:18px;margin-top:-64px;padding:18px;box-shadow:0 10px 30px rgb(80 40 10 / .18)}
+.box label{font-weight:700;font-size:19px;display:block;margin-bottom:8px}
+.row{display:flex;gap:10px}
+.row input{flex:1;font:inherit;font-size:22px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.row input:focus{outline:none;border-color:var(--gold)}
+.row button{font:inherit;font-weight:700;font-size:19px;border:0;border-radius:12px;padding:0 18px;background:var(--gold);color:#fff;min-height:48px;cursor:pointer}
+.box .hint{color:var(--soft);font-size:15px;margin:8px 0 0}
+</style>
+<header><div class="wrap">
+<small>臺中市金手獎得獎廠商協進會</small>
+<h1>2026 第20、21屆<br>理事長交接典禮</h1>
+<p>典禮 17:00 起・19:41 禮成・晚宴到 21:00<br><span style="font-size:14px">時間為預定，以當天現場為準</span></p>
+</div></header>
+<div class="wrap">
+<div class="box">
+<form id="f"><label for="q">輸入您的名字，查詢上台項目</label>
+<div class="row"><input id="q" placeholder="例如：王鴻基" autocomplete="off" enterkeyhint="search"><button>查詢</button></div></form>
+<p class="hint">輸入兩個字以上即可，也可以輸入公司名稱。</p>
+</div>
+</div>
+
+<style>
+#res{margin-top:20px}
+.msg{padding:14px 4px;color:var(--soft);font-size:17px}
+.who{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.who b{font-family:"Noto Serif TC",serif;font-size:26px}
+.who span{font-size:16px;color:var(--soft)}
+.tip{background:var(--hi);border-radius:12px;padding:10px 14px;font-size:17px;margin-bottom:10px}
+.tip b{color:var(--me)}
+.hit{background:var(--card);border-radius:14px;margin:8px 0;border-left:5px solid var(--gold);overflow:hidden}
+.hit summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;min-height:56px}
+.hit summary::-webkit-details-marker{display:none}
+.hit .t{font-weight:700;color:var(--gold);font-size:16px;line-height:1.3}
+.hit .ti{font-weight:700;font-size:17px;line-height:1.35}
+.hit .n{font-weight:700;color:var(--me);font-size:17px;white-space:nowrap}
+.hit .n::after{content:" ▾";color:var(--soft);font-size:14px}
+.hit[open] .n::after{content:" ▴"}
+.hit .d{padding:0 14px 14px;border-top:1px dashed var(--line)}
+.hit .ro{margin-top:10px;font-size:17px}
+.hit .ex{font-size:15px;color:var(--soft)}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:16px}
+.names span{background:var(--bg);border-radius:8px;padding:2px 8px}
+.names span i{font-style:normal;color:var(--soft);font-size:13px;margin-right:3px}
+.names span.me{background:var(--me);color:#fff;font-weight:700}
+.names span.me i{color:#ffe1d6}
+.qq{margin-top:10px;background:var(--hi);border-radius:10px;padding:8px 12px;font-size:17px}
+.qq b{color:var(--me)}
+.qq small{color:var(--soft);font-size:14px}
+</style>
+<div class="wrap"><div id="res" aria-live="polite"></div></div>
+
+<style>
+#flow{margin:24px 0 50px}
+#flow>summary{cursor:pointer;font-family:"Noto Serif TC",serif;font-size:22px;font-weight:700;padding:12px 0;color:var(--gold)}
+#flow h2{font-size:24px;margin:20px 0 8px}
+.it{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:2px 12px;padding:10px 8px;border-bottom:1px solid var(--line);border-radius:10px;scroll-margin-top:20px}
+.it .tm{font-weight:700;color:var(--gold);font-size:16px;padding-top:2px}
+.it .nm{font-weight:700;font-size:17px}
+.it .ds{grid-column:2;font-size:15px;color:var(--soft)}
+.it.on{background:var(--hi)}
+.it.sub .nm{font-weight:500}
+.it .names{grid-column:2;margin-top:4px;font-size:15px}
+details.ppl{grid-column:2;font-size:15px}
+details.ppl summary{cursor:pointer;color:var(--gold)}
+.note{background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--soft);margin-top:14px}
+</style>
+<div class="wrap">
+<details id="flow"><summary>查看完整流程 ▾</summary>
+<div id="list"></div>
+<p class="note">依 12/14 討論後的調整版流程整理（20261216 更新）。時間為預定，以當天現場主持為準。</p>
+</details>
+</div>
+
+<script>
+{
+const N=s=>s.replace(/\s/g,'').replace(/眞/g,'真').replace(/栢/g,'柏').replace(/粱/g,'梁').replace(/峯/g,'峰').replace(/衆/g,'眾').replace(/蒨/g,'倩');
+const P=g=>g.split(';').flatMap(seg=>{const [r,ns]=seg.split('|');return ns.trim().split(/\s+/).filter(Boolean).map(n=>({n,r}))});
+const honor='柯朝枝 周子良 賴阿菊 吳生泉 張瑞芝 林秀玲 陳舜源 謝舜星 林木棋 羅光斌 林松源 董文榮 洪欽瑞 鄭國雄 孫志仲 白政忠';
+const att=`01-07 明宜工業(股)公司 賴阿菊 董事長
+02-07 勇展國際有限公司 洪秀真 副總經理
+03-02 連乙鑄造(股)公司 沈琦智 董事長
+04-06 宜瑪工業(股)公司 黃龍泉 總經理
+04-09 喬懋機電工業(股)公司 陳舜源 董事長
+04-13 力陽工業(股)公司 陳科伯 總經理
+05-05 茂綱實業(股)公司 陳木梓 經理
+05-08 裕祥精機工業(股)公司 廖志仁 總經理
+07-04 頂威工業有限公司 賴秋吉 研發經理
+08-04 憬樺塑膠有限公司 莊惠珍 總經理
+08-05 僑光鐵工廠(股)公司 張瑞芝 董事長
+08-08 琪泰工業(股)公司 林木棋 董事長
+09-01 台吉機械(股)公司 林天民 董事長
+09-05 世協電機(股)公司 江豐洲 董事長
+09-08 品茂塑膠工業(股)公司 陳炎生 董事長
+10-01 芃昕衡器科技有限公司 鄭國雄 總經理
+10-02 孜祐企業有限公司 古華山 董事長
+10-13 大榮生物科技(股)公司 游富華 總經理
+11-11 正鎘工業(股)公司 林松源 董事長
+11-14 政秀企業有限公司 石懷政 總經理
+12-07 沃農士食品(股)公司 吳聰朝 董事長
+12-08 永德興(股)公司 廖英桐 董事長
+12-13 三能國際企業有限公司 徐嵩明 總經理
+12-14 薌園生技(股)公司 黃振祥 總經理
+13-02 模得發工業(股)公司 郭成益 董事長
+13-14 益沅塑膠工業(股)公司 施源霦 總經理
+13-17 明禮實業(股)公司 嚴邦文 總經理
+13-20 維盟精密(股)公司 張德祥 董事長
+14-01 精呈科技(股)公司 張瑞成 董事長
+14-03 恆榮液壓科技(股)公司 蘇春賓 董事長
+14-05 聯盛機電工業(股)公司 梁鴻敏 董事長
+14-10 唐亞(股)公司 詹益欣 副總經理
+15-04 上溢精密(股)公司 孫志仲 總經理
+15-05 政茂企業(股)公司 林揚哲 董事長
+16-01 台灣懷霖工業(股)公司 劉華宮 董事長
+16-07 上研機電(股)公司 林釗宏 總經理
+16-10 安國精密工業(股)公司 張世俊 執行董事
+16-19 衆程科技(股)公司 張耿彰 總經理
+17-01 大光長榮機械(股)公司 王志盟 總經理
+17-02 台萬工業(股)公司 白政忠 董事長
+17-07 協誠鋼模(股)公司 林志銘 總經理
+17-18 環璟科技有限公司 陳梅桂 總經理
+18-12 喬光科技(股)公司 石鈶山 董事長
+18-15 崇銘紡織企業有限公司 陳俊嘉 董事長
+19-08 展奕金屬企業有限公司 劉志能 總經理
+19-11 元大維企業有限公司 王鴻基 總經理
+20-01 台華精技(股)公司 莊國奮 總經理
+20-03 舜鵬科技(股)公司 王陳鵬 董事長
+20-05 葉興機械(股)公司 葉進發 總經理
+20-13 群祐機械(股)公司 陳永豐 董事長
+20-15 潭子精密機械(股)公司 粘豊春 董事長
+20-20 全豐鐵工廠(股)公司 劉宏洲 董事長
+21-03 歐群科技(股)公司 范志明 專案經理
+21-14 龍浦興業(股)公司 林忠裕 總經理
+22-03 新振發食品(股)公司 劉柏勇 總經理
+22-05 新可大國際(股)公司 黃宗澤 總經理
+22-06 振聲鐵工所(股)公司 張勝福 董事長
+22-09 健豐泡綿(股)公司 林萬晏 副總
+22-13 豐源工業(股)公司 廖于凱 經理
+22-14 九灃興業(股)公司 張容語 董事長
+23-07 倡明電機有限公司 秦緯球 董事長`.split('\n').map((l,i)=>{const [b,c,n,j]=l.split(' ');return {n,r:`${j}・${c}`,co:c,b:Math.min(Math.floor(i/20),2)}});
+
+// 新屆名單（合照、合唱用）
+const bd=P('第一副理事長|陳永豐;第二副理事長|陳俊嘉;常務理事|劉華宮 林釗宏 劉志能 賴泳龍;理事|楊素眞 李世傑 洪秀真 石懷政 林志銘 程有鎮 吳彥恆 王鴻基 嚴邦文 柯秉庠 洪粒凱 陳梅桂 郭璦玫 石鈶山 劉栢勇 陳勝堅 江佳釧 黃龍泉 秦緯球;候補理事|黃一祐');
+const sv=P('常務監事|楊岳卿;監事|施源霦 徐彬勝 劉宏洲 彭素菁 李明學 張柏浚;候補監事|郭家宏');
+const sc=P('秘書長|徐彬勝;副秘書長|石懷政 吳筱曦;財務長|柯麗珍;副財務長|陳純真;幹事|陳怡廷;兼任秘書|胡鑫琪;理事長助理|施宜君;第一副理事長助理|陳佳瑜');
+const cm=P('企業觀摩暨國際交流委員會主委|魏駿明;經營分享暨學識成長委員會主委|陳曉峯;永續經營發展委員會|張瑞成;世代傳承委員會主委|梁郁群;世代傳承委員會副主委|石佳鑫;休閒旅遊委員會主委|程有鎮;高爾夫球委員會主委|陳永豐;高爾夫球委員會總幹事|施源霦;薩克斯風委員會主委|孫志仲;資訊管理委員會主委|林筱倩;資訊管理委員會副主委|陳怡廷');
+const cv=P('總召集人|陳永豐;屯區召集人|嚴邦文;大烏龍區召集人|石鈶山;南區召集人|陳梅桂;南區副召集人|林宜萱;西北區召集人|楊昆南;后豐區召集人|張耿彰;潭雅神區召集人|楊素真;海線區召集人|陳隆志;甲安埔區召集人|李坤芳');
+const ad=P('稅務顧問|林鴻明;法律顧問|黃幼蘭');
+const uniq=a=>{const s=new Set;return a.filter(p=>{const k=N(p.n);if(s.has(k))return 0;s.add(k);return 1})};
+const photo=uniq([...P('榮譽理事長|'+honor),...bd,...sv,...sc,...cm,...cv]).map(p=>({n:p.n,r:'台上大合照'}));
+const choir=uniq([...bd,...sv,...sc,...cm,...cv,...ad]).map(p=>({n:p.n,r:'上台合唱'}));
+
+const S=(n,t,ti,ds='',pp=[],sub=0,ord=0)=>({n,t,ti,ds,pp,sub,ord});
+const H=h=>({h});
+const Q1='17:45 起到舞台右側排隊',Q2='18:30 起到舞台右側排隊',Q3='19:05 起到舞台右側排隊',Q4='20:10 起到舞台右側排隊';
+const SQ=(n,t,ti,ds,pp,prep,sub=1)=>Object.assign(S(n,t,ti,ds,pp,sub,1),{prep});
+const F=[
+H('典禮流程（17:00 起）'),
+S('1','17:00','報到開始','請到五廳報到；要上台領獎的人，報到時會拿到領獎提醒條'),
+S('2','17:15–17:30','開場表演｜金手獎薩克斯風樂團','孫志仲主委（3 首）'),
+S('3','17:30','典禮開始'),
+S('4','17:30–17:40','理事長進場（星光大道）','17:15 前到外面圓形大廳排隊；依序：現任理事長、歷屆榮譽理事長、新任理事長暨夫人，進場後一起合照',P('現任理事長進場|張瑞成;歷屆榮譽理事長進場|'+honor+';新任理事長暨夫人進場|陳炎生')),
+S('5','17:40–17:42','貴賓介紹'),
+S('6','17:42–17:55','張瑞成理事長致詞','',P('致詞|張瑞成')),
+S('7','17:55–18:05','卸任理事長感恩敘獎 ①前段','頒獎人：張瑞成理事長。市長到場時，該批頒完先切換到印信交接'),
+SQ('','','(1) 臺中市工商發展投資策進會紀念品','',P('總幹事|陳學聖'),Q1),
+SQ('','','(2) 輔導理事長感謝紀念品（1 位）','',P('輔導理事長|郭元瑾'),Q1),
+SQ('','','(3) 榮譽理事長感謝紀念品（16 位）','',P('榮譽理事長|'+honor),Q1),
+S('8','18:05–18:08','新卸任理事長印信交接','視市長到場時間',P('卸任理事長|張瑞成;監交人|盧秀燕;上任理事長|陳炎生')),
+S('9','18:08–18:10','頒發理事長當選證書・披掛職務肩帶','頒發人：盧秀燕市長',P('受頒人（理事長）|陳炎生;頒發人|盧秀燕')),
+S('10','18:10–18:15','監交人 臺中市盧秀燕市長致詞','',P('致詞|盧秀燕')),
+S('11','18:15–18:20','新任理事長致詞','',P('致詞|陳炎生')),
+S('12','18:20–18:30','貴賓致詞'),
+S('13','18:30–18:33','新、卸任理事長互贈紀念品','',P('卸任理事長|張瑞成;新任理事長|陳炎生')),
+S('14','18:33–18:38','致贈花束','致贈卸任、新任理事長；兩位夫人互贈鮮花，致贈完後共同合照',P('卸任理事長（受贈花束）|張瑞成;新任理事長（受贈花束）|陳炎生')),
+S('15','18:38–19:01','卸任理事長感恩敘獎 ②後段','頒獎人：張瑞成理事長'),
+SQ('','','(4) 第20屆理事感謝紀念品（25 位）','',P('第一副理事長|陳炎生;第二副理事長|陳永豐;常務理事|劉華宮 劉志能 林釗宏 賴泳龍;理事|楊素眞 李世傑 石懷政 林志銘 程有鎮 吳彥恆 洪秀真 王鴻基 嚴邦文 柯秉庠 洪粒凱 陳梅桂 郭璦玫 石鈶山 朱守昱 林忠裕 江佳釧 黃龍泉 林敏旭'),Q2),
+SQ('','','(5) 監事感謝紀念品（8 位）','',P('常務監事|陳俊嘉;監事|施源霦 徐彬勝 楊岳卿 王瑞良 劉宏洲 李明學 彭素菁'),Q2),
+SQ('','','(6) 顧問感謝紀念品（3 位）','',P('榮譽顧問|黃于珊;稅務顧問|林鴻明;法律顧問|黃幼蘭'),Q2),
+SQ('','','(7) 秘書處幹部感謝紀念品（7 位）','',P('秘書長|劉栢勇;副秘書長|石靖薇;財務長|張容語;幹事|陳怡廷;兼任秘書|胡鑫琪;理事長助理|魯麗莉;第一副理事長助理|施宜君'),Q2),
+SQ('','','(8) 各大活動委員會會務活動獎（7 位）','',P('企業觀摩暨國際交流委員會主委|陳俊嘉;經營分享暨學識成長委員會主委|洪粒凱;世代傳承委員會主委|林筱倩;世代傳承委員會副主委|郭家宏;休閒旅遊委員會主委|林忠裕;高爾夫球委員會總幹事|陳莊壽;薩克斯風委員會主委|孫志仲'),Q2),
+SQ('','','(9) 召集人幹部感謝紀念品（12 位）','',P('總召集人|陳炎生;屯區召集人|魏駿明;屯區副召集人|嚴邦文;大烏龍區召集人|石鈶山;南區召集人|莊忠益;西北區召集人|徐彬勝;后豐區召集人|周仁明;潭雅神區召集人|林萬晏;潭雅神區副召集人|林順芳;海線區召集人|葉婷阡;海線區副召集人|曾科棋;甲安埔區召集人|黃嘉祥'),Q2),
+S('16','19:01–19:11','各界致贈新任理事長紀念品','依預先給主持人的名單順序，臨時來的排最後',P('新任理事長（受贈）|陳炎生')),
+S('17','19:11–19:36','頒發第21屆當選證書・幹部聘書','頒發人：陳炎生理事長'),
+SQ('','19:11','(1) 理事當選證書','',bd,Q3),
+SQ('','19:19','(2) 監事當選證書','',sv,Q3),
+SQ('','19:22','(3) 秘書處幹部聘書','',sc,Q3),
+SQ('','19:25','(4) 委員會幹部聘書','',cm,Q3),
+SQ('','19:29','(5) 召集人幹部聘書','',cv,Q3),
+SQ('','19:33','(6) 顧問聘書','',ad,Q3),
+S('18','19:36–19:41','台上大合照','榮譽理事長、主委幹部、理監事、各區召集人',photo),
+S('19','19:41','禮成'),
+H('晚宴流程（19:41 起）'),
+S('1','19:41–19:46','晚宴開場・市長當選人何欣純致詞'),
+S('2','19:46–20:01','薩克斯風樂團演出','孫志仲主委（3+1 首）'),
+S('3','20:01–20:06','新當選廠商介紹'),
+S('4','20:06–20:16','愛心捐贈儀式','受贈單位：北台中家扶中心、瑞城百姓公慈善功德會、台灣省真宗慈善會、台中市同心佈施功德會',P('捐贈人（新任理事長）|陳炎生')),
+SQ('5','20:16–20:31','卸任理事長感恩敘獎 ③月例會出席全勤獎（61 位）','每梯次上台約 20 位，分 3 梯',att,Q4,0),
+S('6','20:31–20:41','各界致贈卸任理事長紀念品','依預先給主持人的名單順序，臨時來的排最後',P('卸任理事長（受贈）|張瑞成')),
+S('7','20:41–20:46','感謝今日交接典禮贊助廠商'),
+S('8','20:46–20:51','11、12 月份壽星慶生'),
+S('9','20:51–20:56','世代傳承活力表演・薩克斯風表演'),
+S('10','20:56–21:00','大合唱〈你是我的兄弟〉','理事長帶領第21屆理事、主委、幹部合唱（待確認）',choir),
+S('11','21:00','典禮圓滿')
+];
+
+let cur='',pt='';
+const items=F.map((x,i)=>{
+ x.i=i; if(x.h){cur=x.h.replace(/（.*/,'');return x}
+ x.part=cur; if(!x.sub)pt=x.t; x.tt=x.t||pt||'時間未定';
+ x.lab=x.n?`第 ${x.n} 項`:'';
+ return x;
+});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chips=(arr,k0,meK)=>`<div class="names">${arr.map((p,j)=>`<span${N(p.n)===meK?' class="me"':''}><i>${k0+j+1}</i>${esc(p.n)}</span>`).join('')}</div>`;
+
+document.getElementById('list').innerHTML=items.map(x=>x.h?`<h2>${x.h}</h2>`:`<div class="it${x.sub?' sub':''}" id="s${x.i}"><div class="tm">${x.t||''}</div><div class="nm">${x.n?esc(x.n)+'. ':(x.sub?'・':'')}${esc(x.ti)}</div>${x.ds?`<div class="ds">${esc(x.ds)}</div>`:''}${x.pp.length>3?`<details class="ppl"><summary>名單（${x.pp.length} 位）</summary>${x.pp.map(p=>esc(p.n)).join('、')}</details>`:x.pp.length?`<div class="ds">${x.pp.map(p=>esc(p.r)+'：'+esc(p.n)).join('　')}</div>`:''}</div>`).join('');
+
+const R=document.getElementById('res'),Q=document.getElementById('q');
+function run(){
+ const q=N(Q.value);
+ document.querySelectorAll('.it.on').forEach(e=>e.classList.remove('on'));
+ if(q.length<2){R.innerHTML=q?'<p class="msg">請輸入兩個字以上。</p>':'';return}
+ const hits=[];
+ items.forEach(x=>{if(!x.pp)return;x.pp.forEach((p,k)=>{if(N(p.n).includes(q)||(p.co&&N(p.co).includes(q)))hits.push({x,p,k})})});
+ if(!hits.length){R.innerHTML=`<p class="msg">流程名單中找不到「${esc(Q.value.trim())}」。<br>可試試只輸入名字中的兩個字，或洽詢秘書處。</p>`;return}
+ const by={};hits.forEach(h=>{(by[N(h.p.n)]=by[N(h.p.n)]||[]).push(h)});
+ const many=Object.keys(by).length>1;
+ R.innerHTML=Object.entries(by).map(([key,hs])=>{
+  const name=hs[0].p.n.replace(/眞/g,'真'), nOrd=hs.filter(h=>h.x.ord).length;
+  return `<div class="who"><b>${esc(name)}</b><span>共 ${hs.length} 段上台</span></div>`
+  +(nOrd?`<div class="tip">頒獎時請<b>提前到舞台右側</b>，依名單順序排隊；點下方項目可看您的排隊位置。</div>`:'')
+  +hs.map(({x,p,k},j)=>{
+   const isAtt=x.pp===att, b=isAtt?p.b:0;
+   const list=isAtt?(b==2?att.slice(40):att.slice(b*20,b*20+20)):x.pp, k0=isAtt?b*20:0;
+   const qi=isAtt?k-b*20:k, pos=x.ord?`第 ${qi+1} 位`:'';
+   const ex=isAtt?`第 ${b+1} 梯次（${b*20+1}–${b==2?61:b*20+20} 號）・本梯第 ${qi+1} 位`:x.ord?`本項共 ${x.pp.length} 位，您是第 ${k+1} 位上台`:(x.ds||'');
+   const ql=x.ord?`<div class="qq">${x.prep}：<b>第 ${Math.floor(qi/11)+1} 排・第 ${qi%11+1} 位</b><br><small>舞台右側排 3 排、每排 11 人，第 1 位最靠右邊樓梯</small></div>`:'';
+   const showList=x.ord||(x.pp.length>1&&x.pp.length<=20);
+   return `<details class="hit"${!many&&hs.length===1?' open':''}><summary><span class="t">${esc(x.tt)}</span><span class="ti">${esc(x.ti)}</span><span class="n">${pos}</span></summary><div class="d"><div class="ro">${esc(p.r)}</div>${ql}<div class="ex">${x.part}${x.lab?'・'+x.lab:''}　${esc(ex)}</div>${showList?chips(list,k0,key):''}</div></details>`}).join('');
+ }).join('');
+ hits.forEach(h=>document.getElementById('s'+h.x.i).classList.add('on'));
+}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();run();Q.blur()});
+Q.addEventListener('input',run);
+}
+</script>
+</body>
+</html>
