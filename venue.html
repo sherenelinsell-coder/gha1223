@@ -14,12 +14,13 @@ header a{color:#f3cf86;font-size:14px;text-decoration:none}
 header h1{margin:2px 0 0;font-size:22px}
 .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .tabs button,.bar button,.ed button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:6px 10px;min-height:38px;cursor:pointer}
+.bar .vw.on{background:#5c4632;color:#fff;border-color:#5c4632}
 .tabs button.on{background:var(--band);color:#fff;border-color:var(--band);font-weight:700}
 .bar .edit.on{background:#c8371d;color:#fff;border-color:#c8371d;font-weight:700}
 .sp{flex:1}
 #wrap{overflow:auto;background:#efe4d0;max-height:72vh;position:relative}
 #svg{display:block;background:#efe4d0;user-select:none;-webkit-user-select:none}
-#svg.editing{touch-action:none}
+#svg.editing [data-id]{touch-action:none}
 .ed{display:none;padding:8px 10px;background:var(--card);border-top:1px solid var(--line);position:sticky;bottom:0;z-index:5}
 .ed.show{display:block}
 .ed .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}
@@ -50,7 +51,7 @@ dialog input{font:inherit;width:100%;padding:6px 8px;margin:4px 0 10px;border:1.
 <div class="bar">
 <div class="tabs" id="tabs"></div>
 <span class="sp"></span>
-<button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button><button id="zfit">全圖</button>
+<button id="vmain" class="vw on">主場地</button><button id="vall" class="vw">含外廳</button><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button>
 <button class="edit" id="edit">編輯</button>
 </div>
 <div class="note" id="note" hidden></div>
@@ -88,15 +89,20 @@ const L=(x,y,w,h,label,zone,seats=0)=>({id:id(),t:'long',x,y,w,h,rot:0,label,zon
 const B=(x,y,w,h,label,zone)=>({id:id(),t:'block',x,y,w,h,rot:0,label,zone,seats:0});
 
 function outside(off){
- const D0=3450;
- return [B(off-1330,D0,6070,900,'走廊（深度約 9 m，推估）','outside'),
-  B(off+440,D0,1200,1430,'圓形大廳 12×14.3 m','outside'),
-  B(off+440,D0+1430,1200,150,'六廳前凹槽（打卡牆備選）','outside'),
-  B(off+780,D0+380,520,420,'進場隊伍整隊','queue'),
-  B(off+1700,D0+320,800,70,'打卡牆','photo'),
-  B(off+2150,D0+900,900,380,'電梯口 ↑往會場','outside'),
-  B(off-1400,D0+900,450,380,'休息室6','outside'),B(off-900,D0+900,450,380,'休息室5','outside'),
-  B(off+3700,D0+900,450,380,'休息室4','outside'),B(off+4200,D0+900,450,380,'休息室3','outside')];
+ // 依飯店二樓平面圖量的位置（以六廳左牆為 0，廳的下緣為 3450）
+ const D0=3450,o=[];
+ o.push(B(off-2300,D0,6700,915,'走廊（約 9 m 深）','outside'));
+ o.push(B(off+430,D0+80,1190,1435,'圓形大廳 12 × 14.3 m','outside'));
+ o.push(Object.assign(R(off+1025,D0+790,1050,'','outside',0),{deco:1}));
+ o.push(B(off+90,D0+915,310,690,'樓梯','outside'),B(off+1650,D0+915,310,690,'樓梯','outside'));
+ o.push(B(off+430,D0+1515,1190,150,'六廳前凹槽（打卡牆備選）','photo'));
+ o.push(B(off+780,D0+330,520,400,'進場隊伍整隊','queue'));
+ o.push(B(off+1700,D0+300,800,70,'打卡牆','photo'));
+ o.push(B(off+2265,D0+915,1010,600,'電梯口 ↑往會場','outside'));
+ o.push(B(off-2265,D0+915,615,600,'休息室7','outside'),B(off-1650,D0+915,580,600,'休息室6','outside'),B(off-1070,D0+915,610,600,'休息室5','outside'));
+ o.push(B(off+3700,D0+915,615,600,'休息室4','outside'));
+ o.push(B(off-850,D0-15,300,30,'七廳門','door'),B(off-2200,D0-15,300,30,'八廳門','door'),B(off+3920,D0-15,300,30,'四廳門','door'));
+ return o;
 }
 function base56(){
  const it=[];
@@ -129,20 +135,22 @@ function base67(){
  b.items.forEach(o=>{if(o.label=='五廳小舞台')o.label='七廳小舞台';if(o.label=='五廳門')o.label='七廳門'});
  const r=b.items.filter(o=>o.t=='round'&&(o.zone=='guest'||o.zone=='band'));r.sort((p,q)=>Math.abs(p.y-q.y)>120?p.y-q.y:p.x-q.x).forEach((o,i)=>o.label=String(i+1));
  b.rooms=[{label:'七廳',x:0,y:0,w:1330,h:3450},{label:'六廳',x:1330,y:0,w:2080,h:3450}];
- b.items.unshift(...outside(1330));
+ b.items.unshift(...outside(1330).filter(o=>o.label!=='七廳門'&&o.label!=='五廳門'));
+ b.items.push(B(1330+2595,3435,300,30,'五廳門','door'));
  return b;
 }
 const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳是照五六廳的規劃左右對調畫的（七廳寬 13.3 m，飯店平面圖標示）。走廊、圓形大廳、電梯、休息室位置是照飯店平面圖推估。'}};
 let cur=localStorage.getItem('venue_cur')||'56',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue2_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue2_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue3_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const save=()=>{try{localStorage.setItem('venue3_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
 const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
 const NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
 const esc=s=>String(s);
-function bounds(){let x0=-60,y0=-80,x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});D.items.forEach(o=>{const [a,b,c,d]=box(o);x0=Math.min(x0,a-40);y0=Math.min(y0,b-40);x1=Math.max(x1,c+40);y1=Math.max(y1,d+40)});return [x0,y0,x1+60,y1+60]}
+let view='main';
+function bounds(all){if(view=='main'&&!all){let x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});return [-120,-120,x1+120,y1+260]}let x0=-60,y0=-80,x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});D.items.forEach(o=>{const [a,b,c,d]=box(o);x0=Math.min(x0,a-40);y0=Math.min(y0,b-40);x1=Math.max(x1,c+40);y1=Math.max(y1,d+40)});return [x0,y0,x1+60,y1+60]}
 function box(o){if(o.t=='round')return [o.x-o.w/2,o.y-o.w/2,o.x+o.w/2,o.y+o.w/2];const w=o.rot%180?o.h:o.w,h=o.rot%180?o.w:o.h;return [o.x,o.y,o.x+w,o.y+h]}
 function draw(){
  svg.innerHTML='';
@@ -163,6 +171,7 @@ function drawItem(o,g){
  if(o.t=='round'){
   const rr=o.w/2;
   for(let i=0;i<o.seats;i++){const a=i/o.seats*Math.PI*2-Math.PI/2;el('circle',{cx:o.x+Math.cos(a)*(rr+24),cy:o.y+Math.sin(a)*(rr+24),r:17,fill:'#fff',stroke:'#a89a88','stroke-width':4},it)}
+  if(o.deco){el('circle',{cx:o.x,cy:o.y,r:rr,fill:'none',stroke:'#cbbd9f','stroke-width':16},it);return}
   el('circle',{cx:o.x,cy:o.y,r:rr,fill:col,stroke:S?'#c8371d':'#6b5a48','stroke-width':S?14:5},it);
   const t=el('text',{x:o.x,y:o.y+(o.label.length>3?16:24),'text-anchor':'middle','font-size':o.label.length>3?46:68,'font-weight':700,fill:tc},it);t.textContent=o.label;
  }else{
@@ -178,7 +187,7 @@ function drawItem(o,g){
 }
 const shade=c=>c;
 function stats(){
- const r=D.items.filter(o=>o.t=='round'),c=z=>r.filter(o=>o.zone==z).length;
+ const r=D.items.filter(o=>o.t=='round'&&o.zone!='outside'),c=z=>r.filter(o=>o.zone==z).length;
  const used=r.filter(o=>o.zone!='spare'),seats=used.reduce((s,o)=>s+(+o.seats||0),0);
  const lg=D.items.filter(o=>o.t=='long').length;
  document.getElementById('stats').innerHTML=`圓桌共 <b>${r.length}</b> 張：主桌 <b>${c('main')}</b>、一般 <b>${c('guest')}</b>、樂團 <b>${c('band')}</b>、備用 <b>${c('spare')}</b>｜使用中 <b>${used.length}</b> 桌、約 <b>${seats}</b> 位｜長桌 <b>${lg}</b> 張`;
@@ -245,9 +254,13 @@ dform.onsubmit=()=>{dform.querySelectorAll('input').forEach(i=>{const r=D.rooms[
  let x=0;D.rooms.forEach(r=>{r.x=x;x+=r.w});save();draw()};
 
 // 縮放
-document.getElementById('zin').onclick=()=>{scale=Math.min(4,scale*1.4);draw()};
-document.getElementById('zout').onclick=()=>{scale=Math.max(.6,scale/1.4);draw()};
-document.getElementById('zfit').onclick=()=>{scale=1;draw();wrap.scrollTo(0,0)};
+function zoom(f){const cx=(wrap.scrollLeft+wrap.clientWidth/2)/svg.clientWidth,cy=(wrap.scrollTop+wrap.clientHeight/2)/Math.max(1,svg.clientHeight);
+ scale=Math.min(5,Math.max(1,scale*f));draw();wrap.scrollLeft=cx*svg.clientWidth-wrap.clientWidth/2;wrap.scrollTop=cy*svg.clientHeight-wrap.clientHeight/2}
+document.getElementById('zin').onclick=()=>zoom(1.4);
+document.getElementById('zout').onclick=()=>zoom(1/1.4);
+const setView=v=>{view=v;scale=1;document.getElementById('vmain').classList.toggle('on',v=='main');document.getElementById('vall').classList.toggle('on',v=='all');draw();wrap.scrollTo(0,0)};
+document.getElementById('vmain').onclick=()=>setView('main');
+document.getElementById('vall').onclick=()=>setView('all');
 addEventListener('resize',()=>draw());
 
 // 檔案
@@ -258,11 +271,11 @@ document.getElementById('file').onchange=e=>{const fl=e.target.files[0];if(!fl)r
 document.getElementById('reset').onclick=()=>{if(confirm(`把「${LAYOUTS[cur].name}」還原成預設規劃？您改過的內容會不見。`)){D=LAYOUTS[cur].make();sel=null;save();form();draw()}};
 document.getElementById('png').onclick=()=>{
  const s=sel;sel=null;draw();
- const c=svg.cloneNode(true),[x0,y0,x1,y1]=bounds(),W=2400,H=Math.round(W*(y1-y0)/(x1-x0));
- c.setAttribute('width',W);c.setAttribute('height',H);c.querySelectorAll('text').forEach(t=>t.setAttribute('font-family','Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif'));
+ const pv=view;view='all';draw();const c=svg.cloneNode(true),[x0,y0,x1,y1]=bounds(),W=2400,H=Math.round(W*(y1-y0)/(x1-x0));
+ c.setAttribute('viewBox',`${x0} ${y0} ${x1-x0} ${y1-y0}`);c.setAttribute('width',W);c.setAttribute('height',H);c.querySelectorAll('text').forEach(t=>t.setAttribute('font-family','Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif'));
  const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle='#efe4d0';x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);cv.toBlob(b=>dl(b,`場地圖-${LAYOUTS[cur].name}.png`))};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c));
- sel=s;draw();
+ view=pv;sel=s;draw();
 };
 tabs();form();draw();
 }
