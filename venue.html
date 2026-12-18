@@ -158,27 +158,27 @@ function base67(){
  // 書法區：七廳裡面靠門（1 位老師）
  b.items.push(L(880,3330,183,76,'書法老師','art'),L(1090,3330,183,76,'晾乾','art'),L(985,3200,183,76,'發放','art'));
  b.items.push(SG(860,3040,'書法揮毫','內容：書法揮毫・春聯（1 位老師）\n提醒：在七廳裡面靠門'));
- // 廳外：禮品放置區（禮品箱）
+ // 走廊（靠牆）：禮品放置區、繳費區＋照相背板（七廳門～六廳門之間）、歷屆理事長＋VIP（六廳門右邊）
  b.items.push(B(40,D0+40,440,380,'禮品放置區（禮品箱）','gift'));
- // 廳外：七廳門與六廳門之間 → 量身・領襯衫、收費、報到 U 字型、照相背板
- b.items.push(L(880,D0+40,183,76,'量身','checkin'),L(1080,D0+40,183,76,'領襯衫','checkin'));
- b.items.push(L(880,D0+200,76,183,'收費','fee'),L(880,D0+400,76,183,'收費','fee'));
- ['①屯區','②潭雅神','③南・西北','④甲安埔・后豐','⑤大烏龍・海線'].forEach((l,i)=>b.items.push(L(980+i*200,D0+680,183,76,l,'checkin')));
- b.items.push(L(2000,D0+200,76,183,'簽到','checkin'),L(2000,D0+420,76,183,'簽到','checkin'));
- b.items.push(B(1450,D0+20,500,60,'照相背板','photo'));
- // 六廳門右邊：歷屆理事長、VIP 簽到
+ b.items.push(L(900,D0+40,183,76,'繳費','fee'),L(1100,D0+40,183,76,'繳費','fee'));
+ b.items.push(B(1450,D0+20,600,60,'照相背板','photo'));
  b.items.push(L(2600,D0+40,183,76,'歷屆理事長','vip'),L(2820,D0+40,183,76,'VIP 簽到','vip'));
- b.items.forEach(o=>{if(o.label=='進場隊伍整隊')o.x+=240});
- // 動線：電梯口 → 往左到報到區
- b.items.push(AR(1330+2620,D0+450,450,'up'),AR(2180,D0+330,1700,'left'));
- b.items.push(SG(1300,D0+450,'報到區','內容：背心＋簽到＋上台提醒（領獎提醒條）\n提醒：5 桌依區；收費在左側、量身・領襯衫在左上'));
+ // 圓形大廳：報到區 U 字型（開口朝六廳門）
+ b.items=b.items.filter(o=>o.label!=='進場隊伍整隊');
+ b.items.push(L(1790,D0+560,183,76,'量身','checkin'),L(1990,D0+560,183,76,'領襯衫','checkin'));
+ b.items.push(L(1800,D0+780,76,183,'收費','fee'),L(1800,D0+1000,76,183,'收費','fee'));
+ ['①屯區','②潭雅神','③南・西北','④甲安埔・后豐','⑤大烏龍・海線'].forEach((l,i)=>b.items.push(L(1855+i*200,D0+1260,183,76,l,'checkin')));
+ b.items.push(L(2860,D0+780,76,183,'簽到','checkin'),L(2860,D0+1000,76,183,'簽到','checkin'));
+ b.items.push(SG(2150,D0+900,'報到區','內容：背心＋簽到＋上台提醒（領獎提醒條）\n提醒：在圓形大廳，U 字型；量身・領襯衫在左上'));
  b.items.push(SG(2560,D0+180,'貴賓簽到','內容：歷屆理事長・VIP 簽到\n提醒：在六廳門右邊，不要擋門'));
+ // 動線：電梯口 → 往左到圓形大廳報到區
+ b.items.push(AR(1330+2620,D0+450,450,'up'),AR(2990,D0+400,900,'left'));
  return b;
 }
-const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳：依 12/18 看場地的紀錄更新，報到、收費、簽到都在廳外，書法區在七廳裡面靠門。廳內桌位仍是左右對調的版本。'}};
+const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳：依 12/18 看場地的紀錄更新。報到區在圓形大廳（U 字型），繳費區、照相背板在七廳門與六廳門之間，書法區在七廳裡面靠門。'}};
 let cur=localStorage.getItem('venue_cur')||'56',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue6_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue6_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue7_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const save=()=>{try{localStorage.setItem('venue7_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
 const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
