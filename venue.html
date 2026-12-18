@@ -160,11 +160,11 @@ function base67(){
  b.items.push(SG(860,3040,'書法揮毫','內容：書法揮毫・春聯（1 位老師）\n提醒：在七廳裡面靠門'));
  // 走廊（靠牆）：禮品放置區、繳費區＋照相背板（七廳門～六廳門之間）、歷屆理事長＋VIP（六廳門右邊）
  b.items.push(B(40,D0+40,440,380,'禮品放置區（禮品箱）','gift'));
- b.items.push(L(900,D0+40,183,76,'繳費','fee'),L(1100,D0+40,183,76,'繳費','fee'));
+ b.items.push(L(900,D0+40,183,76,'繳禮品','gift'),L(1100,D0+40,183,76,'繳禮品','gift'));
  b.items.push(B(1450,D0+20,600,60,'照相背板','photo'));
  b.items.push(L(2600,D0+40,183,76,'歷屆理事長','vip'),L(2820,D0+40,183,76,'VIP 簽到','vip'));
  // 圓形大廳：報到區 U 字型（開口朝六廳門）
- b.items=b.items.filter(o=>o.label!=='進場隊伍整隊');
+ b.items.forEach(o=>{if(o.label=='進場隊伍整隊'){o.x=2200;o.y=D0+300;o.w=500;o.h=300;o.label='進場隊伍整隊（臨時）'}});
  b.items.push(L(1790,D0+560,183,76,'量身','checkin'),L(1990,D0+560,183,76,'領襯衫','checkin'));
  b.items.push(L(1800,D0+780,76,183,'收費','fee'),L(1800,D0+1000,76,183,'收費','fee'));
  ['①屯區','②潭雅神','③南・西北','④甲安埔・后豐','⑤大烏龍・海線'].forEach((l,i)=>b.items.push(L(1855+i*200,D0+1260,183,76,l,'checkin')));
@@ -175,10 +175,10 @@ function base67(){
  b.items.push(AR(1330+2620,D0+450,450,'up'),AR(2990,D0+400,900,'left'));
  return b;
 }
-const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳：依 12/18 看場地的紀錄更新。報到區在圓形大廳（U 字型），繳費區、照相背板在七廳門與六廳門之間，書法區在七廳裡面靠門。'}};
+const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳：依 12/18 看場地的紀錄更新。報到區在圓形大廳（U 字型），繳禮品、照相背板在七廳門與六廳門之間，書法區在七廳裡面靠門。'}};
 let cur=localStorage.getItem('venue_cur')||'56',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue7_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue7_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue8_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const save=()=>{try{localStorage.setItem('venue8_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
 const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
