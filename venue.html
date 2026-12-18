@@ -173,16 +173,16 @@ function base67(){
  // 量身・領襯衫：圓形大廳左邊，貼走廊牆
  b.items.push(L(1000,D0+760,183,76,'量身','checkin'),L(1200,D0+760,183,76,'領襯衫','checkin'));
  // 動線：電梯口 → ①簽到 → ②繳費 → ③量身・領襯衫 → ④發放禮品 → ⑤照相 → ⑥進六廳
- b.items.push(AR(1330+2620,D0+450,450,'up'),AR(3000,D0+760,880,'left'));
- b.items.push(AR(1420,D0+770,330,'left'),AR(1450,D0+200,560,'up'),AR(1350,D0+150,880,'right'),AR(2310,D0-420,540,'up'));
+ b.items.push({id:id(),t:'route',lock:1,x:0,y:0,w:0,h:0,rot:0,label:'',zone:'lift',seats:0,
+  pts:[[4020,4390],[4020,4270],[3050,4270],[2760,4420],[2700,4720],[2300,4760],[1950,4700],[1900,4300],[1530,4270],[1530,3660],[2370,3660],[2370,3150]]});
  b.items.push(SG(3110,D0+590,'報到動線','①簽到（領背心＋上台提醒條）\n②繳費（左側 3 桌）\n③量身・領襯衫（左邊牆邊）\n④發放禮品 → ⑤照相背板 → ⑥從六廳門入場'));
  b.items.push(SG(2560,D0+180,'貴賓簽到','內容：歷屆理事長・VIP 簽到\n提醒：在六廳門右邊，不要擋門'));
  return b;
 }
 const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳（12/18 看場地後）：從電梯口 → 圓形大廳報到（①簽到 ②繳費）→ ③量身・領襯衫 → ④發放禮品 → ⑤照相背板 → ⑥六廳門入場。七廳門不開放。'}};
 let cur=localStorage.getItem('venue_cur')||'56',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue10_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue10_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue11_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const save=()=>{try{localStorage.setItem('venue11_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
 const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
@@ -191,7 +191,7 @@ const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.set
 const esc=s=>String(s);
 let view='main';
 function bounds(all){if(view=='main'&&!all){let x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});return [-120,-120,x1+120,y1+260]}let x0=-60,y0=-80,x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});D.items.forEach(o=>{const [a,b,c,d]=box(o);x0=Math.min(x0,a-40);y0=Math.min(y0,b-40);x1=Math.max(x1,c+40);y1=Math.max(y1,d+40)});return [x0,y0,x1+60,y1+60]}
-function box(o){if(o.t=='round')return [o.x-o.w/2,o.y-o.w/2,o.x+o.w/2,o.y+o.w/2];const w=o.rot%180?o.h:o.w,h=o.rot%180?o.w:o.h;return [o.x,o.y,o.x+w,o.y+h]}
+function box(o){if(o.t=='route'){const xs=o.pts.map(p=>p[0]),ys=o.pts.map(p=>p[1]);return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}if(o.t=='round')return [o.x-o.w/2,o.y-o.w/2,o.x+o.w/2,o.y+o.w/2];const w=o.rot%180?o.h:o.w,h=o.rot%180?o.w:o.h;return [o.x,o.y,o.x+w,o.y+h]}
 function draw(){
  svg.innerHTML='';
  const [x0,y0,x1,y1]=bounds(),W=x1-x0,H=y1-y0;
@@ -201,13 +201,23 @@ function draw(){
  D.rooms.forEach(r=>{el('rect',{x:r.x,y:r.y,width:r.w,height:r.h,fill:'#fbf6ec',stroke:'#7a6450','stroke-width':12},g);
   const t=el('text',{x:r.x+r.w/2,y:r.y+r.h-60,'text-anchor':'middle','font-size':90,'font-weight':700,fill:'#d9c7a8'},g);t.textContent=r.label;
   const d=el('text',{x:r.x+r.w/2,y:r.y+r.h+70,'text-anchor':'middle','font-size':48,fill:'#7a6450'},g);d.textContent=`${(r.w/100).toFixed(1)} × ${(r.h/100).toFixed(1)} m`;});
- const order=['block','door','long','round','arrow','sign'];
+ const order=['block','door','long','round','route','arrow','sign'];
  [...D.items].sort((a,b)=>order.indexOf(a.t)-order.indexOf(b.t)).forEach(o=>drawItem(o,g));
  stats();
 }
 function drawItem(o,g){
  const [col]=[Z[o.zone]?Z[o.zone][1]:'#999'],tc=TXT[o.zone]||'#3a2a1a',S=sel&&sel.id===o.id;
  const it=el('g',o.lock?{}:{'data-id':o.id,style:editing?'cursor:move':(o.t=='sign'?'cursor:pointer':'')},g);
+ if(o.t=='route'){const P=o.pts,r=150;let d=`M${P[0][0]},${P[0][1]}`;
+  for(let i=1;i<P.length-1;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],[cx,cy]=P[i+1],l1=Math.hypot(bx-ax,by-ay),l2=Math.hypot(cx-bx,cy-by),k1=Math.min(r,l1/2)/l1,k2=Math.min(r,l2/2)/l2;
+   d+=` L${bx-(bx-ax)*k1},${by-(by-ay)*k1} Q${bx},${by} ${bx+(cx-bx)*k2},${by+(cy-by)*k2}`}
+  const [ex,ey]=P[P.length-1],[fx,fy]=P[P.length-2],L=Math.hypot(ex-fx,ey-fy),ux=(ex-fx)/L,uy=(ey-fy)/L;d+=` L${ex-ux*100},${ey-uy*100}`;
+  el('path',{d,stroke:'#fff', 'stroke-width':40,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none',opacity:.7},it);
+  el('path',{d,stroke:col,'stroke-width':24,'stroke-dasharray':'55 35','stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},it);
+  const head=(x,y,vx,vy,s)=>el('path',{d:`M${x},${y} L${x-vx*s*1.3+vy*s},${y-vy*s*1.3-vx*s} L${x-vx*s*1.3-vy*s},${y-vy*s*1.3+vx*s} Z`,fill:col},it);
+  head(ex,ey,ux,uy,70);
+  for(let i=0;i<P.length-2;i++){const [ax,ay]=P[i],[bx,by]=P[i+1],l=Math.hypot(bx-ax,by-ay);if(l>500)head((ax+bx)/2+(bx-ax)/l*40,(ay+by)/2+(by-ay)/l*40,(bx-ax)/l,(by-ay)/l,48)}
+  return}
  if(o.t=='arrow'){const [a,b,c,d]=box(o),cx=(a+c)/2,cy=(b+d)/2,dir=o.dir||'up';el('rect',{x:a,y:b,width:c-a,height:d-b,fill:'transparent',stroke:S?'#c8371d':'none','stroke-width':10},it);
   const P={up:[[cx,d],[cx,b],[1,0]],down:[[cx,b],[cx,d],[1,0]],left:[[c,cy],[a,cy],[0,1]],right:[[a,cy],[c,cy],[0,1]]}[dir],[s0,e0,[px,py]]=P,ux=Math.sign(e0[0]-s0[0]),uy=Math.sign(e0[1]-s0[1]);
   el('path',{d:`M${s0[0]},${s0[1]} L${e0[0]-ux*90},${e0[1]-uy*90}`,stroke:col,'stroke-width':26,'stroke-dasharray':'60 45',fill:'none'},it);
@@ -227,9 +237,11 @@ function drawItem(o,g){
   el('rect',{x:a,y:b,width:w,height:h,rx:o.t=='door'?0:12,fill:o.zone=='door'?col:fill,stroke:S?'#c8371d':col,'stroke-width':S?14:(o.t=='block'?8:4),'stroke-dasharray':o.zone=='queue'?'30 18':''},it);
   if(o.t=='long'&&o.seats>0){const n=o.seats,hor=w>=h;for(let i=0;i<n;i++){const f=(i+.5)/n;el('circle',{cx:hor?a+w*f:a-26,cy:hor?b-26:b+h*f,r:17,fill:'#fff',stroke:'#a89a88','stroke-width':4},it)}}
   const vert=(h>w*1.6&&w<140)||(h>w*2.5), fs=Math.max(30,Math.min(60,(vert?w:h)*0.55,(vert?h:w)/Math.max(2,o.label.length)*1.05));
-  const t=el('text',{x:a+w/2,y:b+h/2+fs*0.35,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:(o.t=='block'&&o.zone!='lift')?shade(col):tc},it);
+  let lines=[o.label],f=fs;const along=vert?h:w;
+  if(o.t=='long'&&o.label.length>3&&along/o.label.length*1.05<46){const m=o.label.search(/[・（]/);if(m>0){lines=[o.label.slice(0,m),o.label.slice(m).replace(/^・/,'')];f=Math.max(38,Math.min(52,along/Math.max(...lines.map(x=>x.length))*1.05))}else f=Math.max(38,fs)}
+  const t=el('text',{x:a+w/2,y:b+h/2+f*0.35-(lines.length-1)*f*0.55,'text-anchor':'middle','font-size':f,'font-weight':700,fill:(o.t=='block'&&o.zone!='lift')?shade(col):tc},it);
   if(vert){t.setAttribute('transform',`rotate(90 ${a+w/2} ${b+h/2})`)}
-  t.textContent=o.label;
+  if(lines.length==1)t.textContent=o.label;else lines.forEach((x,i)=>{const sp=el('tspan',{x:a+w/2,dy:i?f*1.1:0},t);sp.textContent=x});
  }
 }
 const shade=c=>c;
