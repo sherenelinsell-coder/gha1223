@@ -156,33 +156,33 @@ function base67(){
  b.items=b.items.filter(o=>!['checkin','fee','vip','art'].includes(o.zone)&&!(drop.has(o.label)&&!o.lock));
  b.items.forEach(o=>{if(o.t=='sign'&&o.note)o.note=o.note.replace('五廳門口','七廳門口')});
  // 書法區：七廳裡面靠門（1 位老師）
- b.items.push(L(880,3330,183,76,'書法老師','art'),L(1090,3330,183,76,'晾乾','art'),L(985,3200,183,76,'發放','art'));
- b.items.push(SG(860,3040,'書法揮毫','內容：書法揮毫・春聯（1 位老師）\n提醒：在七廳裡面靠門'));
+ b.items.push(L(1375,3325,183,76,'書法老師','art'),L(1580,3325,183,76,'晾乾','art'),L(1860,3325,183,76,'發放','art'));
+ b.items.push(SG(1510,3150,'書法揮毫','內容：書法揮毫・春聯（1 位老師）\n提醒：在六廳裡面、六廳門左邊'));
  // 七廳門不開放
  b.items.forEach(o=>{if(o.label=='七廳門'){o.label='七廳門（不開放）';o.zone='other'}});
  // 走廊（靠牆）：禮品放置區、發放禮品＋照相背板（七廳門～六廳門之間）、歷屆理事長＋VIP（六廳門右邊）
- b.items.push(B(40,D0+40,440,380,'禮品放置區（禮品箱）','gift'));
+ b.items.push(B(40,D0+35,440,235,'禮品放置區（禮品箱）','gift'));
  b.items.push(L(900,D0+40,183,76,'發放禮品','gift'),L(1100,D0+40,183,76,'發放禮品','gift'));
  b.items.push(B(1450,D0+20,600,60,'照相背板','photo'));
  b.items.push(L(2600,D0+40,183,76,'歷屆理事長','vip'),L(2820,D0+40,183,76,'VIP 簽到','vip'));
  // 圓形大廳：報到區 U 字型，桌子貼邊（後面不用放禮品）
  b.items.forEach(o=>{if(o.label=='進場隊伍整隊'){o.x=2200;o.y=D0+300;o.w=500;o.h=300;o.label='進場隊伍整隊（臨時）'}});
- b.items.push(L(2865,D0+880,76,183,'①屯區','checkin'),L(2865,D0+1090,76,183,'②潭雅神','checkin'));
- ['③南・西北','④甲安埔・后豐','⑤大烏龍・海線'].forEach((l,i)=>b.items.push(L(2050+i*230,D0+1425,183,76,l,'checkin')));
- b.items.push(L(1775,D0+760,76,183,'收費','fee'),L(1775,D0+970,76,183,'收費','fee'),L(1775,D0+1180,76,183,'收費','fee'));
+ b.items.push(L(2835,D0+925,76,183,'①屯區','checkin'),L(2835,D0+1135,76,183,'②潭雅神','checkin'));
+ ['③南・西北','④甲安埔・后豐','⑤大烏龍・海線'].forEach((l,i)=>b.items.push(L(2207+i*228,D0+1375,183,76,l,'checkin')));
+ b.items.push(L(1790,D0+975,76,183,'收費','fee'),L(1790,D0+1185,76,183,'收費','fee'),L(1925,D0+1385,183,76,'收費','fee'));
  // 量身・領襯衫：圓形大廳左邊，貼走廊牆
- b.items.push(L(1000,D0+905,183,76,'量身','checkin'),L(1200,D0+905,183,76,'領襯衫','checkin'));
+ b.items.push(L(1000,D0+760,183,76,'量身','checkin'),L(1200,D0+760,183,76,'領襯衫','checkin'));
  // 動線：電梯口 → ①簽到 → ②繳費 → ③量身・領襯衫 → ④發放禮品 → ⑤照相 → ⑥進六廳
  b.items.push(AR(1330+2620,D0+450,450,'up'),AR(3000,D0+760,880,'left'));
  b.items.push(AR(1420,D0+770,330,'left'),AR(1450,D0+200,560,'up'),AR(1350,D0+150,880,'right'),AR(2310,D0-420,540,'up'));
- b.items.push(SG(2050,D0+1000,'報到動線','①簽到（領背心＋上台提醒條）\n②繳費（左側 3 桌）\n③量身・領襯衫（左邊牆邊）\n④發放禮品 → ⑤照相背板 → ⑥從六廳門入場'));
+ b.items.push(SG(3110,D0+590,'報到動線','①簽到（領背心＋上台提醒條）\n②繳費（左側 3 桌）\n③量身・領襯衫（左邊牆邊）\n④發放禮品 → ⑤照相背板 → ⑥從六廳門入場'));
  b.items.push(SG(2560,D0+180,'貴賓簽到','內容：歷屆理事長・VIP 簽到\n提醒：在六廳門右邊，不要擋門'));
  return b;
 }
 const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳（12/18 看場地後）：從電梯口 → 圓形大廳報到（①簽到 ②繳費）→ ③量身・領襯衫 → ④發放禮品 → ⑤照相背板 → ⑥六廳門入場。七廳門不開放。'}};
 let cur=localStorage.getItem('venue_cur')||'56',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue9_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue9_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue10_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const save=()=>{try{localStorage.setItem('venue10_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
 const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
@@ -210,7 +210,7 @@ function drawItem(o,g){
  const it=el('g',o.lock?{}:{'data-id':o.id,style:editing?'cursor:move':(o.t=='sign'?'cursor:pointer':'')},g);
  if(o.t=='arrow'){const [a,b,c,d]=box(o),cx=(a+c)/2,cy=(b+d)/2,dir=o.dir||'up';el('rect',{x:a,y:b,width:c-a,height:d-b,fill:'transparent',stroke:S?'#c8371d':'none','stroke-width':10},it);
   const P={up:[[cx,d],[cx,b],[1,0]],down:[[cx,b],[cx,d],[1,0]],left:[[c,cy],[a,cy],[0,1]],right:[[a,cy],[c,cy],[0,1]]}[dir],[s0,e0,[px,py]]=P,ux=Math.sign(e0[0]-s0[0]),uy=Math.sign(e0[1]-s0[1]);
-  el('path',{d:`M${s0[0]},${s0[1]} L${e0[0]-ux*90},${e0[1]-uy*90}`,stroke:col,'stroke-width':28,'stroke-linecap':'round',fill:'none'},it);
+  el('path',{d:`M${s0[0]},${s0[1]} L${e0[0]-ux*90},${e0[1]-uy*90}`,stroke:col,'stroke-width':26,'stroke-dasharray':'60 45',fill:'none'},it);
   el('path',{d:`M${e0[0]-ux*110+px*75},${e0[1]-uy*110+py*75} L${e0[0]},${e0[1]} L${e0[0]-ux*110-px*75},${e0[1]-uy*110-py*75} Z`,fill:col},it);return}
  if(o.t=='sign'){const S2=S;el('rect',{x:o.x,y:o.y,width:o.w,height:o.h,rx:24,fill:'#fff3c4',stroke:S2?'#c8371d':'#e07a00','stroke-width':S2?14:7},it);
   el('circle',{cx:o.x+58,cy:o.y+o.h/2,r:34,fill:'#e07a00'},it);const ic=el('text',{x:o.x+58,y:o.y+o.h/2+16,'text-anchor':'middle','font-size':46,'font-weight':700,fill:'#fff'},it);ic.textContent='!';
