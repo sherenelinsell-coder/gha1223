@@ -158,27 +158,31 @@ function base67(){
  // 書法區：七廳裡面靠門（1 位老師）
  b.items.push(L(880,3330,183,76,'書法老師','art'),L(1090,3330,183,76,'晾乾','art'),L(985,3200,183,76,'發放','art'));
  b.items.push(SG(860,3040,'書法揮毫','內容：書法揮毫・春聯（1 位老師）\n提醒：在七廳裡面靠門'));
- // 走廊（靠牆）：禮品放置區、繳費區＋照相背板（七廳門～六廳門之間）、歷屆理事長＋VIP（六廳門右邊）
+ // 七廳門不開放
+ b.items.forEach(o=>{if(o.label=='七廳門'){o.label='七廳門（不開放）';o.zone='other'}});
+ // 走廊（靠牆）：禮品放置區、發放禮品＋照相背板（七廳門～六廳門之間）、歷屆理事長＋VIP（六廳門右邊）
  b.items.push(B(40,D0+40,440,380,'禮品放置區（禮品箱）','gift'));
- b.items.push(L(900,D0+40,183,76,'繳禮品','gift'),L(1100,D0+40,183,76,'繳禮品','gift'));
+ b.items.push(L(900,D0+40,183,76,'發放禮品','gift'),L(1100,D0+40,183,76,'發放禮品','gift'));
  b.items.push(B(1450,D0+20,600,60,'照相背板','photo'));
  b.items.push(L(2600,D0+40,183,76,'歷屆理事長','vip'),L(2820,D0+40,183,76,'VIP 簽到','vip'));
- // 圓形大廳：報到區 U 字型（開口朝六廳門）
+ // 圓形大廳：報到區 U 字型，桌子貼邊（後面不用放禮品）
  b.items.forEach(o=>{if(o.label=='進場隊伍整隊'){o.x=2200;o.y=D0+300;o.w=500;o.h=300;o.label='進場隊伍整隊（臨時）'}});
- b.items.push(L(1790,D0+560,183,76,'量身','checkin'),L(1990,D0+560,183,76,'領襯衫','checkin'));
- b.items.push(L(1800,D0+780,76,183,'收費','fee'),L(1800,D0+1000,76,183,'收費','fee'));
- ['①屯區','②潭雅神','③南・西北','④甲安埔・后豐','⑤大烏龍・海線'].forEach((l,i)=>b.items.push(L(1855+i*200,D0+1260,183,76,l,'checkin')));
- b.items.push(L(2860,D0+780,76,183,'簽到','checkin'),L(2860,D0+1000,76,183,'簽到','checkin'));
- b.items.push(SG(2150,D0+900,'報到區','內容：背心＋簽到＋上台提醒（領獎提醒條）\n提醒：在圓形大廳，U 字型；量身・領襯衫在左上'));
+ b.items.push(L(2865,D0+880,76,183,'①屯區','checkin'),L(2865,D0+1090,76,183,'②潭雅神','checkin'));
+ ['③南・西北','④甲安埔・后豐','⑤大烏龍・海線'].forEach((l,i)=>b.items.push(L(2050+i*230,D0+1425,183,76,l,'checkin')));
+ b.items.push(L(1775,D0+760,76,183,'收費','fee'),L(1775,D0+970,76,183,'收費','fee'),L(1775,D0+1180,76,183,'收費','fee'));
+ // 量身・領襯衫：圓形大廳左邊，貼走廊牆
+ b.items.push(L(1000,D0+905,183,76,'量身','checkin'),L(1200,D0+905,183,76,'領襯衫','checkin'));
+ // 動線：電梯口 → ①簽到 → ②繳費 → ③量身・領襯衫 → ④發放禮品 → ⑤照相 → ⑥進六廳
+ b.items.push(AR(1330+2620,D0+450,450,'up'),AR(3000,D0+760,880,'left'));
+ b.items.push(AR(1420,D0+770,330,'left'),AR(1450,D0+200,560,'up'),AR(1350,D0+150,880,'right'),AR(2310,D0-420,540,'up'));
+ b.items.push(SG(2050,D0+1000,'報到動線','①簽到（領背心＋上台提醒條）\n②繳費（左側 3 桌）\n③量身・領襯衫（左邊牆邊）\n④發放禮品 → ⑤照相背板 → ⑥從六廳門入場'));
  b.items.push(SG(2560,D0+180,'貴賓簽到','內容：歷屆理事長・VIP 簽到\n提醒：在六廳門右邊，不要擋門'));
- // 動線：電梯口 → 往左到圓形大廳報到區
- b.items.push(AR(1330+2620,D0+450,450,'up'),AR(2990,D0+400,900,'left'));
  return b;
 }
-const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳：依 12/18 看場地的紀錄更新。報到區在圓形大廳（U 字型），繳禮品、照相背板在七廳門與六廳門之間，書法區在七廳裡面靠門。'}};
+const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳（12/18 看場地後）：從電梯口 → 圓形大廳報到（①簽到 ②繳費）→ ③量身・領襯衫 → ④發放禮品 → ⑤照相背板 → ⑥六廳門入場。七廳門不開放。'}};
 let cur=localStorage.getItem('venue_cur')||'56',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue8_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue8_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue9_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const save=()=>{try{localStorage.setItem('venue9_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
 const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
