@@ -52,7 +52,7 @@ dialog input{font:inherit;width:100%;padding:6px 8px;margin:4px 0 10px;border:1.
 <div class="bar">
 <div class="tabs" id="tabs"></div>
 <span class="sp"></span>
-<button id="vmain" class="vw on">主場地</button><button id="vall" class="vw">含外廳</button><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button>
+<button id="vmain" class="vw on">主場地</button><button id="vall" class="vw">含外廳</button><button id="vchk" class="vw">報到區</button><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button>
 <button class="edit" id="edit">編輯</button>
 </div>
 <div class="note" id="note" hidden></div>
@@ -173,16 +173,17 @@ function base67(){
  // 量身・領襯衫：圓形大廳左邊，貼走廊牆
  b.items.push(L(1000,D0+760,183,76,'量身','checkin'),L(1200,D0+760,183,76,'領襯衫','checkin'));
  // 動線：電梯口 → ①簽到 → ②繳費 → ③量身・領襯衫 → ④發放禮品 → ⑤照相 → ⑥進六廳
- b.items.push({id:id(),t:'route',lock:1,x:0,y:0,w:0,h:0,rot:0,label:'',zone:'lift',seats:0,
-  pts:[[4020,4390],[4020,4270],[3050,4270],[2760,4420],[2700,4720],[2300,4760],[1950,4700],[1900,4300],[1530,4270],[1530,3660],[2370,3660],[2370,3150]]});
- b.items.push(SG(3110,D0+590,'報到動線','①簽到（領背心＋上台提醒條）\n②繳費（左側 3 桌）\n③量身・領襯衫（左邊牆邊）\n④發放禮品 → ⑤照相背板 → ⑥從六廳門入場'));
+ const ST=(num,x,y,label,lp)=>({id:id(),t:'step',num,x,y,w:200,h:200,rot:0,label,lp,zone:'lift',seats:0});
+ b.items.push(ST(1,2620,4480,'會員簽到','b'),ST(2,2050,4560,'會員收費','b'),ST(3,1300,4120,'量身・領襯衫','l'),ST(4,1000,3720,'發放禮品','l'),ST(5,1750,3650,'拍照','b'),ST(6,2370,3170,'入場','r'));
+ b.items.push({id:id(),t:'route',lock:1,x:0,y:0,w:0,h:0,rot:0,label:'',zone:'lift',seats:0,pts:[[4020,4385],[4020,4290],[3000,4290],1,2,[1950,4300],3,4,5,6]});
+ b.items.push(SG(3110,D0+590,'報到動線','1 會員簽到（領背心＋上台提醒條）\n2 會員收費\n3 量身・領襯衫\n4 發放禮品\n5 拍照\n6 從六廳門入場'));
  b.items.push(SG(2560,D0+180,'貴賓簽到','內容：歷屆理事長・VIP 簽到\n提醒：在六廳門右邊，不要擋門'));
  return b;
 }
-const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳（12/18 看場地後）：從電梯口 → 圓形大廳報到（①簽到 ②繳費）→ ③量身・領襯衫 → ④發放禮品 → ⑤照相背板 → ⑥六廳門入場。七廳門不開放。'}};
+const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳（12/18 看場地後）報到動線：1 會員簽到 → 2 會員收費 → 3 量身・領襯衫 → 4 發放禮品 → 5 拍照 → 6 從六廳門入場。七廳門不開放。按「報到區」看放大圖。'}};
 let cur=localStorage.getItem('venue_cur')||'56',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue11_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue11_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue12_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const save=()=>{try{localStorage.setItem('venue12_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
 const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
@@ -190,8 +191,8 @@ const NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
 const esc=s=>String(s);
 let view='main';
-function bounds(all){if(view=='main'&&!all){let x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});return [-120,-120,x1+120,y1+260]}let x0=-60,y0=-80,x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});D.items.forEach(o=>{const [a,b,c,d]=box(o);x0=Math.min(x0,a-40);y0=Math.min(y0,b-40);x1=Math.max(x1,c+40);y1=Math.max(y1,d+40)});return [x0,y0,x1+60,y1+60]}
-function box(o){if(o.t=='route'){const xs=o.pts.map(p=>p[0]),ys=o.pts.map(p=>p[1]);return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}if(o.t=='round')return [o.x-o.w/2,o.y-o.w/2,o.x+o.w/2,o.y+o.w/2];const w=o.rot%180?o.h:o.w,h=o.rot%180?o.w:o.h;return [o.x,o.y,o.x+w,o.y+h]}
+function bounds(all){if(view=='check'&&!all){const q=[];D.items.forEach(o=>{if(o.t=='step')q.push([o.x,o.y]);if(o.t=='route')o.pts.forEach(p=>typeof p!='number'&&q.push(p))});if(q.length){const xs=q.map(p=>p[0]),ys=q.map(p=>p[1]);return [Math.min(...xs)-650,Math.min(...ys)-250,Math.max(...xs)+350,Math.max(...ys)+350]}}if(view=='main'&&!all){let x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});return [-120,-120,x1+120,y1+260]}let x0=-60,y0=-80,x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});D.items.forEach(o=>{const [a,b,c,d]=box(o);x0=Math.min(x0,a-40);y0=Math.min(y0,b-40);x1=Math.max(x1,c+40);y1=Math.max(y1,d+40)});return [x0,y0,x1+60,y1+60]}
+function box(o){if(o.t=='route'){const xs=o.pts.map(p=>p[0]),ys=o.pts.map(p=>p[1]);return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}if(o.t=='step')return [o.x-100,o.y-100,o.x+100,o.y+100];if(o.t=='round')return [o.x-o.w/2,o.y-o.w/2,o.x+o.w/2,o.y+o.w/2];const w=o.rot%180?o.h:o.w,h=o.rot%180?o.w:o.h;return [o.x,o.y,o.x+w,o.y+h]}
 function draw(){
  svg.innerHTML='';
  const [x0,y0,x1,y1]=bounds(),W=x1-x0,H=y1-y0;
@@ -201,23 +202,29 @@ function draw(){
  D.rooms.forEach(r=>{el('rect',{x:r.x,y:r.y,width:r.w,height:r.h,fill:'#fbf6ec',stroke:'#7a6450','stroke-width':12},g);
   const t=el('text',{x:r.x+r.w/2,y:r.y+r.h-60,'text-anchor':'middle','font-size':90,'font-weight':700,fill:'#d9c7a8'},g);t.textContent=r.label;
   const d=el('text',{x:r.x+r.w/2,y:r.y+r.h+70,'text-anchor':'middle','font-size':48,fill:'#7a6450'},g);d.textContent=`${(r.w/100).toFixed(1)} × ${(r.h/100).toFixed(1)} m`;});
- const order=['block','door','long','round','route','arrow','sign'];
+ const order=['block','door','long','round','route','arrow','sign','step'];
  [...D.items].sort((a,b)=>order.indexOf(a.t)-order.indexOf(b.t)).forEach(o=>drawItem(o,g));
- stats();
+ stats();document.getElementById('vchk').hidden=!D.items.some(o=>o.t=='step');
 }
 function drawItem(o,g){
  const [col]=[Z[o.zone]?Z[o.zone][1]:'#999'],tc=TXT[o.zone]||'#3a2a1a',S=sel&&sel.id===o.id;
  const it=el('g',o.lock?{}:{'data-id':o.id,style:editing?'cursor:move':(o.t=='sign'?'cursor:pointer':'')},g);
- if(o.t=='route'){const P=o.pts,r=150;let d=`M${P[0][0]},${P[0][1]}`;
-  for(let i=1;i<P.length-1;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],[cx,cy]=P[i+1],l1=Math.hypot(bx-ax,by-ay),l2=Math.hypot(cx-bx,cy-by),k1=Math.min(r,l1/2)/l1,k2=Math.min(r,l2/2)/l2;
+ if(o.t=='route'){const SP={};D.items.forEach(q=>{if(q.t=='step')SP[q.num]=[q.x,q.y]});const P=o.pts.map(q=>typeof q=='number'?SP[q]:q).filter(Boolean),r=140;if(P.length<2)return;
+  let d=`M${P[0][0]},${P[0][1]}`;
+  for(let i=1;i<P.length-1;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],[cx,cy]=P[i+1],l1=Math.hypot(bx-ax,by-ay)||1,l2=Math.hypot(cx-bx,cy-by)||1,k1=Math.min(r,l1/2)/l1,k2=Math.min(r,l2/2)/l2;
    d+=` L${bx-(bx-ax)*k1},${by-(by-ay)*k1} Q${bx},${by} ${bx+(cx-bx)*k2},${by+(cy-by)*k2}`}
-  const [ex,ey]=P[P.length-1],[fx,fy]=P[P.length-2],L=Math.hypot(ex-fx,ey-fy),ux=(ex-fx)/L,uy=(ey-fy)/L;d+=` L${ex-ux*100},${ey-uy*100}`;
-  el('path',{d,stroke:'#fff', 'stroke-width':40,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none',opacity:.7},it);
-  el('path',{d,stroke:col,'stroke-width':24,'stroke-dasharray':'55 35','stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},it);
-  const head=(x,y,vx,vy,s)=>el('path',{d:`M${x},${y} L${x-vx*s*1.3+vy*s},${y-vy*s*1.3-vx*s} L${x-vx*s*1.3-vy*s},${y-vy*s*1.3+vx*s} Z`,fill:col},it);
-  head(ex,ey,ux,uy,70);
-  for(let i=0;i<P.length-2;i++){const [ax,ay]=P[i],[bx,by]=P[i+1],l=Math.hypot(bx-ax,by-ay);if(l>500)head((ax+bx)/2+(bx-ax)/l*40,(ay+by)/2+(by-ay)/l*40,(bx-ax)/l,(by-ay)/l,48)}
+  d+=` L${P[P.length-1][0]},${P[P.length-1][1]}`;
+  el('path',{d,stroke:'#fff','stroke-width':46,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none',opacity:.75},it);
+  el('path',{d,stroke:'#2f6f73','stroke-width':22,'stroke-dasharray':'50 34','stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},it);
+  for(let i=0;i<P.length-1;i++){const [ax,ay]=P[i],[bx,by]=P[i+1],l=Math.hypot(bx-ax,by-ay);if(l<380)continue;const ux=(bx-ax)/l,uy=(by-ay)/l,x=(ax+bx)/2+ux*45,y=(ay+by)/2+uy*45,k=52;
+   el('path',{d:`M${x},${y} L${x-ux*k*1.3+uy*k},${y-uy*k*1.3-ux*k} L${x-ux*k*1.3-uy*k},${y-uy*k*1.3+ux*k} Z`,fill:'#2f6f73',stroke:'#fff','stroke-width':8},it)}
   return}
+ if(o.t=='step'){const R0=100;el('circle',{cx:o.x,cy:o.y,r:R0,fill:'#2f6f73',stroke:S?'#c8371d':'#fff','stroke-width':S?18:12},it);
+  const n=el('text',{x:o.x,y:o.y+46,'text-anchor':'middle','font-size':130,'font-weight':800,fill:'#fff'},it);n.textContent=o.num;
+  const fs=74,pw=o.label.length*fs+70,ph=124,lp=o.lp||'b';
+  const cx=lp=='l'?o.x-R0-20-pw/2:lp=='r'?o.x+R0+20+pw/2:o.x, cy=lp=='t'?o.y-R0-20-ph/2:lp=='b'?o.y+R0+20+ph/2:o.y;
+  el('rect',{x:cx-pw/2,y:cy-ph/2,width:pw,height:ph,rx:62,fill:'#fff',stroke:'#2f6f73','stroke-width':9},it);
+  const t=el('text',{x:cx,y:cy+fs*0.36,'text-anchor':'middle','font-size':fs,'font-weight':800,fill:'#1f4f52'},it);t.textContent=o.label;return}
  if(o.t=='arrow'){const [a,b,c,d]=box(o),cx=(a+c)/2,cy=(b+d)/2,dir=o.dir||'up';el('rect',{x:a,y:b,width:c-a,height:d-b,fill:'transparent',stroke:S?'#c8371d':'none','stroke-width':10},it);
   const P={up:[[cx,d],[cx,b],[1,0]],down:[[cx,b],[cx,d],[1,0]],left:[[c,cy],[a,cy],[0,1]],right:[[a,cy],[c,cy],[0,1]]}[dir],[s0,e0,[px,py]]=P,ux=Math.sign(e0[0]-s0[0]),uy=Math.sign(e0[1]-s0[1]);
   el('path',{d:`M${s0[0]},${s0[1]} L${e0[0]-ux*90},${e0[1]-uy*90}`,stroke:col,'stroke-width':26,'stroke-dasharray':'60 45',fill:'none'},it);
@@ -325,9 +332,9 @@ function zoom(f){const cx=(wrap.scrollLeft+wrap.clientWidth/2)/svg.clientWidth,c
  scale=Math.min(5,Math.max(1,scale*f));draw();wrap.scrollLeft=cx*svg.clientWidth-wrap.clientWidth/2;wrap.scrollTop=cy*svg.clientHeight-wrap.clientHeight/2}
 document.getElementById('zin').onclick=()=>zoom(1.4);
 document.getElementById('zout').onclick=()=>zoom(1/1.4);
-const setView=v=>{view=v;scale=1;document.getElementById('vmain').classList.toggle('on',v=='main');document.getElementById('vall').classList.toggle('on',v=='all');draw();wrap.scrollTo(0,0)};
+const setView=v=>{view=v;scale=1;document.getElementById('vmain').classList.toggle('on',v=='main');document.getElementById('vall').classList.toggle('on',v=='all');document.getElementById('vchk').classList.toggle('on',v=='check');draw();wrap.scrollTo(0,0)};
 document.getElementById('vmain').onclick=()=>setView('main');
-document.getElementById('vall').onclick=()=>setView('all');
+document.getElementById('vall').onclick=()=>setView('all');document.getElementById('vchk').onclick=()=>setView('check');
 addEventListener('resize',()=>draw());
 
 // 檔案
