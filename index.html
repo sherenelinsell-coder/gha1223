@@ -100,7 +100,7 @@ details.ppl summary{cursor:pointer;color:var(--gold)}
 .note{background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--soft);margin-top:14px}
 </style>
 <div class="wrap">
-<div id="admBar" hidden><b>管理模式</b>　按「拉到晚宴補頒」會連同同一段後面還沒頒的項目一起拉過去；大家手機約 15 秒內更新。<br><span id="admSync"></span>　<button id="admReset" type="button">全部重設</button></div>
+<div id="admBar" hidden><b>管理模式</b>　感恩敘獎每頒完一項按「已頒完」；市長進門按「市長到場」，沒頒到的會自動接到晚宴。大家手機約 15 秒內更新。<br><span id="admSync"></span>　<button id="admReset" type="button">全部重設</button></div>
 <details id="flow"><summary>查看完整流程 ▾</summary>
 <div id="list"></div>
 <p class="note">依 12/14 討論後的調整版流程整理（20261216 更新）。以當天現場主持為準。</p>
@@ -197,10 +197,16 @@ S('3','17:30','典禮開始'),
 S('4','17:30–17:40','理事長進場（星光大道）','17:15 前到外面圓形大廳排隊；依序：現任理事長、歷屆榮譽理事長、新任理事長暨夫人，進場後一起合照',P('現任理事長進場|張瑞成;歷屆榮譽理事長進場|'+honor+';新任理事長暨夫人進場|陳炎生')),
 S('5','17:40–17:42','貴賓介紹'),
 S('6','17:42–17:55','張瑞成理事長致詞','',P('致詞|張瑞成')),
-S('7','17:55–18:05','卸任理事長感恩敘獎 ①前段','頒獎人：張瑞成理事長。可隨時中斷：市長到場時，該批頒完先切換到印信交接；沒頒到的移到愛心捐贈儀式之後補頒'),
+S('7','17:55','卸任理事長感恩敘獎（依序頒發，至市長到場）','頒獎人：張瑞成理事長。從 (1) 依序往下頒，市長到場就暫停；沒頒到的接到晚宴「愛心捐贈儀式」之後'),
 SQ('','','(1) 臺中市工商發展投資策進會紀念品','',P('總幹事|陳學聖'),Q1),
 SQ('','','(2) 輔導理事長感謝紀念品（1 位）','',P('輔導理事長|郭元瑾'),Q1),
 SQ('','','(3) 榮譽理事長感謝紀念品（16 位）','',P('榮譽理事長|'+honor),Q1),
+SQ('','','(4) 第20屆理事感謝紀念品（25 位）','',P('第一副理事長|陳炎生;第二副理事長|陳永豐;常務理事|劉華宮 劉志能 林釗宏 賴泳龍;理事|楊素眞 李世傑 石懷政 林志銘 程有鎮 吳彥恆 洪秀真 王鴻基 嚴邦文 柯秉庠 洪粒凱 陳梅桂 郭璦玫 石鈶山 朱守昱 林忠裕 江佳釧 黃龍泉 林敏旭'),Q2),
+SQ('','','(5) 監事感謝紀念品（8 位）','',P('常務監事|陳俊嘉;監事|施源霦 徐彬勝 楊岳卿 王瑞良 劉宏洲 李明學 彭素菁'),Q2),
+SQ('','','(6) 顧問感謝紀念品（3 位）','',P('榮譽顧問|黃于珊;稅務顧問|林鴻明;法律顧問|黃幼蘭'),Q2),
+SQ('','','(7) 秘書處幹部感謝紀念品（7 位）','',P('秘書長|劉栢勇;副秘書長|石靖薇;財務長|張容語;幹事|陳怡廷;兼任秘書|胡鑫琪;理事長助理|魯麗莉;第一副理事長助理|施宜君'),Q2),
+SQ('','','(8) 各大活動委員會會務活動獎（7 位）','',P('企業觀摩暨國際交流委員會主委|陳俊嘉;經營分享暨學識成長委員會主委|洪粒凱;世代傳承委員會主委|林筱倩;世代傳承委員會副主委|郭家宏;休閒旅遊委員會主委|林忠裕;高爾夫球委員會總幹事|陳莊壽;薩克斯風委員會主委|孫志仲'),Q2),
+SQ('','','(9) 召集人幹部感謝紀念品（12 位）','',P('總召集人|陳炎生;屯區召集人|魏駿明;屯區副召集人|嚴邦文;大烏龍區召集人|石鈶山;南區召集人|莊忠益;西北區召集人|徐彬勝;后豐區召集人|周仁明;潭雅神區召集人|林萬晏;潭雅神區副召集人|林順芳;海線區召集人|葉婷阡;海線區副召集人|曾科棋;甲安埔區召集人|黃嘉祥'),Q2),
 S('8','18:05–18:08','新卸任理事長印信交接','視市長到場時間',P('卸任理事長|張瑞成;監交人|盧秀燕;上任理事長|陳炎生')),
 S('9','18:08–18:10','頒發理事長當選證書・披掛職務肩帶','頒發人：盧秀燕市長',P('受頒人（理事長）|陳炎生;頒發人|盧秀燕')),
 S('10','18:10–18:15','監交人 臺中市盧秀燕市長致詞','',P('致詞|盧秀燕')),
@@ -208,23 +214,16 @@ S('11','18:15–18:20','新任理事長致詞','',P('致詞|陳炎生')),
 S('12','18:20–18:30','貴賓致詞'),
 S('13','18:30–18:33','新、卸任理事長互贈紀念品','',P('卸任理事長|張瑞成;新任理事長|陳炎生')),
 S('14','18:33–18:38','致贈花束','致贈卸任、新任理事長；兩位夫人互贈鮮花，致贈完後共同合照',P('卸任理事長（受贈花束）|張瑞成;新任理事長（受贈花束）|陳炎生')),
-S('15','18:38–19:01','卸任理事長感恩敘獎 ②後段','頒獎人：張瑞成理事長。可隨時中斷；沒頒到的移到愛心捐贈儀式之後補頒'),
-SQ('','','(4) 第20屆理事感謝紀念品（25 位）','',P('第一副理事長|陳炎生;第二副理事長|陳永豐;常務理事|劉華宮 劉志能 林釗宏 賴泳龍;理事|楊素眞 李世傑 石懷政 林志銘 程有鎮 吳彥恆 洪秀真 王鴻基 嚴邦文 柯秉庠 洪粒凱 陳梅桂 郭璦玫 石鈶山 朱守昱 林忠裕 江佳釧 黃龍泉 林敏旭'),Q2),
-SQ('','','(5) 監事感謝紀念品（8 位）','',P('常務監事|陳俊嘉;監事|施源霦 徐彬勝 楊岳卿 王瑞良 劉宏洲 李明學 彭素菁'),Q2),
-SQ('','','(6) 顧問感謝紀念品（3 位）','',P('榮譽顧問|黃于珊;稅務顧問|林鴻明;法律顧問|黃幼蘭'),Q2),
-SQ('','','(7) 秘書處幹部感謝紀念品（7 位）','',P('秘書長|劉栢勇;副秘書長|石靖薇;財務長|張容語;幹事|陳怡廷;兼任秘書|胡鑫琪;理事長助理|魯麗莉;第一副理事長助理|施宜君'),Q2),
-SQ('','','(8) 各大活動委員會會務活動獎（7 位）','',P('企業觀摩暨國際交流委員會主委|陳俊嘉;經營分享暨學識成長委員會主委|洪粒凱;世代傳承委員會主委|林筱倩;世代傳承委員會副主委|郭家宏;休閒旅遊委員會主委|林忠裕;高爾夫球委員會總幹事|陳莊壽;薩克斯風委員會主委|孫志仲'),Q2),
-SQ('','','(9) 召集人幹部感謝紀念品（12 位）','',P('總召集人|陳炎生;屯區召集人|魏駿明;屯區副召集人|嚴邦文;大烏龍區召集人|石鈶山;南區召集人|莊忠益;西北區召集人|徐彬勝;后豐區召集人|周仁明;潭雅神區召集人|林萬晏;潭雅神區副召集人|林順芳;海線區召集人|葉婷阡;海線區副召集人|曾科棋;甲安埔區召集人|黃嘉祥'),Q2),
-S('16','19:01–19:11','各界致贈新任理事長紀念品','依預先給主持人的名單順序，臨時來的排最後',P('新任理事長（受贈）|陳炎生')),
-S('17','19:11–19:36','頒發第21屆當選證書・幹部聘書','頒發人：陳炎生理事長'),
+S('15','19:01–19:11','各界致贈新任理事長紀念品','依預先給主持人的名單順序，臨時來的排最後',P('新任理事長（受贈）|陳炎生')),
+S('16','19:11–19:36','頒發第21屆當選證書・幹部聘書','頒發人：陳炎生理事長'),
 SQ('','19:11','(1) 理事當選證書','',bd,Q3),
 SQ('','19:19','(2) 監事當選證書','',sv,Q3),
 SQ('','19:22','(3) 秘書處幹部聘書','',sc,Q3),
 SQ('','19:25','(4) 委員會幹部聘書','',cm,Q3),
 SQ('','19:29','(5) 召集人幹部聘書','',cv,Q3),
 SQ('','19:33','(6) 顧問聘書','',ad,Q3),
-S('18','19:36–19:41','台上大合照','榮譽理事長、主委幹部、理監事、各區召集人',photo),
-S('19','19:41','禮成'),
+S('17','19:36–19:41','台上大合照','榮譽理事長、主委幹部、理監事、各區召集人',photo),
+S('18','19:41','禮成'),
 H('晚宴流程（19:41 起）'),
 S('1','19:41–19:46','晚宴開場・市長當選人何欣純致詞'),
 S('2','19:46–20:01','薩克斯風樂團演出','孫志仲主委（3+1 首）'),
@@ -240,47 +239,54 @@ S('11','21:00','典禮圓滿')
 ];
 
 const API='https://script.google.com/macros/s/AKfycbybG5-z0mf7LYHUXNruA1S1RQp3xMECVfN5ugjVkGoZAWl4mOOnIFq8bQ9qcvc7zBXb/exec';const PW0='12345';
-let cur='',pt='',seg=0,gk=0;
+let cur='',pt='',seg=0,gk=0,ph=0;
 const items=F.map((x,i)=>{
  x.i=i; if(x.h){cur=x.h.replace(/（.*/,'');return x}
  x.part=cur; if(!x.sub)pt=x.t; x.tt=x.t||pt||'時間未定';
  x.lab=x.n?`第 ${x.n} 項`:'';
- if(!x.sub){seg=/感恩敘獎 ①/.test(x.ti)?1:/感恩敘獎 ②/.test(x.ti)?2:0;if(seg)x.seg=seg;if(/愛心捐贈/.test(x.ti))x.love=1}
- else if(seg){x.g='g'+(++gk);x.gs=seg}
+ if(!x.sub){seg=/感恩敘獎（依序/.test(x.ti)?1:0;if(seg)x.seg=1;if(/愛心捐贈/.test(x.ti))x.love=1;
+  // 階段：0=感恩敘獎前 1=市長到場後～致贈花束 2=之後（原本第15項拿掉，提早23分鐘）到愛心捐贈 3=補頒之後
+  x.ph=ph; if(seg)ph=1; if(/致贈花束/.test(x.ti))ph=2; if(x.love)ph=3}
+ else if(seg){x.g='g'+(++gk);x.gs=1}
  return x;
 });
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chips=(arr,k0,meK)=>`<div class="names">${arr.map((p,j)=>`<span${N(p.n)===meK?' class="me"':''}><i>${k0+j+1}</i>${esc(p.n)}</span>`).join('')}</div>`;
 const tm=s=>{const [h,m]=s.split(':').map(Number);return h*60+m},fm=v=>{v=Math.round(v);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0')};
 const shiftT=(t,a,b)=>t?t.replace(/(\d{1,2}:\d\d)(–(\d{1,2}:\d\d))?/,(all,x,y,z)=>fm(tm(x)+a)+(z?'–'+fm(tm(z)+b):'')):t;
-// 每項感恩敘獎大約要幾分鐘（依該段人數平均）
-const G=items.filter(x=>x.g),segDur={},segN={};
-items.forEach(x=>{if(x.seg){const [a,b]=x.t.split('–');segDur[x.seg]=tm(b)-tm(a)}});
-G.forEach(x=>segN[x.gs]=(segN[x.gs]||0)+x.pp.length);
-G.forEach(x=>x.dur=segDur[x.gs]*x.pp.length/segN[x.gs]);
+// 感恩敘獎全部約 33 分鐘（原本 10＋23），依人數平均分給每一項
+const G=items.filter(x=>x.g),NG=G.reduce((a,x)=>a+x.pp.length,0);G.forEach(x=>x.dur=33*x.pp.length/NG);
+const PLAN=tm('18:05'),gnum=x=>x.ti.match(/^\(\d+\)/)[0];
 let ST={s:{},v:0},admin=false,sync='';
 function calc(){
- const mv=G.filter(x=>ST.s[x.g]=='moved'),D={1:0,2:0};mv.forEach(x=>D[x.gs]+=x.dur);const Dt=D[1]+D[2];
- let cum=0,cs=0;const T={};
- items.forEach(x=>{if(x.h)return;if(!x.sub)cs=cum;const st=x.sub?cs:cum;if(x.seg)cum-=D[x.seg];const en=x.sub?cs:cum;T[x.i]={st,en};
-  if(x.love){const e=tm(x.t.split('–')[1])+cum;T.make={a:e,b:e+Dt,prep:fm(tm(x.t.split('–')[0])+cum)};cum+=Dt}});
- return {T,mv,Dt};
+ const arr=ST.s.arrive?tm(ST.s.arrive):null,T=arr??PLAN,d=T-PLAN;
+ const left=G.filter(x=>ST.s[x.g]!='done'),rem=arr!=null?left.reduce((a,x)=>a+x.dur,0):23;
+ const sh={0:0,1:d,2:d-23,3:d-23+rem},love=items.find(x=>x.love),le=tm(love.t.split('–')[1])+sh[2];
+ return {arr,T,sh,rem,left,M:{a:le,b:le+rem,prep:fm(tm(love.t.split('–')[0])+sh[2])}};
 }
+let C;
 function render(){
- const {T,mv,Dt}=calc(),M=T.make;
- items.forEach(x=>{if(x.h)return;const t=T[x.i];x.T=shiftT(x.t,t.st,t.en);x.P=x.prep?shiftT(x.prep,t.st,t.st):'';
-  if(ST.s[x.g]=='moved'){x.T=fm(M.a)+'–'+fm(M.b);x.P=`愛心捐贈儀式開始時（約 ${M.prep}）到舞台右側排隊`}});
+ C=calc();const {arr,T,sh,left,M}=C,moved=arr!=null?left:[];
+ let par=null;
+ items.forEach(x=>{if(x.h)return;if(!x.sub)par=x;const v=sh[par.ph];x.T=shiftT(x.t,v,v);x.P=x.prep?shiftT(x.prep,v,v):'';
+  if(x.seg)x.T=arr!=null?`17:55–${fm(T)}`:'17:55 起';
+  if(x.g){const k=G.indexOf(x),st=ST.s[x.g];
+   if(st=='done'){x.T='';x.tt='已頒完';x.P=''}
+   else if(arr!=null){x.tt=fm(M.a)+'–'+fm(M.b);x.P=`愛心捐贈儀式開始時（約 ${M.prep}）到舞台右側排隊`}
+   else{x.tt='17:55 起依序';x.P=k==0?'17:45 起到舞台右側排隊':`頒到第 ${gnum(G[k-1])} 項時到舞台右側排隊`}}
+  else x.tt=x.T||(par.T)||'時間未定'});
  const end=items.find(x=>x.ti=='禮成');document.getElementById('endT').textContent=end.T;
- let pt2='';items.forEach(x=>{if(x.h)return;if(!x.sub)pt2=x.T;x.tt=ST.s[x.g]=='moved'?x.T:(x.T||pt2||'時間未定')});
  const ppl=x=>x.pp.length>3?`<details class="ppl"><summary>名單（${x.pp.length} 位）</summary>${x.pp.map(p=>esc(p.n)).join('、')}</details>`:x.pp.length?`<div class="ds">${x.pp.map(p=>esc(p.r)+'：'+esc(p.n)).join('　')}</div>`:'';
- const btn=x=>admin&&x.g?`<div class="ab">${ST.s[x.g]?`<button data-g="${x.g}" data-op="">${ST.s[x.g]=='moved'?'改回原位':'取消已頒完'}</button>`:`<button data-g="${x.g}" data-op="done">已頒完</button><button data-g="${x.g}" data-op="moved" class="mv">拉到晚宴補頒</button>`}</div>`:'';
- const row=(x,id=1)=>`<div class="it${x.sub?' sub':''}${ST.s[x.g]=='done'?' dn':''}"${id?` id="s${x.i}"`:''}><div class="tm">${esc(x.sub?(x.t&&ST.s[x.g]!='moved'?x.T:''):x.T||'')}</div><div class="nm">${x.n?esc(x.n)+'. ':(x.sub?'・':'')}${esc(x.ti)}${ST.s[x.g]=='done'?' <span class="ok">✓ 已頒完</span>':''}</div>${x.ds?`<div class="ds">${esc(x.ds)}</div>`:''}${ppl(x)}${btn(x)}</div>`;
+ const btn=x=>admin&&x.g?`<div class="ab">${ST.s[x.g]=='done'?`<button data-g="${x.g}" data-op="">取消已頒完</button>`:`<button data-g="${x.g}" data-op="done">已頒完</button>`}</div>`:'';
+ const row=(x,id=1)=>`<div class="it${x.sub?' sub':''}${ST.s[x.g]=='done'?' dn':''}"${id?` id="s${x.i}"`:''}><div class="tm">${esc(x.sub?(x.t?x.T:''):x.T||'')}</div><div class="nm">${x.n?esc(x.n)+'. ':(x.sub?'・':'')}${esc(x.ti)}${ST.s[x.g]=='done'?' <span class="ok">✓ 已頒完</span>':''}</div>${x.ds?`<div class="ds">${esc(x.ds)}</div>`:''}${ppl(x)}${btn(x)}</div>`;
  let h='';
  items.forEach(x=>{
-  if(x.h){h+=`<h2>${x.h}</h2>`;return}
-  if(ST.s[x.g]=='moved'){h+=`<div class="it sub gone"><div class="tm"></div><div class="nm">・${esc(x.ti)}　→ 已改到晚宴補頒</div></div>`;return}
+  if(x.h){h+=`<h2>${x.h.replace('19:41',end.T)}</h2>`;return}
+  if(x.g&&moved.includes(x)){h+=`<div class="it sub gone"><div class="tm"></div><div class="nm">・${esc(x.ti)}　→ 接到晚宴補頒</div></div>`;return}
   h+=row(x);
-  if(x.love&&mv.length)h+=`<div class="make"><div class="it"><div class="tm">${fm(M.a)}–${fm(M.b)}</div><div class="nm">★ 補頒：卸任理事長感恩敘獎</div><div class="ds">上半場沒頒到的項目，接在愛心捐贈儀式之後</div></div>${mv.map(x=>row(x)).join('')}</div>`;
+  if(x.seg&&admin)h+=`<div class="ab" style="margin:6px 0 10px 6.4em">${arr!=null?`<button data-arrive="">取消市長到場（${fm(T)}）</button>`:`<button data-arrive="1" class="mv">市長到場</button>`}</div>`;
+  if(x.love)h+=moved.length?`<div class="make"><div class="it"><div class="tm">${fm(M.a)}–${fm(M.b)}</div><div class="nm">★ 感恩敘獎接續</div><div class="ds">市長到場前沒頒到的項目，依序接在這裡</div></div>${moved.map(x=>row(x)).join('')}</div>`
+   :`<div class="it"><div class="tm">${arr!=null?'':'接續'}</div><div class="nm">★ 感恩敘獎接續</div><div class="ds">${arr!=null?'感恩敘獎已全部頒完，這段跳過':'市長到場前沒頒到的項目，依序接在這裡'}</div></div>`;
  });
  document.getElementById('list').innerHTML=h;
  document.getElementById('admBar').hidden=!admin;
@@ -300,16 +306,16 @@ function run(){
  R.innerHTML=Object.entries(by).map(([key,hs])=>{
   const name=hs[0].p.n.replace(/眞/g,'真'), nOrd=hs.filter(h=>h.x.ord).length;
   return `<div class="who"><b>${esc(name)}</b><span>共 ${hs.length} 段上台</span></div>`
-  +(nOrd?`<div class="tip">頒獎時請<b>提前到舞台右側</b>，依名單順序排隊；點下方項目可看您的排隊位置。${hs.some(h=>h.x.g&&!ST.s[h.x.g])?'<br>感謝敘獎如果中斷，沒頒到的會改在<b>愛心捐贈儀式之後補頒</b>，請留意主持人宣布。':''}</div>`:'')
+  +(nOrd?`<div class="tip">頒獎時請<b>提前到舞台右側</b>，依名單順序排隊；點下方項目可看您的排隊位置。${hs.some(h=>h.x.g)?'<br>感恩敘獎從 (1) 依序頒發，<b>市長到場前沒輪到的，改在晚宴愛心捐贈儀式之後</b>接續頒發，請留意主持人宣布。':''}</div>`:'')
   +hs.map(({x,p,k},j)=>{
    const isAtt=x.pp===att, b=isAtt?p.b:0, st=ST.s[x.g];
    const list=isAtt?(b==2?att.slice(40):att.slice(b*20,b*20+20)):x.pp, k0=isAtt?b*20:0;
    const qi=isAtt?k-b*20:k, pos=st=='done'?'已頒完':x.ord?`第 ${qi+1} 位`:'';
    const ex=isAtt?`第 ${b+1} 梯次（${b*20+1}–${b==2?61:b*20+20} 號）・本梯第 ${qi+1} 位`:x.ord?`本項共 ${x.pp.length} 位，您是第 ${k+1} 位上台`:(x.ds||'');
-   const mvd=st=='moved'?`<div class="qq" style="background:#fbe0d6"><b>已改到晚宴補頒</b>（愛心捐贈儀式之後）</div>`:'';
+   const mvd=x.g&&st!='done'&&C.arr!=null?`<div class="qq" style="background:#fbe0d6"><b>市長已到場，改到晚宴接續頒發</b>（愛心捐贈儀式之後）</div>`:'';
    const ql=x.ord&&st!='done'?`<div class="qq">${x.P}：<b>第 ${Math.floor(qi/11)+1} 排・第 ${qi%11+1} 位</b><br><small>舞台右側排 3 排、每排 11 人，第 1 位最靠右邊樓梯</small></div>`:'';
    const showList=x.ord||(x.pp.length>1&&x.pp.length<=20);
-   return `<details class="hit"${!many&&hs.length===1?' open':''}><summary><span class="t">${esc(x.tt)}</span><span class="ti">${esc(x.ti)}</span><span class="n">${pos}</span></summary><div class="d"><div class="ro">${esc(p.r)}</div>${mvd}${ql}<div class="ex">${st=='moved'?'晚宴流程・愛心捐贈儀式之後':x.part+(x.lab?'・'+x.lab:'')}　${esc(ex)}</div>${showList?chips(list,k0,key):''}</div></details>`}).join('');
+   return `<details class="hit"${!many&&hs.length===1?' open':''}><summary><span class="t">${esc(x.tt)}</span><span class="ti">${esc(x.ti)}</span><span class="n">${pos}</span></summary><div class="d"><div class="ro">${esc(p.r)}</div>${mvd}${ql}<div class="ex">${x.g&&st!='done'&&C.arr!=null?'晚宴流程・愛心捐贈儀式之後':x.part+(x.lab?'・'+x.lab:'')}　${esc(ex)}</div>${showList?chips(list,k0,key):''}</div></details>`}).join('');
  }).join('');
  hits.forEach(h=>{const e=document.getElementById('s'+h.x.i);e&&e.classList.add('on')});
 }
@@ -329,15 +335,11 @@ document.getElementById('admBtn').onclick=async()=>{
  else if(pw!==PW0)return alert('密碼不對');
  localStorage.setItem('adm_pw',pw);setAdmin(true)};
 let busy=Promise.resolve();
-document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=b.dataset.g,op=b.dataset.op,k=G.findIndex(x=>x.g==g),was=ST.s[g];
- // 連動：拉到晚宴 → 這項和後面還沒頒的全部一起拉；改回原位 → 這項和前面被拉走的一起回來
- let keys=[g];
- const sg=G[k].gs;
- if(op=='moved')keys=G.slice(k).filter(x=>x.gs==sg&&ST.s[x.g]!='done').map(x=>x.g);
- else if(!op&&was=='moved')keys=G.slice(0,k+1).filter(x=>x.gs==sg&&ST.s[x.g]=='moved').map(x=>x.g);
- keys.forEach(q=>{if(op)ST.s[q]=op;else delete ST.s[q]});render();run();
- sync='儲存中…';document.getElementById('admSync').textContent=sync;
- keys.forEach(q=>{busy=busy.then(()=>push({key:q,op}))})});
+const send=(key,op)=>{if(op)ST.s[key]=op;else delete ST.s[key];render();run();sync='儲存中…';document.getElementById('admSync').textContent=sync;busy=busy.then(()=>push({key,op}))};
+document.getElementById('list').addEventListener('click',e=>{
+ const a=e.target.closest('button[data-arrive]');
+ if(a){if(a.dataset.arrive){const t=prompt('市長到場時間（可修改）',new Date().toTimeString().slice(0,5));if(!t)return;if(!/^\d{1,2}:\d\d$/.test(t.trim()))return alert('時間格式請像 18:12');send('arrive',t.trim())}else if(confirm('取消市長到場？')) send('arrive','');return}
+ const b=e.target.closest('button[data-g]');if(b)send(b.dataset.g,b.dataset.op)});
 document.getElementById('admReset').onclick=()=>{if(confirm('把所有「已頒完」「拉到晚宴」都清掉，回到原本流程？')){ST.s={};render();run();push({reset:1})}};
 if(localStorage.getItem('adm_pw'))admin=true,document.getElementById('admBtn').textContent='離開管理',document.getElementById('flow').open=true;
 render();pull();setInterval(pull,15000);
