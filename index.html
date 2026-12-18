@@ -100,7 +100,7 @@ details.ppl summary{cursor:pointer;color:var(--gold)}
 .note{background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--soft);margin-top:14px}
 </style>
 <div class="wrap">
-<div id="admBar" hidden><b>管理模式</b>　感恩敘獎每一項下面有按鈕，按了大家手機約 15 秒內會更新。<br><span id="admSync"></span>　<button id="admReset" type="button">全部重設</button></div>
+<div id="admBar" hidden><b>管理模式</b>　按「拉到晚宴補頒」會連同後面還沒頒的項目一起拉過去；大家手機約 15 秒內更新。<br><span id="admSync"></span>　<button id="admReset" type="button">全部重設</button></div>
 <details id="flow"><summary>查看完整流程 ▾</summary>
 <div id="list"></div>
 <p class="note">依 12/14 討論後的調整版流程整理（20261216 更新）。以當天現場主持為準。</p>
@@ -328,10 +328,17 @@ document.getElementById('admBtn').onclick=async()=>{
  if(API){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pw,ping:1})});const d=await r.json();if(d.error)return alert('密碼不對');apply(d)}catch(e){return alert('連不上管理後台，請檢查網路')}}
  else if(pw!==PW0)return alert('密碼不對');
  localStorage.setItem('adm_pw',pw);setAdmin(true)};
-document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=b.dataset.g,op=b.dataset.op;
- if(op)ST.s[g]=op;else delete ST.s[g];render();push({key:g,op})});
+let busy=Promise.resolve();
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=b.dataset.g,op=b.dataset.op,k=G.findIndex(x=>x.g==g),was=ST.s[g];
+ // 連動：拉到晚宴 → 這項和後面還沒頒的全部一起拉；改回原位 → 這項和前面被拉走的一起回來
+ let keys=[g];
+ if(op=='moved')keys=G.slice(k).filter(x=>ST.s[x.g]!='done').map(x=>x.g);
+ else if(!op&&was=='moved')keys=G.slice(0,k+1).filter(x=>ST.s[x.g]=='moved').map(x=>x.g);
+ keys.forEach(q=>{if(op)ST.s[q]=op;else delete ST.s[q]});render();run();
+ sync='儲存中…';document.getElementById('admSync').textContent=sync;
+ keys.forEach(q=>{busy=busy.then(()=>push({key:q,op}))})});
 document.getElementById('admReset').onclick=()=>{if(confirm('把所有「已頒完」「拉到晚宴」都清掉，回到原本流程？')){ST.s={};render();run();push({reset:1})}};
-if(localStorage.getItem('adm_pw'))admin=true,document.getElementById('admBtn').textContent='離開管理';
+if(localStorage.getItem('adm_pw'))admin=true,document.getElementById('admBtn').textContent='離開管理',document.getElementById('flow').open=true;
 render();pull();setInterval(pull,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();run();Q.blur()});
