@@ -175,15 +175,15 @@ function base67(){
  // 動線：電梯口 → ①簽到 → ②繳費 → ③量身・領襯衫 → ④發放禮品 → ⑤照相 → ⑥進六廳
  const ST=(num,x,y,label,lp)=>({id:id(),t:'step',num,x,y,w:200,h:200,rot:0,label,lp,zone:'lift',seats:0});
  b.items.push(ST(1,2620,4480,'會員簽到','b'),ST(2,2050,4560,'會員收費','b'),ST(3,1300,4120,'量身・領襯衫','l'),ST(4,1000,3720,'發放禮品','l'),ST(5,1750,3650,'拍照','b'),ST(6,2370,3170,'入場','r'));
- b.items.push({id:id(),t:'route',lock:1,x:0,y:0,w:0,h:0,rot:0,label:'',zone:'lift',seats:0,pts:[[4020,4385],[4020,4290],[3000,4290],1,2,[1950,4300],3,4,5,6]});
+ b.items.push({id:id(),t:'route',lock:1,x:0,y:0,w:0,h:0,rot:0,label:'',zone:'lift',seats:0,pts:[[4020,4385],[4020,4290],[3000,4290],1,2,[1950,4300],3,4,5,[2370,3650],6]});
  b.items.push(SG(3110,D0+590,'報到動線','1 會員簽到（領背心＋上台提醒條）\n2 會員收費\n3 量身・領襯衫\n4 發放禮品\n5 拍照\n6 從六廳門入場'));
  b.items.push(SG(2560,D0+180,'貴賓簽到','內容：歷屆理事長・VIP 簽到\n提醒：在六廳門右邊，不要擋門'));
  return b;
 }
 const LAYOUTS={'56':{name:'五六廳',make:make56},'67':{name:'六七廳',make:base67,note:'六七廳（12/18 看場地後）報到動線：1 會員簽到 → 2 會員收費 → 3 量身・領襯衫 → 4 發放禮品 → 5 拍照 → 6 從六廳門入場。七廳門不開放。按「報到區」看放大圖。'}};
 let cur=localStorage.getItem('venue_cur')||'56',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue12_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue12_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue13_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const save=()=>{try{localStorage.setItem('venue13_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
 const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
