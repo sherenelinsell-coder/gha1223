@@ -302,7 +302,9 @@ function render(){
  let h='';
  items.forEach(x=>{
   if(x.h){h+=`<h2>${x.h.replace('19:41',end.T)}</h2>`;return}
-  if(x.g&&moved.includes(x)){h+=`<div class="it sub gone"><div class="tm"></div><div class="nm">・${esc(x.ti)}　→ 改到晚宴頒</div></div>`;return}
+  const rng=L=>{const runs=[];L.map(m=>+gnum(m).slice(1,-1)).forEach(n=>{const r=runs[runs.length-1];if(r&&r[1]==n-1)r[1]=n;else runs.push([n,n])});return runs.map(r=>r[0]==r[1]?`(${r[0]})`:r[1]==r[0]+1?`(${r[0]})(${r[1]})`:`(${r[0]})～(${r[1]})`).join('、')};
+  if(x.g&&moved.includes(x)){if(x!==moved[0])return;h+=`<div class="it sub gone"><div class="tm"></div><div class="nm">・${rng(moved)}　→ 改到晚宴頒</div></div>`;return}
+  if(x.g&&!admin&&ST.s[x.g]=='done'){const dn=G.filter(g=>ST.s[g.g]=='done');if(x!==dn[0])return;h+=`<div class="it sub dn"><div class="tm"></div><div class="nm">・${rng(dn)}　<span class="ok">✓ 已頒完</span></div></div>`;return}
   h+=row(x);
   if(x.love)h+=moved.length?`<div class="make"><div class="it"><div class="tm">${fm(M.a)}–${fm(M.b)}</div><div class="nm">★ 感恩敘獎（續）</div><div class="ds">上半場還沒頒到的，接著頒</div></div>${moved.map(x=>row(x)).join('')}</div>`
    :`<div class="it"><div class="tm">${arr!=null?'':'接續'}</div><div class="nm">★ 感恩敘獎（續）</div><div class="ds">${arr!=null?'上半場已全部頒完，這段跳過':'上半場還沒頒到的，接著頒'}</div></div>`;
