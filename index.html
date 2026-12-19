@@ -93,6 +93,7 @@ details.ppl summary{cursor:pointer;color:var(--gold)}
 .ab button.mv{background:#993c1d;border-color:#993c1d;color:#fff}
 .it.dn .nm,.it.gone .nm{color:var(--soft)}
 .it.gone{opacity:.75}
+.mov{display:inline-block;background:#d85a30;color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.6;vertical-align:1px}
 .ok{color:#3b6d11;font-size:15px;font-weight:700}
 .make{border:2px solid #d85a30;border-radius:12px;margin:8px 0;background:light-dark(#fff4ef,#3a2418)}
 #admBar{position:sticky;top:0;z-index:5;background:#2f6f73;color:#fff;border-radius:0 0 12px 12px;padding:10px 14px;font-size:15px;margin-top:16px}
@@ -197,7 +198,7 @@ S('3','17:30','典禮開始'),
 S('4','17:30–17:40','理事長進場（星光大道）','17:15 前到外面圓形大廳排隊；依序：現任理事長、歷屆榮譽理事長、新任理事長暨夫人，進場後一起合照',P('現任理事長進場|張瑞成;歷屆榮譽理事長進場|'+honor+';新任理事長暨夫人進場|陳炎生')),
 S('5','17:40–17:42','貴賓介紹'),
 S('6','17:42–17:55','張瑞成理事長致詞','',P('致詞|張瑞成')),
-S('7','17:55','卸任理事長感恩敘獎','照 (1)～(9) 的順序頒。市長來了就先停，還沒頒到的，晚宴「愛心捐贈」之後再頒。頒獎人：張瑞成理事長'),
+S('7','17:55','卸任理事長感恩敘獎','照順序頒，市長到了就暫停，沒頒到的改晚宴頒。頒獎人：張瑞成理事長'),
 SQ('','','(1) 臺中市工商發展投資策進會紀念品','',P('總幹事|陳學聖'),Q1),
 SQ('','','(2) 輔導理事長感謝紀念品（1 位）','',P('輔導理事長|郭元瑾'),Q1),
 SQ('','','(3) 榮譽理事長感謝紀念品（16 位）','',P('榮譽理事長|'+honor),Q1),
@@ -278,7 +279,7 @@ function render(){
  const end=items.find(x=>x.ti=='禮成');document.getElementById('endT').textContent=end.T;
  const ppl=x=>x.pp.length>3?`<details class="ppl"><summary>名單（${x.pp.length} 位）</summary>${x.pp.map(p=>esc(p.n)).join('、')}</details>`:x.pp.length?`<div class="ds">${x.pp.map(p=>esc(p.r)+'：'+esc(p.n)).join('　')}</div>`:'';
  const btn=x=>admin&&x.g?`<div class="ab">${ST.s[x.g]=='done'?`<button data-g="${x.g}" data-op="">取消已頒完</button>`:`<button data-g="${x.g}" data-op="done">已頒完</button>`}</div>`:'';
- const row=(x,id=1)=>`<div class="it${x.sub?' sub':''}${ST.s[x.g]=='done'?' dn':''}"${id?` id="s${x.i}"`:''}><div class="tm">${esc(x.sub?(x.t?x.T:''):x.T||'')}</div><div class="nm">${x.n?esc(x.n)+'. ':(x.sub?'・':'')}${esc(x.ti)}${ST.s[x.g]=='done'?' <span class="ok">✓ 已頒完</span>':''}</div>${x.ds?`<div class="ds">${esc(x.ds)}</div>`:''}${ppl(x)}${btn(x)}</div>`;
+ const row=(x,id=1)=>`<div class="it${x.sub?' sub':''}${ST.s[x.g]=='done'?' dn':''}"${id?` id="s${x.i}"`:''}><div class="tm">${esc(x.sub?(x.t?x.T:''):x.T||'')}</div><div class="nm">${x.n?esc(x.n)+'. ':(x.sub?'・':'')}${esc(x.ti)}${x.seg?' <span class="mov">時間會變動</span>':''}${ST.s[x.g]=='done'?' <span class="ok">✓ 已頒完</span>':''}</div>${x.ds?`<div class="ds">${esc(x.ds)}</div>`:''}${ppl(x)}${btn(x)}</div>`;
  let h='';
  items.forEach(x=>{
   if(x.h){h+=`<h2>${x.h.replace('19:41',end.T)}</h2>`;return}
@@ -306,7 +307,7 @@ function run(){
  R.innerHTML=Object.entries(by).map(([key,hs])=>{
   const name=hs[0].p.n.replace(/眞/g,'真'), nOrd=hs.filter(h=>h.x.ord).length;
   return `<div class="who"><b>${esc(name)}</b><span>共 ${hs.length} 段上台</span></div>`
-  +(nOrd?`<div class="tip">頒獎時請<b>提前到舞台右側</b>，依名單順序排隊；點下方項目可看您的排隊位置。${hs.some(h=>h.x.g)?'<br>感恩敘獎照 (1)(2)(3)… 的順序頒。市長來了就先停，<b>還沒領到的，晚宴「愛心捐贈」之後再頒</b>，請聽主持人宣布。':''}</div>`:'')
+  +(nOrd?`<div class="tip">頒獎請<b>提前到舞台右側</b>排隊，點下方項目看位置。${hs.some(h=>h.x.g)?'<br><span class="mov">時間會變動</span> 市長到了就暫停，沒領到的改晚宴頒。':''}</div>`:'')
   +hs.map(({x,p,k},j)=>{
    const isAtt=x.pp===att, b=isAtt?p.b:0, st=ST.s[x.g];
    const list=isAtt?(b==2?att.slice(40):att.slice(b*20,b*20+20)):x.pp, k0=isAtt?b*20:0;
@@ -315,7 +316,7 @@ function run(){
    const mvd=x.g&&st!='done'&&C.arr!=null?`<div class="qq" style="background:#fbe0d6"><b>改到晚宴「愛心捐贈」之後頒</b></div>`:'';
    const ql=x.ord&&st!='done'?`<div class="qq">${x.P}：<b>第 ${Math.floor(qi/11)+1} 排・第 ${qi%11+1} 位</b><br><small>舞台右側排 3 排、每排 11 人，第 1 位最靠右邊樓梯</small></div>`:'';
    const showList=x.ord||(x.pp.length>1&&x.pp.length<=20);
-   return `<details class="hit"${!many&&hs.length===1?' open':''}><summary><span class="t">${esc(x.tt)}</span><span class="ti">${esc(x.ti)}</span><span class="n">${pos}</span></summary><div class="d"><div class="ro">${esc(p.r)}</div>${mvd}${ql}<div class="ex">${x.g&&st!='done'&&C.arr!=null?'晚宴・愛心捐贈之後':x.part+(x.lab?'・'+x.lab:'')}　${esc(ex)}</div>${showList?chips(list,k0,key):''}</div></details>`}).join('');
+   return `<details class="hit"${!many&&hs.length===1?' open':''}><summary><span class="t">${esc(x.tt)}</span><span class="ti">${x.g&&st!='done'?'<span class="mov">時間會變動</span><br>':''}${esc(x.ti)}</span><span class="n">${pos}</span></summary><div class="d"><div class="ro">${esc(p.r)}</div>${mvd}${ql}<div class="ex">${x.g&&st!='done'&&C.arr!=null?'晚宴・愛心捐贈之後':x.part+(x.lab?'・'+x.lab:'')}　${esc(ex)}</div>${showList?chips(list,k0,key):''}</div></details>`}).join('');
  }).join('');
  hits.forEach(h=>{const e=document.getElementById('s'+h.x.i);e&&e.classList.add('on')});
 }
