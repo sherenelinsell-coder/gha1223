@@ -41,7 +41,8 @@ header p{margin:8px 0 0;color:#f6e3c4;font-size:16px}
 <form id="f"><label for="q">輸入您的名字，查詢上台項目</label>
 <div class="row"><input id="q" placeholder="例如：王鴻基" autocomplete="off" enterkeyhint="search"><button>查詢</button></div></form>
 <p class="hint">輸入兩個字以上即可，也可以輸入公司名稱。</p>
-<p class="hint"><a href="venue.html" style="color:var(--band);font-weight:700;font-size:17px">查看場地圖 →</a></p>
+<p class="hint" style="display:flex;gap:10px;flex-wrap:wrap"><button id="ovBtn" type="button" class="ovb">看流程總表</button><a class="ovb" href="venue.html">看場地圖</a></p>
+<p hidden><a href="venue.html" style="color:var(--band);font-weight:700;font-size:17px">查看場地圖 →</a></p>
 </div>
 </div>
 
@@ -73,7 +74,7 @@ header p{margin:8px 0 0;color:#f6e3c4;font-size:16px}
 .qq b{color:var(--me)}
 .qq small{color:var(--soft);font-size:14px}
 </style>
-<div class="wrap"><div id="res" aria-live="polite"></div></div>
+<div class="wrap"><div id="ov" hidden></div><div id="res" aria-live="polite"></div></div>
 
 <style>
 #flow{margin:24px 0 50px}
@@ -98,6 +99,20 @@ details.ppl summary{cursor:pointer;color:var(--gold)}
 .make{border:2px solid #d85a30;border-radius:12px;margin:8px 0;background:light-dark(#fff4ef,#3a2418)}
 #admBar{position:sticky;top:0;z-index:5;background:#2f6f73;color:#fff;border-radius:0 0 12px 12px;padding:10px 14px;font-size:15px;margin-top:16px}
 #admBar button{font:inherit;font-size:14px;border-radius:8px;border:1px solid #fff;background:none;color:#fff;padding:2px 10px;cursor:pointer}
+.ovb{font:inherit;font-weight:700;font-size:17px;border:2px solid var(--band);color:var(--band);background:var(--card);border-radius:12px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+#ov{margin-top:16px;background:var(--card);border-radius:14px;padding:12px 10px 14px;position:relative}
+#ov .live{font-size:13px;color:#2e7d4f;font-weight:700;margin:0 4px 8px}
+#ov .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative}
+#ov h3{font-family:"Noto Serif TC",serif;font-size:17px;color:var(--band);margin:0 0 4px;border-bottom:2px solid var(--gold);padding-bottom:2px}
+#ov .r{display:grid;grid-template-columns:3.15em 1fr;gap:3px;font-size:13px;line-height:1.3;padding:5px 2px;border-bottom:1px solid var(--line)}
+#ov .r b{color:var(--gold);font-weight:700;font-size:13px}
+#ov .r.k{font-weight:700}
+#ov .r.dn{opacity:.5}
+#ov .bx{border:2px solid #d85a30;border-radius:8px;background:light-dark(#fff1ea,#3a2418);padding:5px 4px;margin:3px 0}
+#ov .bx.d{border-style:dashed}
+#ov .bx small{display:block;color:#c4532a;font-size:12px;font-weight:700}
+#ov svg{position:absolute;inset:0;pointer-events:none;overflow:visible;width:100%;height:100%}
+#ov .nt{font-size:12.5px;color:var(--soft);margin:10px 4px 0}
 .note{background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--soft);margin-top:14px}
 </style>
 <div class="wrap">
@@ -261,7 +276,7 @@ const PLAN=tm('18:05'),gnum=x=>x.ti.match(/^\(\d+\)/)[0];
 let ST={s:{},v:0},admin=false,sync='';
 function calc(){
  const arr=ST.s.arrive?tm(ST.s.arrive):null,T=arr??PLAN,d=T-PLAN;
- const left=G.filter(x=>ST.s[x.g]!='done'),rem=arr!=null?left.reduce((a,x)=>a+x.dur,0):23;
+ const left=G.filter(x=>ST.s[x.g]!='done'),rem=arr!=null?(left.length?Math.max(33-(T-tm('17:55')),5):0):23;
  const sh={0:0,1:d,2:d-23,3:d-23+rem},love=items.find(x=>x.love),le=tm(love.t.split('–')[1])+sh[2];
  return {arr,T,sh,rem,left,M:{a:le,b:le+rem,prep:fm(tm(love.t.split('–')[0])+sh[2])}};
 }
@@ -290,10 +305,27 @@ function render(){
    :`<div class="it"><div class="tm">${arr!=null?'':'接續'}</div><div class="nm">★ 感恩敘獎（續）</div><div class="ds">${arr!=null?'上半場已全部頒完，這段跳過':'上半場還沒頒到的，接著頒'}</div></div>`;
  });
  document.getElementById('list').innerHTML=h;
+ const SN={'報到開始':'報到','開場表演｜金手獎薩克斯風樂團':'開場表演','理事長進場（星光大道）':'典禮開始・進場','新卸任理事長印信交接':'印信交接','頒發理事長當選證書・披掛職務肩帶':'當選證書・披肩帶','監交人 臺中市盧秀燕市長致詞':'盧秀燕市長致詞','頒發第21屆當選證書・幹部聘書':'當選證書・幹部聘書','晚宴開場・市長當選人何欣純致詞':'晚宴開場・何欣純致詞','感謝今日交接典禮贊助廠商':'感謝贊助廠商','11、12 月份壽星慶生':'11、12 月壽星慶生','世代傳承活力表演・薩克斯風表演':'世代傳承表演','典禮圓滿':'圓滿','各界致贈新任理事長紀念品':'各界致贈新任理事長禮','各界致贈卸任理事長紀念品':'各界致贈卸任理事長禮','新、卸任理事長互贈紀念品':'新卸任理事長互贈禮'};
+ const K=['理事長進場（星光大道）','新卸任理事長印信交接','禮成','典禮圓滿'],st0=t=>((t||'').match(/\d{1,2}:\d\d/)||[''])[0];
+ let col=0;const cols=['',''];
+ items.forEach(x=>{if(x.h){if(/晚宴/.test(x.h))col=1;return}if(x.sub||x.ti=='典禮開始')return;
+  const nm=/全勤/.test(x.ti)?'月例會出席全勤獎':(SN[x.ti]||x.ti);
+  if(x.seg){const allDone=G.every(g=>ST.s[g.g]=='done');cols[0]+=`<div class="bx" id="ovA"><div class="r" style="border:0;padding:0"><b>${st0(x.T)}</b><span>卸任理事長感恩敘獎<small>${arr!=null?`市長 ${fm(T)} 到場，暫停`:allDone?'已全部頒完':'(1)～(9) 照順序頒・時間會變動'}</small></span></div></div>`;return}
+  let tt=st0(x.T);if(/印信交接/.test(x.ti)&&arr==null)tt='市長到';
+  cols[col]+=`<div class="r${K.includes(x.ti)?' k':''}"><b>${tt}</b><span>${esc(nm)}</span></div>`;
+  if(x.love)cols[1]+=moved.length||arr==null?`<div class="bx d" id="ovB"><div class="r" style="border:0;padding:0"><b>${fm(M.a)}</b><span>感恩敘獎（續）<small>${moved.length?moved.map(gnum).join(' ')+' 移到這裡頒':'典禮沒頒到的，移到這裡'}</small></span></div></div>`:`<div class="r dn"><b></b><span>感恩敘獎（續）不用補頒</span></div>`;
+ });
+ document.getElementById('ov').innerHTML=`<p class="live">● 即時更新　${arr!=null?`市長 ${fm(T)} 已到場`:'時間以市長 18:05 到場估算'}</p><div class="cols"><div><h3>典禮</h3>${cols[0]}</div><div><h3>晚宴</h3>${cols[1]}</div><svg></svg></div><p class="nt">橘框的「感恩敘獎」會依市長到場時間移動，沒頒到的移到晚宴「愛心捐贈」之後。21:00 圓滿不變。</p>`;
+ drawArrow();
  document.getElementById('admBar').hidden=!admin;
  document.getElementById('admSync').textContent=sync;
 }
 
+function drawArrow(){const o=document.getElementById('ov');if(o.hidden)return;const c=o.querySelector('.cols'),A=document.getElementById('ovA'),B=document.getElementById('ovB'),sv=o.querySelector('svg');if(!A||!B){sv.innerHTML='';return}
+ const C=c.getBoundingClientRect(),a=A.getBoundingClientRect(),b=B.getBoundingClientRect(),x1=a.right-C.left,y1=a.top+a.height/2-C.top,x2=b.left-C.left-1,y2=b.top+b.height/2-C.top,mx=(x1+x2)/2;
+ sv.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#d85a30"/></marker></defs><path d="M${x1},${y1} C${mx+12},${y1} ${mx-12},${y2} ${x2},${y2}" fill="none" stroke="#d85a30" stroke-width="3.5" stroke-dasharray="7 4" marker-end="url(#ah)"/>`}
+document.getElementById('ovBtn').onclick=()=>{const o=document.getElementById('ov'),b=document.getElementById('ovBtn');o.hidden=!o.hidden;b.textContent=o.hidden?'看流程總表':'收起流程總表';drawArrow()};
+addEventListener('resize',drawArrow);
 const R=document.getElementById('res'),Q=document.getElementById('q');
 function run(){
  const q=N(Q.value);
