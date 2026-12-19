@@ -89,7 +89,7 @@ header p{margin:8px 0 0;color:#f6e3c4;font-size:16px}
 .it .names{grid-column:2;margin-top:4px;font-size:15px}
 details.ppl{grid-column:2;font-size:15px}
 details.ppl summary{cursor:pointer;color:var(--gold)}
-.ab{grid-column:2;display:flex;gap:8px;margin-top:6px}
+.ab{grid-column:2;display:flex;gap:8px;margin-top:4px}
 .ab button{font:inherit;font-size:16px;font-weight:700;padding:8px 12px;border-radius:10px;border:2px solid var(--gold);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
 .ab button.mv{background:#993c1d;border-color:#993c1d;color:#fff}
 .it.dn .nm,.it.gone .nm{color:var(--soft)}
@@ -97,7 +97,11 @@ details.ppl summary{cursor:pointer;color:var(--gold)}
 .mov{display:inline-block;background:#d85a30;color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.6;vertical-align:1px}
 .ok{color:#3b6d11;font-size:15px;font-weight:700}
 .make{border:2px solid #d85a30;border-radius:12px;margin:8px 0;background:light-dark(#fff4ef,#3a2418)}
-#admBar{position:sticky;top:0;z-index:5;background:#2f6f73;color:#fff;border-radius:0 0 12px 12px;padding:10px 14px;font-size:15px;margin-top:16px}
+#admBar{position:sticky;top:0;z-index:5;background:#2f6f73;color:#fff;border-radius:0 0 12px 12px;padding:8px 12px 10px;font-size:14px;margin-top:16px}
+#admBar .t1{display:flex;gap:10px;align-items:center}#admBar .t1 span{flex:1;opacity:.85}
+#admBar .big{display:block;width:100%;margin:8px 0 4px;font-size:18px;font-weight:700;padding:8px;border:0;border-radius:10px;background:#d85a30;color:#fff}
+#admBar .big.on{background:#fff;color:#2f6f73}
+#admBar .t2{font-size:13px;opacity:.85}
 #admBar button{font:inherit;font-size:14px;border-radius:8px;border:1px solid #fff;background:none;color:#fff;padding:2px 10px;cursor:pointer}
 .ovb{font:inherit;font-weight:700;font-size:17px;border:2px solid var(--band);color:var(--band);background:var(--card);border-radius:12px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-block}
 #ov{margin-top:16px;background:var(--card);border-radius:14px;padding:12px 10px 14px;position:relative}
@@ -116,7 +120,7 @@ details.ppl summary{cursor:pointer;color:var(--gold)}
 .note{background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--soft);margin-top:14px}
 </style>
 <div class="wrap">
-<div id="admBar" hidden><b>管理模式</b>　每頒完一項，按「已頒完」。市長進門，按「市長到場」。大家手機約 15 秒內更新。<br><span id="admSync"></span>　<button id="admReset" type="button">全部重設</button></div>
+<div id="admBar" hidden><div class="t1"><b>管理模式</b><span id="admSync"></span><button id="admReset" type="button">全部重設</button></div><button id="admArrive" type="button" class="big">市長到場</button><div class="t2">頒完一項，按該項的「已頒完」</div></div>
 <details id="flow"><summary>查看完整流程 ▾</summary>
 <div id="list"></div>
 <p class="note">依 12/14 討論後的調整版流程整理（20261216 更新）。以當天現場主持為準。</p>
@@ -300,7 +304,6 @@ function render(){
   if(x.h){h+=`<h2>${x.h.replace('19:41',end.T)}</h2>`;return}
   if(x.g&&moved.includes(x)){h+=`<div class="it sub gone"><div class="tm"></div><div class="nm">・${esc(x.ti)}　→ 改到晚宴頒</div></div>`;return}
   h+=row(x);
-  if(x.seg&&admin)h+=`<div class="ab" style="margin:6px 0 10px 6.4em">${arr!=null?`<button data-arrive="">取消市長到場（${fm(T)}）</button>`:`<button data-arrive="1" class="mv">市長到場</button>`}</div>`;
   if(x.love)h+=moved.length?`<div class="make"><div class="it"><div class="tm">${fm(M.a)}–${fm(M.b)}</div><div class="nm">★ 感恩敘獎（續）</div><div class="ds">上半場還沒頒到的，接著頒</div></div>${moved.map(x=>row(x)).join('')}</div>`
    :`<div class="it"><div class="tm">${arr!=null?'':'接續'}</div><div class="nm">★ 感恩敘獎（續）</div><div class="ds">${arr!=null?'上半場已全部頒完，這段跳過':'上半場還沒頒到的，接著頒'}</div></div>`;
  });
@@ -317,7 +320,7 @@ function render(){
  });
  document.getElementById('ov').innerHTML=`<p class="live">● 即時更新　${arr!=null?`市長 ${fm(T)} 已到場`:'時間以市長 18:05 到場估算'}</p><div class="cols"><div><h3>典禮</h3>${cols[0]}</div><div><h3>晚宴</h3>${cols[1]}</div><svg></svg></div><p class="nt">橘框的「感恩敘獎」會依市長到場時間移動，沒頒到的移到晚宴「愛心捐贈」之後。21:00 圓滿不變。</p>`;
  drawArrow();
- document.getElementById('admBar').hidden=!admin;
+ document.getElementById('admBar').hidden=!admin;{const ab=document.getElementById('admArrive');ab.textContent=arr!=null?`市長 ${fm(T)} 已到場（按這裡可取消）`:'市長到場';ab.classList.toggle('on',arr!=null);ab.dataset.arrive=arr!=null?'':'1'}
  document.getElementById('admSync').textContent=sync;
 }
 
@@ -369,10 +372,10 @@ document.getElementById('admBtn').onclick=async()=>{
  localStorage.setItem('adm_pw',pw);setAdmin(true)};
 let busy=Promise.resolve();
 const send=(key,op)=>{if(op)ST.s[key]=op;else delete ST.s[key];render();run();sync='儲存中…';document.getElementById('admSync').textContent=sync;busy=busy.then(()=>push({key,op}))};
-document.getElementById('list').addEventListener('click',e=>{
+const onClick=e=>{
  const a=e.target.closest('button[data-arrive]');
  if(a){if(a.dataset.arrive){const t=prompt('市長到場時間（可修改）',new Date().toTimeString().slice(0,5));if(!t)return;if(!/^\d{1,2}:\d\d$/.test(t.trim()))return alert('時間格式請像 18:12');send('arrive',t.trim())}else if(confirm('取消市長到場？')) send('arrive','');return}
- const b=e.target.closest('button[data-g]');if(b)send(b.dataset.g,b.dataset.op)});
+ const b=e.target.closest('button[data-g]');if(b)send(b.dataset.g,b.dataset.op)};document.getElementById('list').addEventListener('click',onClick);document.getElementById('admArrive').addEventListener('click',onClick);
 document.getElementById('admReset').onclick=()=>{if(confirm('把所有「已頒完」「拉到晚宴」都清掉，回到原本流程？')){ST.s={};render();run();push({reset:1})}};
 if(localStorage.getItem('adm_pw'))admin=true,document.getElementById('admBtn').textContent='離開管理',document.getElementById('flow').open=true;
 window.__slips=()=>{const by={};items.forEach(x=>{if(!x.pp)return;x.pp.forEach((p,k)=>{const key=N(p.n);(by[key]=by[key]||{n:p.n.replace(/眞/g,'真'),r:new Set,e:[]});
