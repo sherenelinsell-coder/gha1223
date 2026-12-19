@@ -377,7 +377,7 @@ document.getElementById('admReset').onclick=()=>{if(confirm('把所有「已頒�
 if(localStorage.getItem('adm_pw'))admin=true,document.getElementById('admBtn').textContent='離開管理',document.getElementById('flow').open=true;
 window.__slips=()=>{const by={};items.forEach(x=>{if(!x.pp)return;x.pp.forEach((p,k)=>{const key=N(p.n);(by[key]=by[key]||{n:p.n.replace(/眞/g,'真'),r:new Set,e:[]});
  const isAtt=x.pp===att,b=isAtt?p.b:0,qi=isAtt?k-b*20:k;
- by[key].e.push({ti:x.ti.replace(/（\d+ 位）/,''),t:x.g?'':(x.T||x.tt),g:!!x.g,pos:x.ord?`第 ${Math.floor(qi/11)+1} 排 第 ${qi%11+1} 位`:'',bat:isAtt?`第 ${b+1} 梯`:'',prep:x.ord?x.P:'',role:p.r,i:x.i})})});
+ by[key].e.push({ti:x.ti.replace(/（\d+ 位）/,''),t:x.g?'':(x.T||x.tt),g:!!x.g,pos:x.ord?`第 ${Math.floor(qi/11)+1} 排 第 ${qi%11+1} 位`:'',bat:isAtt?`第 ${b+1} 梯`:'',prep:x.ord?x.P:'',role:p.r,i:x.i,no:x.ord?qi+1:0,prev:x.ord&&qi>0?(isAtt?att[b*20+qi-1].n:x.pp[k-1].n):'',prev2:x.ord&&qi>1?(isAtt?att[b*20+qi-2].n:x.pp[k-2].n):''})})});
  return Object.values(by).map(o=>({n:o.n,e:o.e.sort((a,b)=>a.i-b.i)}))};
 render();pull();setInterval(pull,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
