@@ -172,7 +172,6 @@ function base67(){
  b.items.push(L(1790,D0+975,76,183,'收費','fee'),L(1790,D0+1185,76,183,'收費','fee'),L(1925,D0+1385,183,76,'收費','fee'));
  // 量身・領襯衫：圓形大廳左邊，貼走廊牆
  b.items.push(L(1000,D0+760,183,76,'量身','checkin'),L(1200,D0+760,183,76,'領襯衫','checkin'));
- b.items.push(L(520,D0+760,183,76,'背心區','checkin'),L(720,D0+760,183,76,'背心區','checkin'));
  // 動線：電梯口 → ①簽到 → ②繳費 → ③量身・領襯衫 → ④發放禮品 → ⑤照相 → ⑥進六廳
  const ST=(num,x,y,label,lp)=>({id:id(),t:'step',num,x,y,w:200,h:200,rot:0,label,lp,zone:'lift',seats:0});
  b.items.push(ST(1,2620,4480,'會員簽到','b'),ST(2,2050,4560,'會員收費','b'),ST(3,1300,4120,'量身・領襯衫','t'),ST(4,1000,3720,'伴手禮區','l'),ST(5,1750,3650,'背板拍照','b'),ST(6,2370,3620,'入場','r'));
@@ -181,11 +180,11 @@ function base67(){
  b.items.push(SG(2560,D0+180,'貴賓簽到','內容：歷屆理事長・貴賓報到\n提醒：在六廳門右邊，不要擋門'));
 
  // 12/22 正式座位表：廳內全部照表重排
- const keep=new Set(['非請勿入','書法老師','晾乾','發放','頒獎排隊']);
+ const keep=new Set(['書法老師','晾乾','發放','頒獎排隊']);
  b.items=b.items.filter(o=>o.lock||o.y>=3450||keep.has(o.label)||o.t=='step'||o.t=='route');
  b.items.forEach(o=>{if(o.label=='星光大道（升降台）')o.h=3450-492;if(o.label=='頒獎排隊'&&o.t=='block'){o.y=230;o.h=460}});
  b.items.push(B(1480,15,240,195,'控台（IBM 2張・4椅）','stage'));
- [2470,2660,2850,3040].forEach(x=>b.items.push(L(x,560,183,76,'禮品桌','gift')));
+ [[3052,100],[3140,100],[3052,295],[3140,295]].forEach(([x,y])=>b.items.push(L(x,y,76,183,'禮品桌','gift')));
  [[600,380],[790,380],[980,380],[600,480],[790,480],[980,480]].forEach(([x,y])=>b.items.push(L(x,y,183,76,'禮品桌','gift')));
  b.items.push(B(90,120,290,190,'控台','stage'));
  b.items.push(R(1934,1097,270,'主桌','main',12),R(2843,1097,270,'主桌\n10葷＋2素','main',12));
@@ -199,13 +198,13 @@ function base67(){
  const T7=[['大里廠協','大甲大里\n服務中心\n經濟日報\n兆豐銀行','一銀'],['大里廠協\n半桌','警友會','消防局'],['獅子會','同心佈施','家扶\n理事長\n聯誼會\n兄弟會'],['橡塑膠','真宗慈善','瑞成\n百姓公'],['預備桌','屯區1','屯區2'],['預備桌','品茂同仁','品茂同仁']];
  T7.forEach((r,i)=>r.forEach((l,j)=>b.items.push(R(X7[j],Y7[i],240,l,l=='預備桌'?'spare':'guest',/半桌/.test(l)?5:10))));
  b.items.forEach(o=>{if(o.label=='七廳門（不開放）')o.label='七廳門（不開放・紅龍 2 支）'});
- b.items.forEach(o=>{if(o.label=='非請勿入'&&o.x>2500)o.y=700});
+ {const m=b.items.find(o=>o.t=='sign'&&o.label=='會場大地圖'),e=b.items.find(o=>o.t=='sign'&&o.label=='電梯口方向牌');if(m&&e){e.x=m.x;e.y=m.y;b.items.splice(b.items.indexOf(m),1)}}
  return b;
 }
 const LAYOUTS={'67':{name:'六七廳',make:base67,note:'六七廳（12/22 正式座位表）報到動線：1 會員簽到 → 2 會員收費 → 3 量身・領襯衫 → 4 伴手禮區 → 5 背板拍照 → 6 從六廳門入場。七廳門不開放。按「報到區」看放大圖。'}};
 let cur='67',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue16_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue16_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue17_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const save=()=>{try{localStorage.setItem('venue17_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
 const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
