@@ -35,7 +35,7 @@ header h1{margin:2px 0 0;font-size:22px}
 .stats b{color:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;padding:6px 12px 10px;background:var(--card);font-size:14px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
-.sl{padding:4px 12px 8px;background:var(--card)}.sl h3{margin:6px 0;font-size:17px;color:#7a3e00}.sl div{border-left:5px solid #e07a00;background:#fff8e6;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:15px;white-space:pre-wrap}.sl b{color:#7a3e00}
+.sl{padding:4px 12px 8px;background:var(--card)}.sl h3{margin:6px 0;font-size:17px;color:#7a3e00}.sl div{display:flex;gap:10px;border-left:4px solid #e07a00;background:#fff8e6;border-radius:6px;padding:5px 9px;margin:4px 0;font-size:15px;line-height:1.4}.sl b{color:#7a3e00;flex:0 0 6.2em}.sl span{flex:1}.sl i{display:block;font-style:normal;font-size:13px;color:#8a6a4a}
 .note{padding:6px 12px;font-size:14px;color:#8c2f1f;background:#fde8b8}
 .more{padding:10px 12px 30px;display:flex;gap:6px;flex-wrap:wrap}
 .more button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;min-height:36px}
@@ -283,7 +283,7 @@ function drawItem(o,g){
  }
 }
 const shade=c=>c;
-function signList(){const l=D.items.filter(o=>o.t=='sign');document.getElementById('signs').innerHTML=l.length?`<div class="sl"><h3>指示牌清單（${l.length}）</h3>${l.map(o=>`<div><b>${esc2(o.label)}</b>\n${esc2(o.note||'')}</div>`).join('')}</div>`:''}
+function signList(){const l=D.items.filter(o=>o.t=='sign');document.getElementById('signs').innerHTML=l.length?`<div class="sl"><h3>指示牌清單（${l.length}）</h3>${l.map(o=>{const ls=String(o.note||'').split('\n').map(x=>x.trim()).filter(Boolean);let c=[],t=[];ls.forEach(x=>{if(x.startsWith('提醒：'))t.push(x.slice(3));else c.push(x.replace(/^內容：/,''))});return `<div><b>${esc2(o.label)}</b><span>${esc2(c.join(c.length>2?' → ':'　'))}${t.length?`<i>${esc2(t.join('；'))}</i>`:''}</span></div>`}).join('')}</div>`:''}
 const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function stats(){
  const r=D.items.filter(o=>o.t=='round'&&o.zone!='outside'),c=z=>r.filter(o=>o.zone==z).length;
