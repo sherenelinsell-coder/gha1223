@@ -208,7 +208,7 @@ const choir=uniq([...bd,...sv,...sc,...cm,...cv,...ad]).map(p=>({n:p.n,r:'上台
 
 const S=(n,t,ti,ds='',pp=[],sub=0,ord=0)=>({n,t,ti,ds,pp,sub,ord});
 const H=h=>({h});
-const Q1='17:45 起到舞台右側排隊',Q2='18:30 起到舞台右側排隊',Q3='大合照拍完，直接到舞台右側排隊',Q4='20:10 起到舞台右側排隊';
+const Q1='17:45 起到舞台左側排隊',Q2='18:30 起到舞台左側排隊',Q3='大合照拍完，直接到舞台左側排隊',Q4='20:10 起到舞台左側排隊';
 const SQ=(n,t,ti,ds,pp,prep,sub=1)=>Object.assign(S(n,t,ti,ds,pp,sub,1),{prep});
 const F=[
 H('典禮流程（17:00 起）'),
@@ -295,10 +295,10 @@ function render(){
   if(x.seg)x.T=arr!=null?`17:55–${fm(T)}`:'17:55 起';
   if(x.g){const k=G.indexOf(x),st=ST.s[x.g];
    if(st=='done'){x.T='';x.tt='已頒完';x.P=''}
-   else if(arr!=null){x.tt=fm(M.a)+'–'+fm(M.b);x.P=`約 ${fm(M.a-10)} 到舞台右側排隊（晚宴各界致贈時）`}
-   else{x.tt='17:55 開始';x.P=k==0?'17:45 請到舞台右側排隊':`第 ${gnum(G[k-1])} 項上台時，請到舞台右側排隊`}}
+   else if(arr!=null){x.tt=fm(M.a)+'–'+fm(M.b);x.P=`約 ${fm(M.a-10)} 到舞台左側排隊（晚宴各界致贈時）`}
+   else{x.tt='17:55 開始';x.P=k==0?'17:45 請到舞台左側排隊':`第 ${gnum(G[k-1])} 項上台時，請到舞台左側排隊`}}
   else x.tt=x.T||(par.T)||'時間未定';
-  if(x.att){x.T=fm(M.a)+'–'+fm(M.b);x.tt=x.T;x.P=`約 ${fm(M.a-10)} 到舞台右側排隊（感恩敘獎（續）的最後一項）`}});
+  if(x.att){x.T=fm(M.a)+'–'+fm(M.b);x.tt=x.T;x.P=`約 ${fm(M.a-10)} 到舞台左側排隊（感恩敘獎（續）的最後一項）`}});
  const end=items.find(x=>x.ti=='禮成');document.getElementById('endT').textContent=end.T;
  const ppl=x=>x.pp.length>3?`<details class="ppl"><summary>名單（${x.pp.length} 位）</summary>${x.pp.map(p=>esc(p.n)).join('、')}</details>`:x.pp.length?`<div class="ds">${x.pp.map(p=>esc(p.r)+'：'+esc(p.n)).join('　')}</div>`:'';
  const btn=x=>admin&&x.g?`<div class="ab">${ST.s[x.g]=='done'?`<button data-g="${x.g}" data-op="">取消已頒完</button>`:`<button data-g="${x.g}" data-op="done">已頒完</button>`}</div>`:'';
@@ -348,14 +348,14 @@ function run(){
  R.innerHTML=Object.entries(by).map(([key,hs])=>{
   const name=hs[0].p.n.replace(/眞/g,'真'), nOrd=hs.filter(h=>h.x.ord).length;
   return `<div class="who"><b>${esc(name)}</b><span>共 ${hs.length} 段上台</span></div>`
-  +(nOrd?`<div class="tip">頒獎請<b>提前到舞台右側</b>排隊，點下方項目看位置。${hs.some(h=>h.x.g)?'<br><span class="mov">時間會變動</span> 市長到了就暫停，沒領到的改晚宴頒。':''}</div>`:'')
+  +(nOrd?`<div class="tip">頒獎請<b>提前到舞台左側</b>排隊，點下方項目看位置。${hs.some(h=>h.x.g)?'<br><span class="mov">時間會變動</span> 市長到了就暫停，沒領到的改晚宴頒。':''}</div>`:'')
   +hs.map(({x,p,k},j)=>{
    const isAtt=x.pp===att, b=isAtt?p.b:0, st=ST.s[x.g];
    const list=isAtt?(b==2?att.slice(40):att.slice(b*20,b*20+20)):x.pp, k0=isAtt?b*20:0;
    const qi=isAtt?k-b*20:k, pos=st=='done'?'已頒完':x.ord?`第 ${qi+1} 位`:'';
    const ex=isAtt?`第 ${b+1} 梯次（${b*20+1}–${b==2?att.length:b*20+20} 號）・本梯第 ${qi+1} 位`:x.ord?`本項共 ${x.pp.length} 位，您是第 ${k+1} 位上台`:(x.ds||'');
    const mvd=x.g&&st!='done'&&C.arr!=null?`<div class="qq" style="background:#fbe0d6"><b>改到晚宴「各界致贈」之後頒</b></div>`:'';
-   const ql=x.ord&&st!='done'?`<div class="qq">${x.P}：<b>第 ${Math.floor(qi/11)+1} 排・第 ${qi%11+1} 位</b><br><small>舞台右側排 3 排、每排 11 人，第 1 位最靠右邊樓梯</small></div>`:'';
+   const ql=x.ord&&st!='done'?`<div class="qq">${x.P}：<b>第 ${Math.floor(qi/11)+1} 排・第 ${qi%11+1} 位</b><br><small>舞台左側排 3 排、每排 11 人，第 1 位最靠右邊樓梯</small></div>`:'';
    const showList=x.ord||(x.pp.length>1&&x.pp.length<=20);
    return `<details class="hit"${!many&&hs.length===1?' open':''}><summary><span class="t">${esc(x.tt)}</span><span class="ti">${x.g&&st!='done'?'<span class="mov">時間會變動</span><br>':''}${esc(x.ti)}</span><span class="n">${pos}</span></summary><div class="d"><div class="ro">${esc(p.r)}</div>${mvd}${ql}<div class="ex">${x.g&&st!='done'&&C.arr!=null?'晚宴・愛心捐贈之後':x.part+(x.lab?'・'+x.lab:'')}　${esc(ex)}</div>${showList?chips(list,k0,key):''}</div></details>`}).join('');
  }).join('');
