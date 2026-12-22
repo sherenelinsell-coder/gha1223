@@ -166,7 +166,7 @@ function base67(){
  b.items.push(B(1450,D0+20,600,60,'背板處（拍照）','photo'));
  b.items.push(L(2600,D0+40,183,76,'歷屆理事長','vip'),L(2820,D0+40,183,76,'貴賓報到','vip'));
  // 圓形大廳：報到區 U 字型，桌子貼邊（後面不用放禮品）
- b.items.forEach(o=>{if(o.label=='進場隊伍整隊'){o.x=2200;o.y=D0+300;o.w=500;o.h=300;o.label='進場隊伍整隊（臨時）'}});
+ b.items.forEach(o=>{if(o.label=='進場隊伍整隊'){o.x=2200;o.y=D0+420;o.w=500;o.h=300;o.label='進場隊伍整隊（臨時）'}});
  b.items.push(L(2835,D0+925,76,183,'1','checkin'),L(2835,D0+1135,76,183,'2','checkin'));
  ['3','4','5'].forEach((l,i)=>b.items.push(L(2207+i*228,D0+1375,183,76,l,'checkin')));
  b.items.push({id:id(),t:'legend',x:3050,y:D0+930,w:540,h:700,rot:0,label:'報到桌',zone:'checkin',seats:0,lines:['1　屯區','2　潭雅神','3　南區・西北','4　甲安埔・后豐','5　大烏龍・海線','收費　左邊3張']});
@@ -175,7 +175,7 @@ function base67(){
  b.items.push(L(1000,D0+760,183,76,'量身','checkin'),L(1200,D0+760,183,76,'領襯衫','checkin'));
  // 動線：電梯口 → ①簽到 → ②繳費 → ③量身・領襯衫 → ④發放禮品 → ⑤照相 → ⑥進六廳
  const ST=(num,x,y,label,lp)=>({id:id(),t:'step',num,x,y,w:200,h:200,rot:0,label,lp,zone:'lift',seats:0});
- b.items.push(ST(1,2620,4480,'會員簽到','b'),ST(2,2050,4560,'會員收費','b'),ST(3,1300,4120,'量身・領襯衫','t'),ST(4,1000,3720,'伴手禮區','l'),ST(5,1750,3650,'背板拍照','b'),ST(6,2370,3620,'入場','r'));
+ b.items.push(ST(1,2620,4480,'會員簽到','b'),ST(2,2050,4560,'會員收費','b'),ST(3,1300,4120,'量身・領襯衫','t'),ST(4,1000,3720,'伴手禮區','l'),ST(5,1750,3650,'背板拍照','b'),ST(6,2370,3600,'入場','b'));
  b.items.push({id:id(),t:'route',lock:1,x:0,y:0,w:0,h:0,rot:0,label:'',zone:'lift',seats:0,pts:[[4020,4385],[4020,4290],[3000,4290],1,2,[1950,4300],3,4,5,6,[2370,3330]]});
  b.items.push(SG(3110,D0+590,'報到動線','1 會員簽到（領背心＋上台提醒條）\n2 會員收費\n3 量身・領襯衫\n4 伴手禮區\n5 背板拍照\n6 從六廳門入場'));
  b.items.push(SG(2560,D0+180,'貴賓簽到','內容：歷屆理事長・貴賓報到\n提醒：在六廳門右邊，不要擋門'));
@@ -204,8 +204,8 @@ function base67(){
 }
 const LAYOUTS={'67':{name:'六七廳',make:base67,note:'六七廳（12/22 正式座位表）報到動線：1 會員簽到 → 2 會員收費 → 3 量身・領襯衫 → 4 伴手禮區 → 5 背板拍照 → 6 從六廳門入場。七廳門不開放。按「報到區」看放大圖。'}};
 let cur='67',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue21_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue21_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue22_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const save=()=>{try{localStorage.setItem('venue22_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
 const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
