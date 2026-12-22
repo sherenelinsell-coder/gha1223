@@ -84,8 +84,8 @@ dialog input{font:inherit;width:100%;padding:6px 8px;margin:4px 0 10px;border:1.
 
 <script>
 {
-const Z={main:['主桌','#c8371d'],guest:['一般桌','#e3b04b'],band:['樂團桌','#7b5ea7'],spare:['備用桌','#b9b2a8'],checkin:['報到','#a8781f'],fee:['收費','#8c5a10'],vip:['貴賓','#1d6a8a'],gift:['禮品・頒獎','#9b59b6'],queue:['排隊區','#e9a23b'],stage:['舞台・設備','#5c4632'],art:['書法揮毫','#6b8e5a'],door:['門','#2e8b57'],photo:['打卡拍照','#b8327a'],lift:['電梯・動線','#2f6f73'],sign:['指示牌','#e07a00'],outside:['廳外（走廊・大廳）','#9c8f7a'],other:['其他','#8a9aa8']};
-const TXT={lift:'#fff',main:'#fff',band:'#fff',checkin:'#fff',fee:'#fff',vip:'#fff',gift:'#fff',stage:'#fff',art:'#fff',door:'#fff'};
+const Z={main:['主桌','#c8371d'],guest:['一般桌','#e3b04b'],band:['樂團桌','#7b5ea7'],spare:['備用桌','#b9b2a8'],checkin:['報到','#a8781f'],fee:['收費','#8c5a10'],vip:['貴賓','#1d6a8a'],gift:['禮品・頒獎','#9b59b6'],queue:['排隊區','#e9a23b'],stage:['舞台・設備','#5c4632'],art:['書法揮毫','#6b8e5a'],door:['門','#2e8b57'],photo:['打卡拍照','#b8327a'],lift:['電梯・動線','#2f6f73'],sign:['指示牌','#e07a00'],outside:['廳外（走廊・大廳）','#9c8f7a'],other:['其他','#8a9aa8'],toilet:['洗手間','#3b7fb5']};
+const TXT={toilet:'#fff',lift:'#fff',main:'#fff',band:'#fff',checkin:'#fff',fee:'#fff',vip:'#fff',gift:'#fff',stage:'#fff',art:'#fff',door:'#fff'};
 let uid=1;const id=()=>'i'+(uid++);
 const R=(x,y,d,label,zone,seats=10)=>({id:id(),t:'round',x,y,w:d,h:d,rot:0,label,zone,seats});
 const L=(x,y,w,h,label,zone,seats=0)=>({id:id(),t:'long',x,y,w,h,rot:0,label,zone,seats});
@@ -143,6 +143,7 @@ function base56(){
 }
 function make56(){const b=base56();b.items.unshift(...outside(0));b.items.push(AR(2680,3510,840,'up'),SG(2900,3500,'五廳門外','內容：↑ 報到請進五廳　｜　← 打卡拍照往旁邊\n提醒：門外 1 個'));return b
 }
+function WC(){const D0=3450;return [Object.assign(FIX(B(-140,D0+560,640,140,'← 洗手間（八廳・九廳方向走到底）','toilet')),{wc:1}),Object.assign(AR(-140,D0+730,640,'left'),{wc:1,zone:'toilet'}),Object.assign(SG(540,D0+690,'洗手間方向','內容：← 洗手間（往八廳、九廳方向走到底）\n提醒：另一間在一廳旁（右邊），比較遠'),{wc:1})]}
 function base67(){
  const b=base56(),W=3410;
  b.items.forEach(o=>{const ww=o.t=='round'?0:o.w;o.x=o.t=='round'?W-o.x:W-o.x-ww;o.id=id();});
@@ -200,11 +201,13 @@ function base67(){
  T7.forEach((r,i)=>r.forEach((l,j)=>b.items.push(R(X7[j],Y7[i],240,l,l=='預備桌'?'spare':'guest',/半桌/.test(l)?5:10))));
  b.items.forEach(o=>{if(o.label=='七廳門（不開放）')o.label='七廳門（不開放・紅龍 2 支）'});
  {const m=b.items.find(o=>o.t=='sign'&&o.label=='會場大地圖'),e=b.items.find(o=>o.t=='sign'&&o.label=='電梯口方向牌');if(m&&e){e.x=m.x;e.y=m.y;b.items.splice(b.items.indexOf(m),1)}}
+ // 洗手間：二樓平面圖，最近的在左邊（八廳、九廳方向走到底）；右邊一廳旁也有一間
+ b.items.push(...WC());
  return b;
 }
 const LAYOUTS={'67':{name:'六七廳',make:base67,note:'六七廳（12/22 正式座位表）報到動線：1 會員簽到 → 2 會員收費 → 3 量身・領襯衫 → 4 伴手禮區 → 5 背板拍照 → 6 從六廳門入場。七廳門不開放。按「報到區」看放大圖。'}};
 let cur='67',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue22_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue22_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());if(!s.items.some(o=>o.wc))s.items.push(...WC());return s}}catch(e){}return LAYOUTS[k].make()};
 const save=()=>{try{localStorage.setItem('venue22_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
