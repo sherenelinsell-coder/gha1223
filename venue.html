@@ -41,6 +41,7 @@ header h1{margin:2px 0 0;font-size:22px}
 .more button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;min-height:36px}
 dialog{border:0;border-radius:16px;padding:16px;max-width:92vw}
 dialog input{font:inherit;width:100%;padding:6px 8px;margin:4px 0 10px;border:1.5px solid var(--line);border-radius:8px}
+.pub #zin,.pub #zout,.pub #edit,.pub #stats,.pub #signs,.pub #exp,.pub #imp,.pub #reset{display:none!important}
 </style>
 </head>
 <body>
@@ -52,7 +53,7 @@ dialog input{font:inherit;width:100%;padding:6px 8px;margin:4px 0 10px;border:1.
 <div class="bar">
 <div class="tabs" id="tabs" hidden></div><input id="q" type="search" placeholder="找桌子，例如：潭雅神" style="margin-right:6px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;min-height:38px;width:12em"><span id="qn" style="font-size:14px;color:#c8371d;font-weight:700"></span>
 <span class="sp"></span>
-<button id="regBtn">各區範圍</button><button id="vmain" class="vw on">主場地</button><button id="vall" class="vw">含外廳</button><button id="vchk" class="vw">報到區</button><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button>
+<button id="vmain" class="vw on">主場地</button><button id="vall" class="vw">含外廳</button><button id="vchk" class="vw">報到區</button><button id="regBtn">各區範圍</button><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button>
 <button class="edit" id="edit">編輯</button>
 </div>
 <div class="note" id="note" hidden></div>
@@ -83,6 +84,7 @@ dialog input{font:inherit;width:100%;padding:6px 8px;margin:4px 0 10px;border:1.
 <dialog id="dlg"><form method="dialog" id="dform"></form></dialog>
 
 <script>
+if(!/edit/.test(location.hash+location.search))document.documentElement.classList.add('pub');
 {
 const Z={main:['主桌','#c8371d'],guest:['一般桌','#e3b04b'],band:['樂團桌','#7b5ea7'],spare:['備用桌','#b9b2a8'],checkin:['報到','#a8781f'],fee:['收費','#8c5a10'],vip:['貴賓','#1d6a8a'],gift:['禮品・頒獎','#9b59b6'],queue:['排隊區','#e9a23b'],stage:['舞台・設備','#5c4632'],art:['書法揮毫','#6b8e5a'],door:['門','#2e8b57'],photo:['打卡拍照','#b8327a'],lift:['電梯・動線','#2f6f73'],sign:['指示牌','#e07a00'],outside:['廳外（走廊・大廳）','#9c8f7a'],other:['其他','#8a9aa8'],toilet:['洗手間','#3b7fb5']};
 const TXT={toilet:'#fff',lift:'#fff',main:'#fff',band:'#fff',checkin:'#fff',fee:'#fff',vip:'#fff',gift:'#fff',stage:'#fff',art:'#fff',door:'#fff'};
@@ -205,7 +207,7 @@ function base67(){
  b.items.push(...WC());
  return b;
 }
-const LAYOUTS={'67':{name:'六七廳',make:base67,note:'六七廳（12/22 正式座位表）報到動線：1 會員簽到 → 2 會員收費 → 3 量身・領襯衫 → 4 伴手禮區 → 5 背板拍照 → 6 從六廳門入場。七廳門不開放。按「報到區」看放大圖。'}};
+const LAYOUTS={'67':{name:'六七廳',make:base67,note:'報到動線：1 會員簽到 → 2 會員收費 → 3 量身・領襯衫 → 4 伴手禮區 → 5 背板拍照 → 6 從六廳門入場。七廳門不開放。按「報到區」看放大圖。'}};
 let cur='67',D,editing=false,sel=null,scale=1;
 const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue22_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());if(!s.items.some(o=>o.wc))s.items.push(...WC());return s}}catch(e){}return LAYOUTS[k].make()};
 const save=()=>{try{localStorage.setItem('venue22_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
