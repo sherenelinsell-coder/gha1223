@@ -52,7 +52,7 @@ dialog input{font:inherit;width:100%;padding:6px 8px;margin:4px 0 10px;border:1.
 <div class="bar">
 <div class="tabs" id="tabs" hidden></div><input id="q" type="search" placeholder="找桌子，例如：潭雅神" style="margin-right:6px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;min-height:38px;width:12em"><span id="qn" style="font-size:14px;color:#c8371d;font-weight:700"></span>
 <span class="sp"></span>
-<button id="vmain" class="vw on">主場地</button><button id="vall" class="vw">含外廳</button><button id="vchk" class="vw">報到區</button><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button>
+<button id="regBtn">各區範圍</button><button id="vmain" class="vw on">主場地</button><button id="vall" class="vw">含外廳</button><button id="vchk" class="vw">報到區</button><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button>
 <button class="edit" id="edit">編輯</button>
 </div>
 <div class="note" id="note" hidden></div>
@@ -169,7 +169,7 @@ function base67(){
  b.items.forEach(o=>{if(o.label=='進場隊伍整隊'){o.x=2200;o.y=D0+300;o.w=500;o.h=300;o.label='進場隊伍整隊（臨時）'}});
  b.items.push(L(2835,D0+925,76,183,'1','checkin'),L(2835,D0+1135,76,183,'2','checkin'));
  ['3','4','5'].forEach((l,i)=>b.items.push(L(2207+i*228,D0+1375,183,76,l,'checkin')));
- b.items.push({id:id(),t:'legend',x:3050,y:D0+930,w:540,h:630,rot:0,label:'報到桌',zone:'checkin',seats:0,lines:['1　屯區','2　潭雅神','3　南區・西北','4　甲安埔・后豐','5　大烏龍・海線','收費　左邊3張']});
+ b.items.push({id:id(),t:'legend',x:3050,y:D0+930,w:540,h:700,rot:0,label:'報到桌',zone:'checkin',seats:0,lines:['1　屯區','2　潭雅神','3　南區・西北','4　甲安埔・后豐','5　大烏龍・海線','收費　左邊3張']});
  b.items.push(L(1790,D0+975,76,183,'收費','fee'),L(1790,D0+1185,76,183,'收費','fee'),L(1925,D0+1385,183,76,'收費','fee'));
  // 量身・領襯衫：圓形大廳左邊，貼走廊牆
  b.items.push(L(1000,D0+760,183,76,'量身','checkin'),L(1200,D0+760,183,76,'領襯衫','checkin'));
@@ -204,8 +204,8 @@ function base67(){
 }
 const LAYOUTS={'67':{name:'六七廳',make:base67,note:'六七廳（12/22 正式座位表）報到動線：1 會員簽到 → 2 會員收費 → 3 量身・領襯衫 → 4 伴手禮區 → 5 背板拍照 → 6 從六廳門入場。七廳門不開放。按「報到區」看放大圖。'}};
 let cur='67',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue20_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue20_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue21_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());return s}}catch(e){}return LAYOUTS[k].make()};
+const save=()=>{try{localStorage.setItem('venue21_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
 const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
@@ -244,7 +244,7 @@ function drawItem(o,g){
   return}
  if(o.t=='legend'){el('rect',{x:o.x,y:o.y,width:o.w,height:o.h,rx:24,fill:'#fffdf8',stroke:S?'#c8371d':'#a8781f','stroke-width':S?14:8},it);
   const h=el('text',{x:o.x+o.w/2,y:o.y+85,'text-anchor':'middle','font-size':70,'font-weight':800,fill:'#8c5a10'},it);h.textContent=o.label;
-  o.lines.forEach((l,i)=>{const t=el('text',{x:o.x+36,y:o.y+170+i*80,'font-size':60,'font-weight':700,fill:'#3a2a1a'},it);t.textContent=l});return}
+  o.lines.forEach((l,i)=>{const t=el('text',{x:o.x+36,y:o.y+170+i*80,'font-size':60,'font-weight':700,fill:'#3a2a1a'},it);t.textContent=l});const hn=el('text',{x:o.x+o.w/2,y:o.y+o.h-30,'text-anchor':'middle','font-size':38,'font-weight':700,fill:'#2f6f73'},it);hn.textContent='點這裡看各區範圍 ›';it.style.cursor='pointer';return}
  if(o.t=='step'){const R0=100;el('circle',{cx:o.x,cy:o.y,r:R0,fill:'#2f6f73',stroke:S?'#c8371d':'#fff','stroke-width':S?18:12},it);
   const n=el('text',{x:o.x,y:o.y+46,'text-anchor':'middle','font-size':130,'font-weight':800,fill:'#fff'},it);n.textContent=o.num;
   const fs=74,pw=o.label.length*fs+70,ph=124,lp=o.lp||'b';
@@ -303,7 +303,10 @@ const ed=document.getElementById('ed');
 document.getElementById('edit').onclick=e=>{editing=!editing;e.target.classList.toggle('on',editing);e.target.textContent=editing?'結束編輯':'編輯';ed.classList.toggle('show',editing);svg.classList.toggle('editing',editing);if(!editing)sel=null;form();draw()};
 const pt=ev=>{const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
 let drag=null;
-svg.addEventListener('click',ev=>{if(editing)return;const g=ev.target.closest('[data-id]');if(!g)return;const o=D.items.find(x=>x.id===g.dataset.id);if(!o||o.t!='sign')return;
+const REG=[['后豐區','豐原、后里'],['甲安埔區','大甲、大安、外埔'],['海線區','清水、梧棲、沙鹿'],['大烏龍','龍井、大肚、烏日'],['南區','南區、南屯'],['西北區','西區、北區、西屯、北屯'],['潭雅神','潭子、大雅、神岡'],['屯區','東區、太平、大里、霧峰']];
+function showRegions(){dform.innerHTML=`<b style="font-size:20px;color:#7a3e00">金手獎各區範圍</b><img src="regions.jpg" alt="金手獎分區地圖" style="display:block;width:min(900px,86vw);margin:10px 0;border-radius:8px"><table style="font-size:17px;border-collapse:collapse;margin-bottom:10px">${REG.map(r=>`<tr><td style="padding:3px 12px 3px 0;font-weight:700;white-space:nowrap">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><button style="font:inherit;padding:6px 14px">關閉</button>`;dform.onsubmit=null;dlg.showModal()}
+document.getElementById('regBtn').onclick=showRegions;
+svg.addEventListener('click',ev=>{if(editing)return;const g=ev.target.closest('[data-id]');if(!g)return;const o=D.items.find(x=>x.id===g.dataset.id);if(o&&o.t=='legend')return showRegions();if(!o||o.t!='sign')return;
  dform.innerHTML=`<b style="font-size:19px;color:#7a3e00">${esc2(o.label)}</b><p style="white-space:pre-wrap;font-size:17px;margin:10px 0">${esc2(o.note||'')}</p><button style="font:inherit;padding:6px 14px">關閉</button>`;dform.onsubmit=null;dlg.showModal()});
 svg.addEventListener('pointerdown',ev=>{
  if(!editing)return;
