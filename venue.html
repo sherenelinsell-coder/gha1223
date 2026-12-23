@@ -145,7 +145,7 @@ function base56(){
 }
 function make56(){const b=base56();b.items.unshift(...outside(0));b.items.push(AR(2680,3510,840,'up'),SG(2900,3500,'五廳門外','內容：↑ 報到請進五廳　｜　← 打卡拍照往旁邊\n提醒：門外 1 個'));return b
 }
-function FEE(){return {id:id(),t:'legend',x:740,y:3450+930,w:940,h:600,rot:0,label:'收費分組',zone:'fee',seats:0,nolink:1,fee:1,lines:['第一組　潭雅神・海線','第二組　南區・西北・甲安埔','第三組　后豐・屯區','第四組　大烏龍','（桌位依現場安排）']}}
+function FEE(){return {id:id(),t:'legend',x:740,y:3450+930,w:940,h:520,rot:0,label:'收費分組',zone:'fee',seats:0,nolink:1,fee:1,lines:['第一組　潭雅神・海線','第二組　南區・西北・甲安埔','第三組　后豐・屯區','第四組　大烏龍']}}
 function WC(){const D0=3450;return [Object.assign(FIX(B(-140,D0+560,640,140,'← 洗手間（八廳・九廳方向走到底）','toilet')),{wc:1}),Object.assign(AR(-140,D0+730,640,'left'),{wc:1,zone:'toilet'}),Object.assign(SG(540,D0+690,'洗手間方向','內容：← 洗手間（往八廳、九廳方向走到底）\n提醒：另一間在一廳旁（右邊），比較遠'),{wc:1})]}
 function base67(){
  const b=base56(),W=3410;
@@ -211,7 +211,7 @@ function base67(){
 }
 const LAYOUTS={'67':{name:'六七廳',make:base67,note:'報到動線：1 會員簽到 → 2 會員收費 → 3 量身・領襯衫 → 4 伴手禮區 → 5 背板拍照 → 6 從六廳門入場。七廳門不開放。按「報到區」看放大圖。'}};
 let cur='67',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue22_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());if(!s.items.some(o=>o.wc))s.items.push(...WC());s.items.forEach(o=>{if(o.t=='legend'&&o.lines)o.lines=o.lines.filter(l=>!/^收費/.test(l))});if(!s.items.some(o=>o.fee))s.items.push(FEE());return s}}catch(e){}return LAYOUTS[k].make()};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue22_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());if(!s.items.some(o=>o.wc))s.items.push(...WC());s.items.forEach(o=>{if(o.t=='legend'&&o.lines)o.lines=o.lines.filter(l=>!/^收費/.test(l))});if(!s.items.some(o=>o.fee))s.items.push(FEE());s.items.forEach(o=>{if(o.fee){o.lines=o.lines.filter(l=>!/桌位/.test(l));o.h=520}});return s}}catch(e){}return LAYOUTS[k].make()};
 const save=()=>{try{localStorage.setItem('venue22_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
@@ -221,7 +221,7 @@ const NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
 const esc=s=>String(s);
 let view='main';
-function bounds(all){if(view=='check'&&!all){const q=[];D.items.forEach(o=>{if(o.t=='step')q.push([o.x,o.y]);if(o.t=='route')o.pts.forEach(p=>typeof p!='number'&&q.push(p))});if(q.length){const xs=q.map(p=>p[0]),ys=q.map(p=>p[1]);return [Math.min(...xs)-650,Math.min(...ys)-250,Math.max(...xs)+350,Math.max(...ys)+500]}}if(view=='main'&&!all){let x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});return [-120,-120,x1+120,y1+260]}let x0=-60,y0=-80,x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});D.items.forEach(o=>{const [a,b,c,d]=box(o);x0=Math.min(x0,a-40);y0=Math.min(y0,b-40);x1=Math.max(x1,c+40);y1=Math.max(y1,d+40)});return [x0,y0,x1+60,y1+60]}
+function bounds(all){if(view=='check'&&!all){return [-150,2990,5120,5160];const q=[];D.items.forEach(o=>{if(o.t=='step')q.push([o.x,o.y]);if(o.t=='route')o.pts.forEach(p=>typeof p!='number'&&q.push(p))});if(q.length){const xs=q.map(p=>p[0]),ys=q.map(p=>p[1]);return [Math.min(...xs)-650,Math.min(...ys)-250,Math.max(...xs)+350,Math.max(...ys)+500]}}if(view=='main'&&!all){let x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});return [-120,-120,x1+120,y1+260]}let x0=-60,y0=-80,x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});D.items.forEach(o=>{const [a,b,c,d]=box(o);x0=Math.min(x0,a-40);y0=Math.min(y0,b-40);x1=Math.max(x1,c+40);y1=Math.max(y1,d+40)});return [x0,y0,x1+60,y1+60]}
 function box(o){if(o.t=='route'){const P=o.pts.filter(p=>typeof p!='number'),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}if(o.t=='step')return [o.x-100,o.y-100,o.x+100,o.y+100];if(o.t=='round')return [o.x-o.w/2,o.y-o.w/2,o.x+o.w/2,o.y+o.w/2];const w=o.rot%180?o.h:o.w,h=o.rot%180?o.w:o.h;return [o.x,o.y,o.x+w,o.y+h]}
 function draw(){
  svg.innerHTML='';
@@ -386,7 +386,7 @@ document.getElementById('file').onchange=e=>{const fl=e.target.files[0];if(!fl)r
 document.getElementById('reset').onclick=()=>{if(confirm(`把「${LAYOUTS[cur].name}」還原成預設規劃？您改過的內容會不見。`)){D=LAYOUTS[cur].make();sel=null;save();form();draw()}};
 document.getElementById('png').onclick=()=>{
  const s=sel;sel=null;draw();
- const pv=view;view='all';draw();const c=svg.cloneNode(true),[x0,y0,x1,y1]=[-150,-80,3720,5170],W=2400,H=Math.round(W*(y1-y0)/(x1-x0));
+ const pv=view;view='all';draw();const c=svg.cloneNode(true),[x0,y0,x1,y1]=[-150,2990,5120,5160],W=3600,H=Math.round(W*(y1-y0)/(x1-x0));
  c.setAttribute('viewBox',`${x0} ${y0} ${x1-x0} ${y1-y0}`);c.setAttribute('width',W);c.setAttribute('height',H);c.querySelectorAll('text').forEach(t=>t.setAttribute('font-family','Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif'));
  const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle='#efe4d0';x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);cv.toBlob(b=>dl(b,`場地圖-${LAYOUTS[cur].name}.png`))};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c));
