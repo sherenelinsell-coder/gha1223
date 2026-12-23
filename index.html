@@ -114,6 +114,7 @@ details.ppl summary{cursor:pointer;color:var(--gold)}
 #ov .r.dn{opacity:.5}
 #ov .bx{border:2px solid #d85a30;border-radius:8px;background:light-dark(#fff1ea,#3a2418);padding:5px 4px;margin:3px 0}
 #ov .bx.d{border-style:dashed}
+#ov .bx.b{border-color:#2f6fc4;background:#e6f0fd}#ov .bx.b small{color:#2f6fc4}
 #ov .bx small{display:block;color:#c4532a;font-size:12px;font-weight:700}
 #ov svg{position:absolute;inset:0;pointer-events:none;overflow:visible;width:100%;height:100%}
 #ov .nt{font-size:12.5px;color:var(--soft);margin:10px 4px 0}
@@ -208,7 +209,7 @@ const choir=uniq([...bd,...sv,...sc,...cm,...cv,...ad]).map(p=>({n:p.n,r:'上台
 
 const S=(n,t,ti,ds='',pp=[],sub=0,ord=0)=>({n,t,ti,ds,pp,sub,ord});
 const H=h=>({h});
-const Q1='17:45 起到舞台左側排隊',Q2='18:30 起到舞台左側排隊',Q3='大合照拍完，直接到舞台左側排隊',Q4='20:10 起到舞台左側排隊';
+const Q1='17:45 起到舞台左側排隊',Q2='18:30 起到舞台左側排隊',Q3='大合照拍完，直接到舞台左側排隊',Q4='20:00 起到舞台左側排隊';
 const SQ=(n,t,ti,ds,pp,prep,sub=1)=>Object.assign(S(n,t,ti,ds,pp,sub,1),{prep});
 const F=[
 H('典禮流程（17:00 起）'),
@@ -235,29 +236,29 @@ S('11','18:25–18:30','新任理事長致詞','',P('致詞|陳炎生')),
 S('12','18:30–18:33','新、卸任理事長互贈紀念品','',P('卸任理事長|張瑞成;新任理事長|陳炎生')),
 S('13','18:33–18:38','致贈花束','致贈花束給卸任理事長、新任理事長；新卸任理事長兩位夫人互贈鮮花（花束 2 束，秘書準備）。致贈完共同合照，再請張瑞成理事長回座',P('卸任理事長（受贈花束）|張瑞成;新任理事長（受贈花束）|陳炎生')),
 S('14','18:38–18:48','台上大合照','榮譽理事長、主委幹部、理監事、各區召集人。拍完照，理事長指示先正式上菜',photo),
-S('15','18:48–19:08','頒發第21屆當選證書・幹部聘書','頒發人：陳炎生理事長'),
-SQ('','18:48','(1) 理事當選證書','',bd,Q3),
-SQ('','18:55','(2) 監事當選證書','',sv,Q3),
-SQ('','18:58','(3) 秘書處幹部聘書','',sc,Q3),
-SQ('','19:00','(4) 委員會幹部聘書','',cm,Q3),
-SQ('','19:03','(5) 召集人幹部聘書','',cv,Q3),
-SQ('','19:05','(6) 顧問聘書','',ad,Q3),
-S('16','19:08','禮成'),
-H('晚宴流程（19:08 起）'),
-S('1','19:10–19:18','晚宴開場・市長當選人何欣純致詞'),
-S('2','19:18–19:33','金手獎薩克斯風演出'),
-S('3','19:33–19:38','新當選廠商介紹'),
-S('4','19:38–19:45','愛心捐贈儀式','受贈單位：北台中家扶中心、瑞城百姓公慈善功德會、台灣省真宗慈善會、台中市同心佈施功德會',P('捐贈人（新任理事長）|陳炎生')),
-S('5','19:45–19:48','感謝陳淑薇書法老師'),
-S('6','19:48–19:58','各界致贈卸任理事長紀念品','依預先給主持人的名單順序，臨時來的排最後',P('卸任理事長（受贈）|張瑞成')),
-S('7','19:58–20:03','各界致贈新任理事長紀念品','依預先給主持人的名單順序，臨時來的排最後',P('新任理事長（受贈）|陳炎生')),
+S('15','18:48','餐敘開始（上菜）','大合照拍完，理事長指示先正式上菜'),
+S('16','18:50–19:12','頒發第21屆當選證書・幹部聘書','邊用餐邊頒。頒發人：陳炎生理事長'),
+SQ('','18:50','(1) 理事當選證書','',bd,Q3),
+SQ('','18:57','(2) 監事當選證書','',sv,Q3),
+SQ('','19:00','(3) 秘書處幹部聘書','',sc,Q3),
+SQ('','19:03','(4) 委員會幹部聘書','',cm,Q3),
+SQ('','19:06','(5) 召集人幹部聘書','',cv,Q3),
+SQ('','19:09','(6) 顧問聘書','',ad,Q3),
+S('17','19:12','禮成'),
+H('晚宴流程（19:12 起）'),
+S('1','19:14–19:30','金手獎薩克斯風演出'),
+S('2','19:30–19:38','晚宴貴賓致詞・何欣純市長當選人','若尚未到場，先進行下一項，到場後再請她致詞'),
+S('3','19:38–19:43','新當選廠商介紹'),
+S('4','19:43–19:50','愛心捐贈儀式','受贈單位：北台中家扶中心、瑞城百姓公慈善功德會、台灣省真宗慈善會、台中市同心佈施功德會',P('捐贈人（新任理事長）|陳炎生')),
+S('5','19:50–19:53','感謝陳淑薇書法老師'),
+S('6','19:53–19:58','各界致贈新任理事長紀念品','依預先給主持人的名單順序，臨時來的排最後',P('新任理事長（受贈）|陳炎生')),
+S('7','19:58–20:08','各界致贈卸任理事長紀念品','依預先給主持人的名單順序，臨時來的排最後',P('卸任理事長（受贈）|張瑞成')),
 SQ('','','(10) 月例會出席全勤獎（63 位）','每梯次上台約 20 位，分 3 梯（第 3 梯 23 位）',att,Q4,1),
-S('8','20:18–20:23','11、12 月份壽星慶生'),
-S('9','20:23–20:28','感謝今日交接典禮贊助廠商'),
-S('10','20:28–20:33','薩克斯風演出'),
-S('11','20:33–20:38','大合唱〈你是我的兄弟〉','理事長帶領第21屆理事、主委、幹部合唱（待確認）',choir),
-S('12','20:38–20:45','大合唱〈姊姊妹妹站起來〉'),
-S('13','20:45','典禮圓滿')
+S('8','20:23–20:28','11、12 月份壽星慶生'),
+S('9','20:28–20:33','感謝今日交接典禮贊助廠商'),
+S('10','20:33–20:39','大合唱〈你是我的兄弟〉','理事長帶領第21屆理事、主委、幹部合唱（待確認）',choir),
+S('11','20:39–20:45','大合唱〈姊姊妹妹站起來〉'),
+S('12','20:45','典禮圓滿')
 ];
 
 const API='https://script.google.com/macros/s/AKfycbybG5-z0mf7LYHUXNruA1S1RQp3xMECVfN5ugjVkGoZAWl4mOOnIFq8bQ9qcvc7zBXb/exec';const PW0='12345';
@@ -266,7 +267,7 @@ const items=F.map((x,i)=>{
  x.i=i; if(x.h){cur=x.h.replace(/（.*/,'');return x}
  x.part=cur; if(!x.sub)pt=x.t; x.tt=x.t||pt||'時間未定';
  x.lab=x.n?`第 ${x.n} 項`:'';
- if(!x.sub){seg=x.ti=='卸任理事長感恩敘獎'?1:0;if(seg)x.seg=1;if(/各界致贈新任/.test(x.ti))x.love=1;
+ if(!x.sub){seg=x.ti=='卸任理事長感恩敘獎'?1:0;if(seg)x.seg=1;if(/各界致贈卸任/.test(x.ti))x.love=1;
   // 階段：0=感恩敘獎前 1、2=市長到場後 3=感恩敘獎（續）之後
   x.ph=ph; if(seg)ph=1; if(/致贈花束/.test(x.ti))ph=2; if(x.love)ph=3}
  else if(seg){x.g='g'+(++gk);x.gs=1}
@@ -305,7 +306,7 @@ function render(){
  const row=(x,id=1)=>`<div class="it${x.sub?' sub':''}${ST.s[x.g]=='done'?' dn':''}"${id?` id="s${x.i}"`:''}><div class="tm">${esc(x.sub?(x.t?x.T:''):x.T||'')}</div><div class="nm">${x.n?esc(x.n)+'. ':(x.sub?'・':'')}${esc(x.ti)}${x.seg?' <span class="mov">時間會變動</span>':''}${ST.s[x.g]=='done'?' <span class="ok">✓ 已頒完</span>':''}</div>${x.ds?`<div class="ds">${esc(x.ds)}</div>`:''}${ppl(x)}${btn(x)}</div>`;
  let h='';
  items.forEach(x=>{
-  if(x.h){h+=`<h2>${x.h.replace('19:08',end.T)}</h2>`;return}
+  if(x.h){h+=`<h2>${x.h.replace('19:12',end.T)}</h2>`;return}
   if(x.att)return;
   const rng=L=>{const runs=[];L.map(m=>+gnum(m).slice(1,-1)).forEach(n=>{const r=runs[runs.length-1];if(r&&r[1]==n-1)r[1]=n;else runs.push([n,n])});return runs.map(r=>r[0]==r[1]?`(${r[0]})`:r[1]==r[0]+1?`(${r[0]})(${r[1]})`:`(${r[0]})～(${r[1]})`).join('、')};
   if(x.g&&moved.includes(x)){if(x!==moved[0])return;h+=`<div class="it sub gone"><div class="tm"></div><div class="nm">・${rng(moved)}　→ 改到晚宴頒</div></div>`;return}
@@ -314,17 +315,18 @@ function render(){
   if(x.love){const A=items.find(q=>q.att);h+=`<div class="make"><div class="it"><div class="tm">${fm(M.a)}–${fm(M.b)}</div><div class="nm">★ 感恩敘獎（續）</div><div class="ds">${moved.length?'上半場還沒頒到的，接著頒；最後頒全勤獎':(arr!=null?'上半場已全部頒完，直接頒全勤獎':'上半場還沒頒到的，接著頒；最後頒全勤獎')}</div></div>${moved.map(x=>row(x)).join('')}${row(A)}</div>`}
  });
  document.getElementById('list').innerHTML=h;
- const SN={'報到開始':'報到','開場表演｜金手獎薩克斯風樂團':'開場表演','理事長進場（星光大道）':'典禮開始・進場','新卸任理事長印信交接':'印信交接','頒發理事長當選證書・披掛職務肩帶':'當選證書・披肩帶','監交人 臺中市盧秀燕市長致詞':'盧秀燕市長致詞','頒發第21屆當選證書・幹部聘書':'當選證書・幹部聘書','晚宴開場・市長當選人何欣純致詞':'晚宴開場・何欣純致詞','感謝今日交接典禮贊助廠商':'感謝贊助廠商','11、12 月份壽星慶生':'11、12 月壽星慶生','世代傳承活力表演・薩克斯風表演':'世代傳承表演','典禮圓滿':'圓滿','各界致贈新任理事長紀念品':'各界致贈新任理事長禮','各界致贈卸任理事長紀念品':'各界致贈卸任理事長禮','新、卸任理事長互贈紀念品':'新卸任理事長互贈禮'};
- const K=['理事長進場（星光大道）','新卸任理事長印信交接','禮成','典禮圓滿'],st0=t=>((t||'').match(/\d{1,2}:\d\d/)||[''])[0];
+ const SN={'報到開始':'報到','開場表演｜金手獎薩克斯風樂團':'開場表演','理事長進場（星光大道）':'典禮開始・進場','新卸任理事長印信交接':'印信交接','頒發理事長當選證書・披掛職務肩帶':'第21屆理事長當選證書・披肩帶','監交人 臺中市盧秀燕市長致詞':'盧秀燕市長致詞','頒發第21屆當選證書・幹部聘書':'第21屆當選證書・幹部聘書','晚宴開場・市長當選人何欣純致詞':'晚宴開場・何欣純致詞','感謝今日交接典禮贊助廠商':'感謝贊助廠商','11、12 月份壽星慶生':'11、12 月壽星慶生','世代傳承活力表演・薩克斯風表演':'世代傳承表演','典禮圓滿':'圓滿','各界致贈新任理事長紀念品':'各界致贈新任理事長禮','各界致贈卸任理事長紀念品':'各界致贈卸任理事長禮','新、卸任理事長互贈紀念品':'新卸任理事長互贈禮'};
+ const K=['理事長進場（星光大道）','新卸任理事長印信交接','餐敘開始（上菜）','禮成','典禮圓滿'],st0=t=>((t||'').match(/\d{1,2}:\d\d/)||[''])[0];
  let col=0;const cols=['',''];
  items.forEach(x=>{if(x.h){if(/晚宴/.test(x.h))col=1;return}if(x.sub||x.ti=='典禮開始')return;
   const nm=/全勤/.test(x.ti)?'月例會出席全勤獎':(SN[x.ti]||x.ti);
   if(x.seg){const allDone=G.every(g=>ST.s[g.g]=='done');cols[0]+=`<div class="bx" id="ovA"><div class="r" style="border:0;padding:0"><b>${st0(x.T)}</b><span>卸任理事長感恩敘獎<small>${arr!=null?`市長 ${fm(T)} 到場，暫停`:allDone?'已全部頒完':'(1)～(9) 照順序頒・時間會變動'}</small></span></div></div>`;return}
   let tt=st0(x.T);if(/印信交接/.test(x.ti)&&arr==null)tt='市長到';
+  if(/頒發第21屆當選證書/.test(x.ti)){cols[col]+=`<div class="bx b"><div class="r" style="border:0;padding:0"><b>${tt}</b><span><b style="color:inherit;width:auto">${esc(nm)}</b><small>理事、監事、秘書處、委員會、召集人、顧問</small></span></div></div>`;return}
   cols[col]+=`<div class="r${K.includes(x.ti)?' k':''}"><b>${tt}</b><span>${esc(nm)}</span></div>`;
   if(x.love)cols[1]+=`<div class="bx d" id="ovB"><div class="r" style="border:0;padding:0"><b>${fm(M.a)}</b><span>感恩敘獎（續）<small>${moved.length?moved.map(gnum).join(' ')+'＋全勤獎':arr!=null?'全勤獎':'典禮沒頒到的＋全勤獎'}</small></span></div></div>`;
  });
- document.getElementById('ov').innerHTML=`<p class="live">● 即時更新　${arr!=null?`市長 ${fm(T)} 已到場`:'時間以市長 18:15 到場估算'}</p><div class="cols"><div><h3>典禮</h3>${cols[0]}</div><div><h3>晚宴</h3>${cols[1]}</div><svg></svg></div><p class="nt">橘框的「感恩敘獎」會依市長到場時間移動，沒頒到的移到晚宴「各界致贈」之後。20:45 圓滿不變。</p>`;
+ document.getElementById('ov').innerHTML=`<p class="live">● 即時更新　${arr!=null?`市長 ${fm(T)} 已到場`:'時間以市長 18:15 到場估算'}</p><div class="cols"><div><h3>典禮</h3>${cols[0]}</div><div><h3>晚宴</h3>${cols[1]}</div><svg></svg></div>`;
  drawArrow();
  document.getElementById('admBar').hidden=!admin;{const ab=document.getElementById('admArrive');ab.textContent=arr!=null?`市長 ${fm(T)} 已到場（按這裡可取消）`:'市長到場';ab.classList.toggle('on',arr!=null);ab.dataset.arrive=arr!=null?'':'1'}
  document.getElementById('admSync').textContent=sync;
