@@ -183,7 +183,7 @@ function base67(){
  b.items.push(ST(1,2620,4480,'會員簽到','b'),ST(2,2050,4560,'會員收費','b'),ST(3,1300,4120,'量身・領襯衫','t'),ST(4,1000,3720,'伴手禮區','l'),ST(5,1750,3650,'背板拍照','b'),ST(6,2370,3600,'入場','b'));
  b.items.push({id:id(),t:'route',lock:1,x:0,y:0,w:0,h:0,rot:0,label:'',zone:'lift',seats:0,pts:[[4020,4385],[4020,4290],[3000,4290],1,2,[1950,4300],3,4,5,6,[2370,3330]]});
  b.items.push(SG(3110,D0+590,'報到動線','1 會員簽到（領背心＋上台提醒條）\n2 會員收費\n3 量身・領襯衫\n4 伴手禮區\n5 背板拍照\n6 從六廳門入場'));
- b.items.push(SG(2560,D0+180,'貴賓簽到','內容：榮譽理事長・貴賓報到\n提醒：在六廳門右邊，不要擋門'));
+ b.items.push(SG(2560,D0+180,'貴賓簽到','內容：榮譽理事長・貴賓報到\n榮譽理事長：在這桌佩戴胸花、肩帶\n提醒：在六廳門右邊，不要擋門'));
 
  // 12/22 正式座位表：廳內全部照表重排
  const keep=new Set(['書法老師','晾乾','發放','頒獎排隊']);
@@ -211,7 +211,7 @@ function base67(){
 }
 const LAYOUTS={'67':{name:'六七廳',make:base67,note:'報到動線：1 會員簽到 → 2 會員收費 → 3 量身・領襯衫 → 4 伴手禮區 → 5 背板拍照 → 6 從六廳門入場。七廳門不開放。按「報到區」看放大圖。'}};
 let cur='67',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue22_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());if(!s.items.some(o=>o.wc))s.items.push(...WC());s.items.forEach(o=>{if(o.t=='legend'&&o.lines)o.lines=o.lines.filter(l=>!/^收費/.test(l))});if(!s.items.some(o=>o.fee))s.items.push(FEE());s.items.forEach(o=>{if(o.fee){o.lines=o.lines.filter(l=>!/桌位/.test(l));o.h=520}if(o.label=='歷屆理事長')o.label='榮譽理事長';if(o.t=='sign'&&o.note)o.note=o.note.replace('歷屆理事長・貴賓報到','榮譽理事長・貴賓報到').replace('第 2 桌是歷屆理事長','第 2 桌是榮譽理事長')});return s}}catch(e){}return LAYOUTS[k].make()};
+const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue22_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());if(!s.items.some(o=>o.wc))s.items.push(...WC());s.items.forEach(o=>{if(o.t=='legend'&&o.lines)o.lines=o.lines.filter(l=>!/^收費/.test(l))});if(!s.items.some(o=>o.fee))s.items.push(FEE());s.items.forEach(o=>{if(o.fee){o.lines=o.lines.filter(l=>!/桌位/.test(l));o.h=520}if(o.label=='歷屆理事長')o.label='榮譽理事長';if(o.t=='sign'&&o.note)o.note=o.note.replace('歷屆理事長・貴賓報到','榮譽理事長・貴賓報到');if(o.t=='sign'&&/榮譽理事長・貴賓報到/.test(o.note||'')&&!/胸花/.test(o.note))o.note='內容：榮譽理事長・貴賓報到\n榮譽理事長：在這桌佩戴胸花、肩帶\n提醒：在六廳門右邊，不要擋門'.replace('第 2 桌是歷屆理事長','第 2 桌是榮譽理事長')});return s}}catch(e){}return LAYOUTS[k].make()};
 const save=()=>{try{localStorage.setItem('venue22_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
 D=load(cur);
 
