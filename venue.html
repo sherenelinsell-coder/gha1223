@@ -2,397 +2,398 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>交接典禮 場地圖</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交接典禮 我的流程查詢</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf4e8;--card:#fffdf8;--ink:#3a2a1a;--soft:#7a6450;--gold:#a8781f;--band:#8c2f1f;--line:#ecdcc2;--hi:#fde8b8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-header{background:var(--band);color:#fff3dd;padding:12px 14px 10px}
-header a{color:#f3cf86;font-size:14px;text-decoration:none}
-header h1{margin:2px 0 0;font-size:22px}
-.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.tabs button,.bar button,.ed button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:6px 10px;min-height:38px;cursor:pointer}
-.bar .vw.on{background:#5c4632;color:#fff;border-color:#5c4632}
-.tabs button.on{background:var(--band);color:#fff;border-color:var(--band);font-weight:700}
-.bar .edit.on{background:#c8371d;color:#fff;border-color:#c8371d;font-weight:700}
-.sp{flex:1}
-#wrap{overflow:auto;background:#efe4d0;max-height:72vh;position:relative}
-#svg{display:block;background:#efe4d0;user-select:none;-webkit-user-select:none}
-#svg.editing [data-id]{touch-action:none}
-.ed{display:none;padding:8px 10px;background:var(--card);border-top:1px solid var(--line);position:sticky;bottom:0;z-index:5}
-.ed.show{display:block}
-.ed .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}
-.ed label{font-size:14px;color:var(--soft)}
-.ed input,.ed select{font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:8px;padding:5px 8px;background:#fff;min-height:36px}
-.ed input[type=number]{width:74px}
-.add button{background:var(--hi);border-color:#e7c77a;font-weight:700}
-.del{color:#c8371d}
-#sel{display:none}
-#sel.show{display:block}
-.stats{padding:8px 12px;font-size:15px;color:var(--soft);background:var(--card)}
-.stats b{color:var(--ink)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 12px;padding:6px 12px 10px;background:var(--card);font-size:14px}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
-.sl{padding:4px 12px 8px;background:var(--card)}.sl h3{margin:6px 0;font-size:17px;color:#7a3e00}.sl div{display:flex;gap:10px;border-left:4px solid #e07a00;background:#fff8e6;border-radius:6px;padding:5px 9px;margin:4px 0;font-size:15px;line-height:1.4}.sl b{color:#7a3e00;flex:0 0 6.2em}.sl span{flex:1}.sl i{display:block;font-style:normal;font-size:13px;color:#8a6a4a}
-.note{padding:6px 12px;font-size:14px;color:#8c2f1f;background:#fde8b8}
-.more{padding:10px 12px 30px;display:flex;gap:6px;flex-wrap:wrap}
-.more button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;min-height:36px}
-dialog{border:0;border-radius:16px;padding:16px;max-width:92vw}
-dialog input{font:inherit;width:100%;padding:6px 8px;margin:4px 0 10px;border:1.5px solid var(--line);border-radius:8px}
-.pub #zin,.pub #zout,.pub #edit,.pub #stats,.pub #signs,.pub #exp,.pub #imp,.pub #reset{display:none!important}
+:root{color-scheme:light;--bg:light-dark(#fbf4e8,#211a12);--card:light-dark(#fffdf8,#2d2418);--ink:light-dark(#3a2a1a,#f5e9d6);--soft:light-dark(#7a6450,#c9b59a);--gold:light-dark(#a8781f,#e0b45a);--band:light-dark(#8c2f1f,#5a1d13);--me:light-dark(#c8371d,#ff7a5c);--hi:light-dark(#fde8b8,#4a3a1c);--line:light-dark(#ecdcc2,#43372a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif TC","PingFang TC",serif;line-height:1.2;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-<a href="./">← 回流程查詢</a>
-<h1>交接典禮 場地圖</h1>
-</header>
 
-<div class="bar">
-<div class="tabs" id="tabs" hidden></div><input id="q" type="search" placeholder="找桌子，例如：潭雅神" style="margin-right:6px;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;min-height:38px;width:12em"><span id="qn" style="font-size:14px;color:#c8371d;font-weight:700"></span>
-<span class="sp"></span>
-<button id="vmain" class="vw on">主場地</button><button id="vall" class="vw">含外廳</button><button id="vchk" class="vw">報到區</button><button id="regBtn">各區範圍</button><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="縮小">－</button>
-<button class="edit" id="edit">編輯</button>
+<style>
+header{background:var(--band);color:#fff3dd;padding:22px 0 84px}
+header small{display:block;color:#f3cf86;font-size:15px;margin-bottom:4px}
+header h1{font-size:clamp(28px,7vw,40px)}
+header p{margin:8px 0 0;color:#f6e3c4;font-size:16px}
+.box{background:var(--card);border-radius:18px;margin-top:-64px;padding:18px;box-shadow:0 10px 30px rgb(80 40 10 / .18)}
+.box label{font-weight:700;font-size:19px;display:block;margin-bottom:8px}
+.row{display:flex;gap:10px}
+.row input{flex:1;font:inherit;font-size:22px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.row input:focus{outline:none;border-color:var(--gold)}
+.row button{font:inherit;font-weight:700;font-size:19px;border:0;border-radius:12px;padding:0 18px;background:var(--gold);color:#fff;min-height:48px;cursor:pointer}
+.box .hint{color:var(--soft);font-size:15px;margin:8px 0 0}
+</style>
+<header><div class="wrap">
+<small>臺中市金手獎得獎廠商協進會<button id="admBtn" type="button" style="float:right;font:inherit;font-size:14px;background:none;border:1px solid #f3cf86;color:#f3cf86;border-radius:8px;padding:2px 10px;cursor:pointer">管理</button></small>
+<h1>2026 第20、21屆<br>理事長交接典禮</h1>
+<p>典禮 17:00 起・<span id="endT">19:41</span> 禮成・晚宴到 20:45<br><span style="font-size:14px">時間為預定，以當天現場為準</span></p>
+</div></header>
+<div class="wrap">
+<div class="box">
+<form id="f"><label for="q">輸入您的名字，查詢上台項目</label>
+<div class="row"><input id="q" placeholder="例如：王鴻基" autocomplete="off" enterkeyhint="search"><button>查詢</button></div></form>
+<p class="hint">輸入兩個字以上即可，也可以輸入公司名稱。</p>
+<p class="hint" style="display:flex;gap:10px;flex-wrap:wrap"><button id="ovBtn" type="button" class="ovb">看流程總表</button><a class="ovb" href="venue.html">看場地圖</a><a class="ovb" href="regions.jpg" target="_blank">各區範圍</a></p>
+<p hidden><a href="venue.html" style="color:var(--band);font-weight:700;font-size:17px">查看場地圖 →</a></p>
 </div>
-<div class="note" id="note" hidden></div>
-<div id="wrap"><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
-
-<div class="ed" id="ed">
-<div class="row add"><button data-add="round">＋圓桌</button><button data-add="long">＋長桌</button><button data-add="block">＋區塊</button><button data-add="sign">＋指示牌</button><button data-add="arrow">＋箭頭</button><button id="renum">重新編號</button><button id="room">廳的尺寸</button></div>
-<div id="sel">
-<div class="row"><label>名稱</label><input id="fLabel" style="width:110px"><label>區域</label><select id="fZone"></select></div>
-<div class="row" id="rNote"><label>內容・提醒</label><textarea id="fNote" rows="3" style="font:inherit;font-size:15px;width:100%;border:1.5px solid var(--line);border-radius:8px;padding:5px 8px"></textarea></div>
-<div class="row" id="rSeats"><label>座位</label><input id="fSeats" type="number" min="0" max="20"><label id="lSize">直徑 cm</label><input id="fW" type="number" step="10"><input id="fH" type="number" step="10"></div>
-<div class="row"><button id="rot">旋轉 90°</button><button id="dup">複製</button><button id="del" class="del">刪除</button><span class="sp"></span><button id="done">完成</button></div>
-</div>
-<div class="row" id="hint"><label>點一下桌子、區塊或指示牌來選取，按住拖曳可移動。牆面、走廊、電梯、舞台等建築本身是固定的。</label></div>
-</div>
-
-<div class="stats" id="stats"></div>
-<div id="signs"></div>
-<div class="legend" id="legend"></div>
-<div class="more">
-<button id="png">下載圖片</button>
-<button id="exp">匯出檔案</button>
-<button id="imp">匯入檔案</button>
-<button id="reset">還原成預設規劃</button>
-<input type="file" id="file" accept=".json,application/json" hidden>
 </div>
 
-<dialog id="dlg"><form method="dialog" id="dform"></form></dialog>
+<style>
+#res{margin-top:20px}
+.msg{padding:14px 4px;color:var(--soft);font-size:17px}
+.who{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.who b{font-family:"Noto Serif TC",serif;font-size:26px}
+.who span{font-size:16px;color:var(--soft)}
+.tip{background:var(--hi);border-radius:12px;padding:10px 14px;font-size:17px;margin-bottom:10px}
+.tip b{color:var(--me)}
+.hit{background:var(--card);border-radius:14px;margin:8px 0;border-left:5px solid var(--gold);overflow:hidden}
+.hit summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;min-height:56px}
+.hit summary::-webkit-details-marker{display:none}
+.hit .t{font-weight:700;color:var(--gold);font-size:16px;line-height:1.3}
+.hit .ti{font-weight:700;font-size:17px;line-height:1.35}
+.hit .n{font-weight:700;color:var(--me);font-size:17px;white-space:nowrap}
+.hit .n::after{content:" ▾";color:var(--soft);font-size:14px}
+.hit[open] .n::after{content:" ▴"}
+.hit .d{padding:0 14px 14px;border-top:1px dashed var(--line)}
+.hit .ro{margin-top:10px;font-size:17px}
+.hit .ex{font-size:15px;color:var(--soft)}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:16px}
+.names span{background:var(--bg);border-radius:8px;padding:2px 8px}
+.names span i{font-style:normal;color:var(--soft);font-size:13px;margin-right:3px}
+.names span.me{background:var(--me);color:#fff;font-weight:700}
+.names span.me i{color:#ffe1d6}
+.qq{margin-top:10px;background:var(--hi);border-radius:10px;padding:8px 12px;font-size:17px}
+.qq b{color:var(--me)}
+.qq small{color:var(--soft);font-size:14px}
+</style>
+<div class="wrap"><div id="ov" hidden></div><div id="res" aria-live="polite"></div></div>
+
+<style>
+#flow{margin:24px 0 50px}
+#flow>summary{cursor:pointer;font-family:"Noto Serif TC",serif;font-size:22px;font-weight:700;padding:12px 0;color:var(--gold)}
+#flow h2{font-size:24px;margin:20px 0 8px}
+.it{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:2px 12px;padding:10px 8px;border-bottom:1px solid var(--line);border-radius:10px;scroll-margin-top:20px}
+.it .tm{font-weight:700;color:var(--gold);font-size:16px;padding-top:2px}
+.it .nm{font-weight:700;font-size:17px}
+.it .ds{grid-column:2;font-size:15px;color:var(--soft)}
+.it.on{background:var(--hi)}
+.it.sub .nm{font-weight:500}
+.it .names{grid-column:2;margin-top:4px;font-size:15px}
+details.ppl{grid-column:2;font-size:15px}
+details.ppl summary{cursor:pointer;color:var(--gold)}
+.ab{grid-column:2;display:flex;gap:8px;margin-top:4px}
+.ab button{font:inherit;font-size:16px;font-weight:700;padding:8px 12px;border-radius:10px;border:2px solid var(--gold);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.ab button.mv{background:#993c1d;border-color:#993c1d;color:#fff}
+.it.dn .nm,.it.gone .nm{color:var(--soft)}
+.it.gone{opacity:.75}
+.mov{display:inline-block;background:#d85a30;color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:0 7px;line-height:1.6;vertical-align:1px}
+.ok{color:#3b6d11;font-size:15px;font-weight:700}
+.make{border:2px solid #d85a30;border-radius:12px;margin:8px 0;background:light-dark(#fff4ef,#3a2418)}
+#admBar{position:sticky;top:0;z-index:5;background:#2f6f73;color:#fff;border-radius:0 0 12px 12px;padding:8px 12px 10px;font-size:14px;margin-top:16px}
+#admBar .t1{display:flex;gap:10px;align-items:center}#admBar .t1 span{flex:1;opacity:.85}
+#admBar .big{display:block;width:100%;margin:8px 0 4px;font-size:18px;font-weight:700;padding:8px;border:0;border-radius:10px;background:#d85a30;color:#fff}
+#admBar .big.on{background:#fff;color:#2f6f73}
+#admBar .t2{font-size:13px;opacity:.85}
+#admBar button{font:inherit;font-size:14px;border-radius:8px;border:1px solid #fff;background:none;color:#fff;padding:2px 10px;cursor:pointer}
+.ovb{font:inherit;font-weight:700;font-size:17px;border:2px solid var(--band);color:var(--band);background:var(--card);border-radius:12px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+#ov{margin-top:16px;background:var(--card);border-radius:14px;padding:12px 10px 14px;position:relative}
+#ov .live{font-size:13px;color:#2e7d4f;font-weight:700;margin:0 4px 8px}
+#ov .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative}
+#ov h3{font-family:"Noto Serif TC",serif;font-size:17px;color:var(--band);margin:0 0 4px;border-bottom:2px solid var(--gold);padding-bottom:2px}
+#ov .r{display:grid;grid-template-columns:3.15em 1fr;gap:3px;font-size:13px;line-height:1.3;padding:5px 2px;border-bottom:1px solid var(--line)}
+#ov .r b{color:var(--gold);font-weight:700;font-size:13px}
+#ov .r.k{font-weight:700}
+#ov .r.dn{opacity:.5}
+#ov .bx{border:2px solid #d85a30;border-radius:8px;background:light-dark(#fff1ea,#3a2418);padding:5px 4px;margin:3px 0}
+#ov .bx.d{border-style:dashed}
+#ov .bx.b{border-color:#2f6fc4;background:#e6f0fd}#ov .bx.b small{color:#2f6fc4}
+#ov .bx small{display:block;color:#c4532a;font-size:12px;font-weight:700}
+#ov svg{position:absolute;inset:0;pointer-events:none;overflow:visible;width:100%;height:100%}
+#ov .nt{font-size:12.5px;color:var(--soft);margin:10px 4px 0}
+.note{background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--soft);margin-top:14px}
+</style>
+<div class="wrap">
+<div id="admBar" hidden><div class="t1"><b>管理模式</b><span id="admSync"></span><button id="admReset" type="button">全部重設</button></div><button id="admArrive" type="button" class="big">市長到場</button><div class="t2">頒完一項，按該項的「已頒完」</div></div>
+<details id="flow"><summary>查看完整流程 ▾</summary>
+<div id="list"></div>
+
+</details>
+</div>
 
 <script>
-if(!/edit/.test(location.hash+location.search))document.documentElement.classList.add('pub');
 {
-const Z={main:['主桌','#c8371d'],guest:['一般桌','#e3b04b'],band:['樂團桌','#7b5ea7'],spare:['備用桌','#b9b2a8'],checkin:['報到','#a8781f'],fee:['收費','#8c5a10'],vip:['貴賓','#1d6a8a'],gift:['禮品・頒獎','#9b59b6'],queue:['排隊區','#e9a23b'],stage:['舞台・設備','#5c4632'],art:['書法揮毫','#6b8e5a'],door:['門','#2e8b57'],photo:['打卡拍照','#b8327a'],lift:['電梯・動線','#2f6f73'],sign:['指示牌','#e07a00'],outside:['廳外（走廊・大廳）','#9c8f7a'],other:['其他','#8a9aa8'],toilet:['洗手間','#3b7fb5']};
-const TXT={toilet:'#fff',lift:'#fff',main:'#fff',band:'#fff',checkin:'#fff',fee:'#fff',vip:'#fff',gift:'#fff',stage:'#fff',art:'#fff',door:'#fff'};
-let uid=1;const id=()=>'i'+(uid++);
-const R=(x,y,d,label,zone,seats=10)=>({id:id(),t:'round',x,y,w:d,h:d,rot:0,label,zone,seats});
-const L=(x,y,w,h,label,zone,seats=0)=>({id:id(),t:'long',x,y,w,h,rot:0,label,zone,seats});
-const B=(x,y,w,h,label,zone)=>({id:id(),t:'block',x,y,w,h,rot:0,label,zone,seats:0});
-const FIX=o=>Object.assign(o,{lock:1});
-const SG=(x,y,label,note)=>({id:id(),t:'sign',x,y,w:340,h:120,rot:0,label,note,zone:'sign',seats:0});
-const AR=(x,y,len,dir)=>({id:id(),t:'arrow',x,y,w:(dir=='up'||dir=='down')?120:len,h:(dir=='up'||dir=='down')?len:120,rot:0,dir,label:'',zone:'lift',seats:0});
+const N=s=>s.replace(/\s/g,'').replace(/眞/g,'真').replace(/栢/g,'柏').replace(/粱/g,'梁').replace(/峯/g,'峰').replace(/衆/g,'眾').replace(/蒨/g,'倩');
+const P=g=>g.split(';').flatMap(seg=>{const [r,ns]=seg.split('|');return ns.trim().split(/\s+/).filter(Boolean).map(n=>({n,r}))});
+const honor='柯朝枝 周子良 賴阿菊 吳生泉 張瑞芝 林秀玲 陳舜源 謝舜星 林木棋 羅光斌 林松源 董文榮 洪欽瑞 鄭國雄 孫志仲 白政忠';
+const att=`01-07 明宜工業(股)公司 賴阿菊 董事長
+02-07 勇展國際有限公司 洪秀真 副總經理
+03-02 連乙鑄造(股)公司 沈琦智 董事長
+04-06 宜瑪工業(股)公司 黃龍泉 總經理
+04-09 喬懋機電工業(股)公司 陳舜源 董事長
+04-13 力陽工業(股)公司 陳科伯 總經理
+05-05 茂綱實業(股)公司 陳木梓 經理
+05-08 裕祥精機工業(股)公司 廖志仁 總經理
+07-04 頂威工業有限公司 賴秋吉 研發經理
+08-04 憬樺塑膠有限公司 莊惠珍 總經理
+08-05 僑光鐵工廠(股)公司 張瑞芝 董事長
+08-08 琪泰工業(股)公司 林木棋 董事長
+09-01 台吉機械(股)公司 林天民 董事長
+09-05 世協電機(股)公司 江豐洲 董事長
+09-08 品茂塑膠工業(股)公司 陳炎生 董事長
+10-01 芃昕衡器科技有限公司 鄭國雄 總經理
+10-02 孜祐企業有限公司 古華山 董事長
+10-13 大榮生物科技(股)公司 游富華 總經理
+11-11 正鎘工業(股)公司 林松源 董事長
+11-14 政秀企業有限公司 石懷政 總經理
+12-07 沃農士食品(股)公司 吳聰朝 董事長
+12-08 永德興(股)公司 廖英桐 董事長
+12-13 三能國際企業有限公司 徐彬勝 總經理
+12-14 薌園生技(股)公司 黃振祥 總經理
+13-02 模得發工業(股)公司 郭成益 董事長
+13-14 益沅塑膠工業(股)公司 施源霦 總經理
+13-17 明禮實業(股)公司 嚴邦文 總經理
+13-20 維盟精密(股)公司 張德祥 董事長
+14-01 精呈科技(股)公司 張瑞成 董事長
+14-03 恆榮液壓科技(股)公司 蘇春賓 董事長
+14-05 聯盛機電工業(股)公司 梁鴻敏 董事長
+14-10 唐亞(股)公司 詹益欣 副總經理
+15-04 上溢精密(股)公司 孫志仲 總經理
+15-05 政茂企業(股)公司 林揚哲 董事長
+16-01 台灣懷霖工業(股)公司 劉華宮 董事長
+16-07 上研機電(股)公司 林釗宏 總經理
+16-10 安國精密工業(股)公司 張世俊 執行董事
+16-19 衆程科技(股)公司 張耿彰 總經理
+17-01 大光長榮機械(股)公司 王志盟 總經理
+17-02 台萬工業(股)公司 白政忠 董事長
+17-07 協誠鋼模(股)公司 林志銘 總經理
+17-18 環璟科技有限公司 陳梅桂 總經理
+18-12 喬光科技(股)公司 石鈶山 董事長
+18-15 崇銘紡織企業有限公司 陳俊嘉 董事長
+19-08 展奕金屬企業有限公司 劉志能 總經理
+19-11 元大維企業有限公司 王鴻基 總經理
+20-01 台華精技(股)公司 莊國奮 總經理
+20-03 舜鵬科技(股)公司 王陳鵬 董事長
+20-05 葉興機械(股)公司 葉進發 總經理
+20-13 群祐機械(股)公司 陳永豐 董事長
+20-15 潭子精密機械(股)公司 粘豊春 董事長
+20-20 全豐鐵工廠(股)公司 劉宏洲 董事長
+21-03 歐群科技(股)公司 范志明 專案經理
+21-14 龍浦興業(股)公司 林忠裕 總經理
+22-03 新振發食品(股)公司 劉柏勇 總經理
+22-05 新可大國際(股)公司 黃宗澤 總經理
+22-06 振聲鐵工所(股)公司 張勝福 董事長
+22-09 健豐泡綿(股)公司 林萬晏 副總
+22-13 豐源工業(股)公司 廖于凱 經理
+22-14 九灃興業(股)公司 張容語 董事長
+23-07 倡明電機有限公司 秦緯球 董事長`.split('\n').map((l,i)=>{const [b,c,n,j]=l.split(' ');return {n,r:`${j}・${c}`,co:c,b:Math.min(Math.floor(i/20),2)}});
+att.push({n:'陳怡廷',r:'專任照相',co:'',b:2},{n:'胡鑫琪',r:'兼任秘書',co:'',b:2});
 
-function outside(off){
- // 依飯店二樓平面圖量的位置（以六廳左牆為 0，廳的下緣為 3450）
- const D0=3450,o=[];
- o.push(FIX(B(off-2300,D0,2730,915,'走廊（約 9 m 深）','outside')),FIX(B(off+1620,D0,2780,915,'走廊（約 9 m 深）','outside')));
- o.push(FIX(B(off+430,D0+80,1190,1435,'圓形大廳 12 × 14.3 m','outside')));
- o.push(FIX(Object.assign(R(off+1025,D0+790,1050,'','outside',0),{deco:1})));
- o.push(FIX(B(off+90,D0+915,310,690,'樓梯','outside')),FIX(B(off+1650,D0+915,310,690,'樓梯','outside')));
- o.push(FIX(B(off+430,D0+1515,1190,150,'六廳前凹槽（打卡牆備選）','outside')));
- o.push(B(off+780,D0+330,520,400,'進場隊伍整隊','queue'));
- o.push(B(off+1700,D0+300,800,70,'打卡牆','photo'));
- o.push(FIX(B(off+2265,D0+915,1010,600,'電梯口（賓客由此進入）','lift')));
- o.push(FIX(B(off-2265,D0+915,615,600,'休息室7','outside')),FIX(B(off-1650,D0+915,580,600,'休息室6','outside')),FIX(B(off-1070,D0+915,610,600,'休息室5','outside')));
- o.push(FIX(B(off+3700,D0+915,615,600,'休息室4','outside')));
- o.push(FIX(B(off-850,D0-15,300,30,'七廳門','door')),FIX(B(off-2200,D0-15,300,30,'八廳門','door')),FIX(B(off+3920,D0-15,300,30,'四廳門','door')));
- o.push(SG(off+3300,D0+940,'電梯口方向牌','內容：交接典禮會場 → 五廳（依實際入口改）\n提醒：一出電梯就要看到'));
- o.push(SG(off+2300,D0+560,'會場大地圖','內容：場地配置圖（報到、收費、貴賓、打卡位置）\n提醒：電梯口、五廳門口各放 1 個'));
- return o;
-}
-function base56(){
- const it=[];
- it.push(FIX(B(400,0,1281,492,'主舞台','stage')),FIX(B(960,492,160,2080,'星光大道（升降台）','stage')),B(960,2572,160,130,'可移動階梯','stage'));
- it.push(FIX(B(2379,0,732,246,'五廳小舞台','stage')),B(165,15,230,190,'控台・電腦','stage'));
- it.push(L(200,420,183,76,'禮品①感恩','gift'),L(300,225,76,183,'禮品②聘書','gift'),L(205,225,76,183,'禮品③全勤','gift'));
- it.push(B(1695,15,225,670,'頒獎排隊','queue'));
- const cols=[160,480,800,1280,1600,1920,2340,2660],rows=[870,1212,1554,1896,2238,2580,2922];let n=0;
- rows.forEach((y,yi)=>cols.forEach((x,xi)=>{
-  if(yi==0&&xi>=1&&xi<=4)return;
-  if(xi==7&&yi>=1){it.push(R(x,y,180,'備用','spare'));return}
-  n++;it.push(R(x,y,180,String(n),(yi==0&&xi>=6)?'band':'guest'));
- }));
- it.push(R(745,890,210,'主桌','main',12),R(1335,890,210,'主桌','main',12));
- it.push(B(2395,262,370,420,'樂器區','band'));
- ['①屯區','②潭雅神','③南・西北','④甲安埔・后豐','⑤大烏龍・海線'].forEach((l,i)=>it.push(L(3134,1480+i*300,76,183,l,'checkin')));
- it.push(L(2700,420,183,76,'收費','fee'),L(2900,420,183,76,'收費','fee'));
- [760,980,1200].forEach(y=>it.push(L(3134,y,76,183,'收費','fee')));
- it.push(L(2170,3300,183,76,'貴賓簽到','vip'),L(1800,3300,183,76,'榮譽理事長','vip'));
- it.push(L(80,3330,183,76,'老師1','art'),L(290,3330,183,76,'晾乾','art'),L(500,3330,183,76,'老師2','art'),L(780,3180,76,183,'發放','art'));
- it.push(FIX(B(0,-30,150,30,'上菜門','door')),FIX(B(1930,-30,150,30,'上菜門','door')),FIX(B(2080,-30,150,30,'上菜門','door')),FIX(B(3260,-30,150,30,'上菜門','door')));
- it.push(FIX(B(890,3435,300,30,'六廳門','door')),FIX(B(2595,3435,300,30,'五廳門','door')));
- it.push(SG(2880,3120,'門內指示牌','內容：← 貴賓　｜　會員報到請往前 ↑\n提醒：不要擋到門'));
- it.push(SG(2400,1300,'收費','內容：收費處（會費新台幣 1 萬元）\n提醒：放在報到後面看得到的地方'));
- it.push(SG(1900,3020,'貴賓簽到','內容：貴賓簽到・各界贈禮登記\n提醒：第 2 桌是榮譽理事長（胸花、肩帶）'));
- it.push(SG(1690,700,'頒獎排隊','內容：頒獎排隊　第 1 位在此（舞台右側）\n提醒：3 排、每排 11 人'));
- it.push(SG(60,2960,'書法揮毫','內容：書法揮毫・春聯\n提醒：春聯掛後牆'));
- it.push(SG(40,620,'非請勿入','內容：工作人員區　非請勿入\n提醒：禮品桌旁'),SG(2780,700,'非請勿入','內容：工作人員區　非請勿入\n提醒：收費區旁'));
- return {rooms:[{label:'六廳',x:0,y:0,w:2080,h:3450},{label:'五廳',x:2080,y:0,w:1330,h:3450}],items:it};
-}
-function make56(){const b=base56();b.items.unshift(...outside(0));b.items.push(AR(2680,3510,840,'up'),SG(2900,3500,'五廳門外','內容：↑ 報到請進五廳　｜　← 打卡拍照往旁邊\n提醒：門外 1 個'));return b
-}
-function FEE(){return {id:id(),t:'legend',x:740,y:3450+930,w:940,h:520,rot:0,label:'收費分組',zone:'fee',seats:0,nolink:1,fee:1,lines:['第一組　潭雅神・海線','第二組　南區・西北・甲安埔','第三組　后豐・屯區','第四組　大烏龍']}}
-function WC(){const D0=3450;return [Object.assign(FIX(B(-140,D0+560,640,140,'← 洗手間（八廳・九廳方向走到底）','toilet')),{wc:1}),Object.assign(AR(-140,D0+730,640,'left'),{wc:1,zone:'toilet'}),Object.assign(SG(540,D0+690,'洗手間方向','內容：← 洗手間（往八廳、九廳方向走到底）\n提醒：另一間在一廳旁（右邊），比較遠'),{wc:1})]}
-function base67(){
- const b=base56(),W=3410;
- b.items.forEach(o=>{const ww=o.t=='round'?0:o.w;o.x=o.t=='round'?W-o.x:W-o.x-ww;o.id=id();});
- b.items.forEach(o=>{if(o.label=='五廳小舞台')o.label='七廳小舞台';if(o.label=='五廳門')o.label='七廳門'});
- const r=b.items.filter(o=>o.t=='round'&&(o.zone=='guest'||o.zone=='band'));r.sort((p,q)=>Math.abs(p.y-q.y)>120?p.y-q.y:p.x-q.x).forEach((o,i)=>o.label=String(i+1));
- b.rooms=[{label:'七廳',x:0,y:0,w:1330,h:3450},{label:'六廳',x:1330,y:0,w:2080,h:3450}];
- b.items.unshift(...outside(1330).filter(o=>o.label!=='七廳門'&&o.label!=='五廳門'));
- b.items.push(FIX(B(1330+2595,3435,300,30,'五廳門','door')));
- // 12/18 看場地後的紀錄：報到、收費、簽到全部移到廳外
- const D0=3450,drop=new Set(['收費','貴賓簽到','門內指示牌','書法揮毫','打卡牆']);
- b.items=b.items.filter(o=>!['checkin','fee','vip','art'].includes(o.zone)&&!(drop.has(o.label)&&!o.lock));
- b.items.forEach(o=>{if(o.t=='sign'&&o.note)o.note=o.note.replace('五廳門口','七廳門口').replace('→ 五廳','→ 六廳')});
- // 書法區：七廳裡面靠門（1 位老師）
- b.items.push(L(1375,3325,183,76,'書法老師','art'),L(1580,3325,183,76,'晾乾','art'),L(1860,3325,183,76,'發放','art'));
- b.items.push(SG(1510,3150,'書法揮毫','內容：書法揮毫・春聯（1 位老師）\n提醒：在六廳裡面、六廳門左邊'));
- // 七廳門不開放
- b.items.forEach(o=>{if(o.label=='七廳門'){o.label='七廳門（不開放）';o.zone='other'}});
- // 走廊（靠牆）：禮品放置區、發放禮品＋照相背板（七廳門～六廳門之間）、榮譽理事長＋VIP（六廳門右邊）
- b.items.push(B(40,D0+35,440,235,'禮品放置區（禮品箱）','gift'));
- b.items.push(L(900,D0+40,183,76,'伴手禮區','gift'),L(1100,D0+40,183,76,'伴手禮區','gift'));
- b.items.push(B(1450,D0+20,600,60,'背板處（拍照）','photo'));
- b.items.push(L(2600,D0+40,183,76,'榮譽理事長','vip'),L(2820,D0+40,183,76,'貴賓報到','vip'));
- // 圓形大廳：報到區 U 字型，桌子貼邊（後面不用放禮品）
- b.items.forEach(o=>{if(o.label=='進場隊伍整隊'){o.x=2200;o.y=D0+420;o.w=500;o.h=300;o.label='進場隊伍整隊（臨時）'}});
- b.items.push(L(2835,D0+925,76,183,'1','checkin'),L(2835,D0+1135,76,183,'2','checkin'));
- ['3','4','5'].forEach((l,i)=>b.items.push(L(2207+i*228,D0+1375,183,76,l,'checkin')));
- b.items.push({id:id(),t:'legend',x:3050,y:D0+930,w:540,h:700,rot:0,label:'報到桌',zone:'checkin',seats:0,lines:['1　屯區','2　潭雅神','3　南區・西北','4　甲安埔・后豐','5　大烏龍・海線']});
- b.items.push(FEE());
- b.items.push(L(1790,D0+975,76,183,'收費','fee'),L(1790,D0+1185,76,183,'收費','fee'),L(1925,D0+1385,183,76,'收費','fee'));
- // 量身・領襯衫：圓形大廳左邊，貼走廊牆
- b.items.push(L(1000,D0+760,183,76,'量身','checkin'),L(1200,D0+760,183,76,'領襯衫','checkin'));
- // 動線：電梯口 → ①簽到 → ②繳費 → ③量身・領襯衫 → ④發放禮品 → ⑤照相 → ⑥進六廳
- const ST=(num,x,y,label,lp)=>({id:id(),t:'step',num,x,y,w:200,h:200,rot:0,label,lp,zone:'lift',seats:0});
- b.items.push(ST(1,2620,4480,'會員簽到','b'),ST(2,2050,4560,'會員收費','b'),ST(3,1300,4120,'量身・領襯衫','t'),ST(4,1000,3720,'伴手禮區','l'),ST(5,1750,3650,'背板拍照','b'),ST(6,2370,3600,'入場','b'));
- b.items.push({id:id(),t:'route',lock:1,x:0,y:0,w:0,h:0,rot:0,label:'',zone:'lift',seats:0,pts:[[4020,4385],[4020,4290],[3000,4290],1,2,[1950,4300],3,4,5,6,[2370,3330]]});
- b.items.push(SG(3110,D0+590,'報到動線','1 會員簽到（領背心＋上台提醒條）\n2 會員收費\n3 量身・領襯衫\n4 伴手禮區\n5 背板拍照\n6 從六廳門入場'));
- b.items.push(SG(2560,D0+180,'貴賓簽到','內容：榮譽理事長・貴賓報到\n榮譽理事長：在這桌佩戴胸花、肩帶\n提醒：在六廳門右邊，不要擋門'));
+// 新屆名單（合照、合唱用）
+const bd=P('第一副理事長|陳永豐;第二副理事長|陳俊嘉;常務理事|劉華宮 林釗宏 劉志能 賴泳龍;理事|楊素眞 李世傑 洪秀真 石懷政 林志銘 程有鎮 吳彥恆 王鴻基 嚴邦文 柯秉庠 洪粒凱 陳梅桂 郭璦玫 石鈶山 劉栢勇 陳勝堅 江佳釧 黃龍泉 秦緯球;候補理事|黃一祐');
+const sv=P('常務監事|楊岳卿;監事|施源霦 徐彬勝 劉宏洲 彭素菁 李明學 張柏浚;候補監事|郭家宏');
+const sc=P('秘書長|徐彬勝;副秘書長|石懷政 吳筱曦;財務長|柯麗珍;副財務長|陳純真;幹事|陳怡廷;兼任秘書|胡鑫琪;理事長助理|施宜君;第一副理事長助理|陳佳瑜');
+const cm=P('企業觀摩暨國際交流委員會主委|魏駿明;經營分享暨學識成長委員會主委|陳曉峯;永續經營發展委員會|張瑞成;世代傳承委員會主委|梁郁群;世代傳承委員會副主委|石佳鑫;休閒旅遊委員會主委|程有鎮;高爾夫球委員會主委|陳永豐;高爾夫球委員會總幹事|施源霦;薩克斯風委員會主委|孫志仲;資訊管理委員會主委|林筱倩;資訊管理委員會副主委|陳怡廷');
+const cv=P('總召集人|陳永豐;屯區召集人|嚴邦文;大烏龍區召集人|石鈶山;南區召集人|陳梅桂;南區副召集人|林宜萱;西北區召集人|楊昆南;后豐區召集人|張耿彰;潭雅神區召集人|楊素真;海線區召集人|陳隆志;甲安埔區召集人|李坤芳');
+const ad=P('稅務顧問|林鴻明;法律顧問|黃幼蘭');
+const uniq=a=>{const s=new Set;return a.filter(p=>{const k=N(p.n);if(s.has(k))return 0;s.add(k);return 1})};
+const photo=uniq([...P('榮譽理事長|'+honor),...bd,...sv,...sc,...cm,...cv]).map(p=>({n:p.n,r:'台上大合照'}));
+const choir=uniq([...bd,...sv,...sc,...cm,...cv,...ad]).map(p=>({n:p.n,r:'上台合唱'}));
 
- // 12/22 正式座位表：廳內全部照表重排
- const keep=new Set(['書法老師','晾乾','發放','頒獎排隊']);
- b.items=b.items.filter(o=>o.lock||o.y>=3450||keep.has(o.label)||o.t=='step'||o.t=='route');
- b.items.forEach(o=>{if(o.label=='星光大道（升降台）')o.h=3450-492;if(o.label=='頒獎排隊'&&o.t=='block'){o.y=230;o.h=460};if(o.t=='sign'&&o.note)o.note=o.note.replace('舞台左側','舞台右側')});
- b.items.push(B(1480,15,240,195,'控台（IBM 2張・4椅）','stage'));
- [[3052,100],[3140,100],[3052,295],[3140,295]].forEach(([x,y])=>b.items.push(L(x,y,76,183,'禮品桌','gift')));
- [[600,380],[790,380],[980,380],[600,480],[790,480],[980,480]].forEach(([x,y])=>b.items.push(L(x,y,183,76,'禮品桌','gift')));
- b.items.push(B(90,120,290,190,'控台','stage'));
- b.items.push(R(1934,1097,270,'主桌','main',12),R(2843,1097,270,'主桌\n10葷＋2素','main',12));
- const X6=[1480,1800,2120],X6r=[2630,2920,3210],Y=[1720,2076,2422,2758,3086];
- const T6=[['薩克斯風1','貴賓1','貴賓2'],['薩克斯風2','潭雅神3','素食'],['潭雅神1','潭雅神2','潭雅神4'],['屯區3','屯區4','潭雅神5'],['屯區5','屯區6','潭雅神6']];
- const T6r=[['夫人桌','議員立委\n工策會','海線'],['大烏龍1','南區1','西北'],['大烏龍2','南區2','海線西北\n南區'],['大烏龍3','南區3','甲安1'],['后豐1','后豐甲安','甲安2']];
- const zn=l=>/薩克斯風/.test(l)?'band':/貴賓|夫人|議員/.test(l)?'vip':'guest';
- T6.forEach((r,i)=>r.forEach((l,j)=>b.items.push(R(X6[j],Y[i],240,l,zn(l)))));
- T6r.forEach((r,i)=>r.forEach((l,j)=>b.items.push(R(X6r[j],Y[i],240,l,zn(l)))));
- const X7=[260,790,1080],Y7=[1342,1702,2066,2422,2758,3086];
- const T7=[['大里廠協','大甲大里\n服務中心\n經濟日報\n兆豐銀行','一銀'],['大里廠協\n半桌','警友會','消防局'],['獅子會','同心佈施','家扶\n理事長\n聯誼會\n兄弟會'],['橡塑膠','真宗慈善','瑞成\n百姓公'],['預備桌','屯區1','屯區2'],['預備桌','品茂同仁','品茂同仁']];
- T7.forEach((r,i)=>r.forEach((l,j)=>b.items.push(R(X7[j],Y7[i],240,l,l=='預備桌'?'spare':'guest',/半桌/.test(l)?5:10))));
- b.items.forEach(o=>{if(o.label=='七廳門（不開放）')o.label='七廳門（不開放・紅龍 2 支）'});
- {const m=b.items.find(o=>o.t=='sign'&&o.label=='會場大地圖'),e=b.items.find(o=>o.t=='sign'&&o.label=='電梯口方向牌');if(m&&e){e.x=m.x;e.y=m.y;b.items.splice(b.items.indexOf(m),1)}}
- // 洗手間：二樓平面圖，最近的在左邊（八廳、九廳方向走到底）；右邊一廳旁也有一間
- b.items.push(...WC());
- return b;
-}
-const LAYOUTS={'67':{name:'六七廳',make:base67,note:'報到動線：1 會員簽到 → 2 會員收費 → 3 量身・領襯衫 → 4 伴手禮區 → 5 背板拍照 → 6 從六廳門入場。七廳門不開放。按「報到區」看放大圖。'}};
-let cur='67',D,editing=false,sel=null,scale=1;
-const load=k=>{try{const s=JSON.parse(localStorage.getItem('venue22_'+k));if(s&&s.items){s.items.forEach(o=>o.id=id());if(!s.items.some(o=>o.wc))s.items.push(...WC());s.items.forEach(o=>{if(o.t=='legend'&&o.lines)o.lines=o.lines.filter(l=>!/^收費/.test(l))});if(!s.items.some(o=>o.fee))s.items.push(FEE());s.items.forEach(o=>{if(o.fee){o.lines=o.lines.filter(l=>!/桌位/.test(l));o.h=520}if(o.label=='歷屆理事長')o.label='榮譽理事長';if(o.t=='sign'&&o.note)o.note=o.note.replace('歷屆理事長・貴賓報到','榮譽理事長・貴賓報到');if(o.t=='sign'&&/榮譽理事長・貴賓報到/.test(o.note||'')&&!/胸花/.test(o.note))o.note='內容：榮譽理事長・貴賓報到\n榮譽理事長：在這桌佩戴胸花、肩帶\n提醒：在六廳門右邊，不要擋門'.replace('第 2 桌是歷屆理事長','第 2 桌是榮譽理事長')});return s}}catch(e){}return LAYOUTS[k].make()};
-const save=()=>{try{localStorage.setItem('venue22_'+cur,JSON.stringify(D));localStorage.setItem('venue_cur',cur)}catch(e){}};
-D=load(cur);
+const S=(n,t,ti,ds='',pp=[],sub=0,ord=0)=>({n,t,ti,ds,pp,sub,ord});
+const H=h=>({h});
+const Q1='17:45 起到舞台右側排隊',Q2='18:30 起到舞台右側排隊',Q3='大合照拍完，直接到舞台右側排隊',Q4='20:00 起到舞台右側排隊';
+const SQ=(n,t,ti,ds,pp,prep,sub=1)=>Object.assign(S(n,t,ti,ds,pp,sub,1),{prep});
+const F=[
+H('典禮流程（17:00 起）'),
+S('1','17:00','報到開始','請到六廳外的圓形大廳報到；要上台領獎的人，報到時會拿到領獎提醒條'),
+S('2','17:15–17:30','開場表演｜金手獎薩克斯風樂團','孫志仲主委（3 首）'),
+S('3','17:30','典禮開始'),
+S('4','17:30–17:40','理事長進場（星光大道）','17:15 前到外面圓形大廳排隊；依序：現任理事長、歷屆榮譽理事長、新任理事長暨夫人，進場後一起合照',P('現任理事長進場|張瑞成;歷屆榮譽理事長進場|'+honor+';新任理事長暨夫人進場|陳炎生')),
+S('5','17:40–17:42','貴賓介紹'),
+S('6','17:42–17:55','張瑞成理事長致詞','致詞完播放 2026 年活動回顧影片',P('致詞|張瑞成')),
+S('7','17:55','卸任理事長感恩敘獎','照順序頒，市長到了就暫停，沒頒到的改晚宴頒。頒獎人：張瑞成理事長'),
+SQ('','','(1) 臺中市工商發展投資策進會紀念品','',P('總幹事|陳學聖'),Q1),
+SQ('','','(2) 輔導理事長感謝紀念品（1 位）','',P('輔導理事長|郭元瑾'),Q1),
+SQ('','','(3) 榮譽理事長感謝紀念品（16 位）','',P('榮譽理事長|'+honor),Q1),
+SQ('','','(4) 第20屆理事感謝紀念品（25 位）','',P('第一副理事長|陳炎生;第二副理事長|陳永豐;常務理事|劉華宮 劉志能 林釗宏 賴泳龍;理事|楊素眞 李世傑 石懷政 林志銘 程有鎮 吳彥恆 洪秀真 王鴻基 嚴邦文 柯秉庠 洪粒凱 陳梅桂 郭璦玫 石鈶山 朱守昱 林忠裕 江佳釧 黃龍泉 林敏旭'),Q2),
+SQ('','','(5) 監事感謝紀念品（8 位）','',P('常務監事|陳俊嘉;監事|施源霦 徐彬勝 楊岳卿 王瑞良 劉宏洲 李明學 彭素菁'),Q2),
+SQ('','','(6) 顧問感謝紀念品（3 位）','',P('榮譽顧問|黃于珊;稅務顧問|林鴻明;法律顧問|黃幼蘭'),Q2),
+SQ('','','(7) 秘書處幹部感謝紀念品（7 位）','',P('秘書長|劉栢勇;副秘書長|石靖薇;財務長|張容語;幹事|陳怡廷;兼任秘書|胡鑫琪;理事長助理|魯麗莉;第一副理事長助理|施宜君'),Q2),
+SQ('','','(8) 各大活動委員會會務活動獎（7 位）','',P('企業觀摩暨國際交流委員會主委|陳俊嘉;經營分享暨學識成長委員會主委|洪粒凱;世代傳承委員會主委|林筱倩;世代傳承委員會副主委|郭家宏;休閒旅遊委員會主委|林忠裕;高爾夫球委員會總幹事|陳莊壽;薩克斯風委員會主委|孫志仲'),Q2),
+SQ('','','(9) 召集人幹部感謝紀念品（12 位）','',P('總召集人|陳炎生;屯區召集人|魏駿明;屯區副召集人|嚴邦文;大烏龍區召集人|石鈶山;南區召集人|莊忠益;西北區召集人|徐彬勝;后豐區召集人|周仁明;潭雅神區召集人|林萬晏;潭雅神區副召集人|林順芳;海線區召集人|葉婷阡;海線區副召集人|曾科棋;甲安埔區召集人|黃嘉祥'),Q2),
+S('8','18:15–18:18','新卸任理事長印信交接','視市長到場時間',P('卸任理事長|張瑞成;監交人|盧秀燕;上任理事長|陳炎生')),
+S('9','18:18–18:20','頒發理事長當選證書・披掛職務肩帶','頒發人：盧秀燕市長',P('受頒人（理事長）|陳炎生;頒發人|盧秀燕')),
+S('10','18:20–18:25','監交人 臺中市盧秀燕市長致詞','',P('致詞|盧秀燕')),
+S('11','18:25–18:30','新任理事長致詞','',P('致詞|陳炎生')),
+S('12','18:30–18:33','新、卸任理事長互贈紀念品','',P('卸任理事長|張瑞成;新任理事長|陳炎生')),
+S('13','18:33–18:38','致贈花束','致贈花束給卸任理事長、新任理事長；新卸任理事長兩位夫人互贈鮮花（花束 2 束，秘書準備）。致贈完共同合照，再請張瑞成理事長回座',P('卸任理事長（受贈花束）|張瑞成;新任理事長（受贈花束）|陳炎生')),
+S('14','18:38–18:48','台上大合照','榮譽理事長、主委幹部、理監事、各區召集人。拍完照，理事長指示先正式上菜',photo),
+S('15','18:48','餐敘開始（上菜）','大合照拍完，理事長指示先正式上菜'),
+S('16','18:50–19:12','頒發第21屆當選證書・幹部聘書','邊用餐邊頒。頒發人：陳炎生理事長'),
+SQ('','18:50','(1) 理事當選證書','',bd,Q3),
+SQ('','18:57','(2) 監事當選證書','',sv,Q3),
+SQ('','19:00','(3) 秘書處幹部聘書','',sc,Q3),
+SQ('','19:03','(4) 委員會幹部聘書','',cm,Q3),
+SQ('','19:06','(5) 召集人幹部聘書','',cv,Q3),
+SQ('','19:09','(6) 顧問聘書','',ad,Q3),
+S('17','19:12','禮成'),
+H('晚宴流程（19:12 起）'),
+S('1','19:14–19:30','金手獎薩克斯風演出'),
+S('2','19:30–19:38','晚宴貴賓致詞・何欣純市長當選人','若尚未到場，先進行下一項，到場後再請她致詞'),
+S('3','19:38–19:43','新當選廠商介紹'),
+S('4','19:43–19:50','愛心捐贈儀式','受贈單位：北台中家扶中心、瑞城百姓公慈善功德會、台灣省真宗慈善會、台中市同心佈施功德會',P('捐贈人（新任理事長）|陳炎生')),
+S('5','19:50–19:53','感謝陳淑薇書法老師'),
+S('6','19:53–19:58','各界致贈新任理事長紀念品','依預先給主持人的名單順序，臨時來的排最後',P('新任理事長（受贈）|陳炎生')),
+S('7','19:58–20:08','各界致贈卸任理事長紀念品','依預先給主持人的名單順序，臨時來的排最後',P('卸任理事長（受贈）|張瑞成')),
+SQ('','','(10) 月例會出席全勤獎（63 位）','每梯次上台約 20 位，分 3 梯（第 3 梯 23 位）',att,Q4,1),
+S('8','20:23–20:28','11、12 月份壽星慶生'),
+S('9','20:28–20:33','感謝今日交接典禮贊助廠商','敬請贊助廠商代表上台，由陳炎生理事長致贈感謝禮品'),
+S('10','20:33–20:39','大合唱〈你是我的兄弟〉','理事長帶領第21屆理事、主委、幹部合唱（待確認）',choir),
+S('11','20:39–20:45','大合唱〈姊姊妹妹站起來〉'),
+S('12','20:45','典禮圓滿')
+];
 
-const svg=document.getElementById('svg'),wrap=document.getElementById('wrap');
-let QQ='';document.getElementById('q').addEventListener('input',e=>{QQ=e.target.value.trim();draw();const n=QQ?D.items.filter(o=>o.t=='round'&&o.label.replace(/\n/g,'').includes(QQ)).length:0;document.getElementById('qn').textContent=QQ?(n?`找到 ${n} 桌`:'沒有找到'):''});
-const NS='http://www.w3.org/2000/svg';
-const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
-const esc=s=>String(s);
-let view='main';
-function bounds(all){if(view=='check'&&!all){return [-150,2990,5120,5160];const q=[];D.items.forEach(o=>{if(o.t=='step')q.push([o.x,o.y]);if(o.t=='route')o.pts.forEach(p=>typeof p!='number'&&q.push(p))});if(q.length){const xs=q.map(p=>p[0]),ys=q.map(p=>p[1]);return [Math.min(...xs)-650,Math.min(...ys)-250,Math.max(...xs)+350,Math.max(...ys)+500]}}if(view=='main'&&!all){let x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});return [-120,-120,x1+120,y1+260]}let x0=-60,y0=-80,x1=0,y1=0;D.rooms.forEach(r=>{x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h)});D.items.forEach(o=>{const [a,b,c,d]=box(o);x0=Math.min(x0,a-40);y0=Math.min(y0,b-40);x1=Math.max(x1,c+40);y1=Math.max(y1,d+40)});return [x0,y0,x1+60,y1+60]}
-function box(o){if(o.t=='route'){const P=o.pts.filter(p=>typeof p!='number'),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}if(o.t=='step')return [o.x-100,o.y-100,o.x+100,o.y+100];if(o.t=='round')return [o.x-o.w/2,o.y-o.w/2,o.x+o.w/2,o.y+o.w/2];const w=o.rot%180?o.h:o.w,h=o.rot%180?o.w:o.h;return [o.x,o.y,o.x+w,o.y+h]}
-function draw(){
- svg.innerHTML='';
- const [x0,y0,x1,y1]=bounds(),W=x1-x0,H=y1-y0;
- svg.setAttribute('viewBox',`${x0} ${y0} ${W} ${H}`);
- const pw=wrap.clientWidth*scale;svg.setAttribute('width',pw);svg.setAttribute('height',pw*H/W);
- const g=el('g',{},svg);
- D.rooms.forEach(r=>{el('rect',{x:r.x,y:r.y,width:r.w,height:r.h,fill:'#fbf6ec',stroke:'#7a6450','stroke-width':12},g);
-  const t=el('text',{x:r.x+r.w/2,y:r.y+r.h-60,'text-anchor':'middle','font-size':90,'font-weight':700,fill:'#d9c7a8'},g);t.textContent=r.label;
-  const d=el('text',{x:r.x+r.w/2,y:r.y+r.h+70,'text-anchor':'middle','font-size':48,fill:'#7a6450'},g);d.textContent=`${(r.w/100).toFixed(1)} × ${(r.h/100).toFixed(1)} m`;});
- const order=['block','door','long','round','legend','route','arrow','sign','step'];
- [...D.items].sort((a,b)=>order.indexOf(a.t)-order.indexOf(b.t)).forEach(o=>drawItem(o,g));
- stats();document.getElementById('vchk').hidden=!D.items.some(o=>o.t=='step');
-}
-function drawItem(o,g){
- const [col]=[Z[o.zone]?Z[o.zone][1]:'#999'],tc=TXT[o.zone]||'#3a2a1a',S=sel&&sel.id===o.id;
- const it=el('g',o.lock?{}:{'data-id':o.id,style:editing?'cursor:move':(o.t=='sign'?'cursor:pointer':'')},g);
- if(o.t=='route'){const SP={};D.items.forEach(q=>{if(q.t=='step')SP[q.num]=[q.x,q.y]});const P=o.pts.map(q=>typeof q=='number'?SP[q]:q).filter(Boolean),r=140;if(P.length<2)return;
-  let d=`M${P[0][0]},${P[0][1]}`;
-  for(let i=1;i<P.length-1;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],[cx,cy]=P[i+1],l1=Math.hypot(bx-ax,by-ay)||1,l2=Math.hypot(cx-bx,cy-by)||1,k1=Math.min(r,l1/2)/l1,k2=Math.min(r,l2/2)/l2;
-   d+=` L${bx-(bx-ax)*k1},${by-(by-ay)*k1} Q${bx},${by} ${bx+(cx-bx)*k2},${by+(cy-by)*k2}`}
-  d+=` L${P[P.length-1][0]},${P[P.length-1][1]}`;
-  el('path',{d,stroke:'#fff','stroke-width':46,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none',opacity:.75},it);
-  el('path',{d,stroke:'#2f6f73','stroke-width':22,'stroke-dasharray':'50 34','stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},it);
-  for(let i=0;i<P.length-1;i++){const [ax,ay]=P[i],[bx,by]=P[i+1],l=Math.hypot(bx-ax,by-ay);if(l<380)continue;const ux=(bx-ax)/l,uy=(by-ay)/l,x=(ax+bx)/2+ux*45,y=(ay+by)/2+uy*45,k=52;
-   el('path',{d:`M${x},${y} L${x-ux*k*1.3+uy*k},${y-uy*k*1.3-ux*k} L${x-ux*k*1.3-uy*k},${y-uy*k*1.3+ux*k} Z`,fill:'#2f6f73',stroke:'#fff','stroke-width':8},it)}
-  return}
- if(o.t=='legend'){el('rect',{x:o.x,y:o.y,width:o.w,height:o.h,rx:24,fill:'#fffdf8',stroke:S?'#c8371d':'#a8781f','stroke-width':S?14:8},it);
-  const h=el('text',{x:o.x+o.w/2,y:o.y+85,'text-anchor':'middle','font-size':70,'font-weight':800,fill:'#8c5a10'},it);h.textContent=o.label;
-  o.lines.forEach((l,i)=>{const t=el('text',{x:o.x+36,y:o.y+170+i*80,'font-size':60,'font-weight':700,fill:'#3a2a1a'},it);t.textContent=l});if(!o.nolink){const hn=el('text',{x:o.x+o.w/2,y:o.y+o.h-30,'text-anchor':'middle','font-size':38,'font-weight':700,fill:'#2f6f73'},it);hn.textContent='點這裡看各區範圍 ›';it.style.cursor='pointer'}return}
- if(o.t=='step'){const R0=100;el('circle',{cx:o.x,cy:o.y,r:R0,fill:'#2f6f73',stroke:S?'#c8371d':'#fff','stroke-width':S?18:12},it);
-  const n=el('text',{x:o.x,y:o.y+46,'text-anchor':'middle','font-size':130,'font-weight':800,fill:'#fff'},it);n.textContent=o.num;
-  const fs=74,pw=o.label.length*fs+70,ph=124,lp=o.lp||'b';
-  const cx=lp=='l'?o.x-R0-20-pw/2:lp=='r'?o.x+R0+20+pw/2:o.x, cy=lp=='t'?o.y-R0-20-ph/2:lp=='b'?o.y+R0+20+ph/2:o.y;
-  el('rect',{x:cx-pw/2,y:cy-ph/2,width:pw,height:ph,rx:62,fill:'#fff',stroke:'#2f6f73','stroke-width':9},it);
-  const t=el('text',{x:cx,y:cy+fs*0.36,'text-anchor':'middle','font-size':fs,'font-weight':800,fill:'#1f4f52'},it);t.textContent=o.label;return}
- if(o.t=='arrow'){const [a,b,c,d]=box(o),cx=(a+c)/2,cy=(b+d)/2,dir=o.dir||'up';el('rect',{x:a,y:b,width:c-a,height:d-b,fill:'transparent',stroke:S?'#c8371d':'none','stroke-width':10},it);
-  const P={up:[[cx,d],[cx,b],[1,0]],down:[[cx,b],[cx,d],[1,0]],left:[[c,cy],[a,cy],[0,1]],right:[[a,cy],[c,cy],[0,1]]}[dir],[s0,e0,[px,py]]=P,ux=Math.sign(e0[0]-s0[0]),uy=Math.sign(e0[1]-s0[1]);
-  el('path',{d:`M${s0[0]},${s0[1]} L${e0[0]-ux*90},${e0[1]-uy*90}`,stroke:col,'stroke-width':26,'stroke-dasharray':'60 45',fill:'none'},it);
-  el('path',{d:`M${e0[0]-ux*110+px*75},${e0[1]-uy*110+py*75} L${e0[0]},${e0[1]} L${e0[0]-ux*110-px*75},${e0[1]-uy*110-py*75} Z`,fill:col},it);return}
- if(o.t=='sign'){const S2=S;el('rect',{x:o.x,y:o.y,width:o.w,height:o.h,rx:24,fill:'#fff3c4',stroke:S2?'#c8371d':'#e07a00','stroke-width':S2?14:7},it);
-  el('circle',{cx:o.x+58,cy:o.y+o.h/2,r:34,fill:'#e07a00'},it);const ic=el('text',{x:o.x+58,y:o.y+o.h/2+16,'text-anchor':'middle','font-size':46,'font-weight':700,fill:'#fff'},it);ic.textContent='!';
-  const t=el('text',{x:o.x+105,y:o.y+o.h/2+17,'font-size':Math.min(50,(o.w-120)/Math.max(1,o.label.length)*1.1),'font-weight':700,fill:'#7a3e00'},it);t.textContent=o.label;return}
- if(o.t=='round'){
-  const rr=o.w/2;
-  if(0)for(let i=0;i<o.seats;i++){const a=i/o.seats*Math.PI*2-Math.PI/2;el('circle',{cx:o.x+Math.cos(a)*(rr+24),cy:o.y+Math.sin(a)*(rr+24),r:17,fill:'#fff',stroke:'#a89a88','stroke-width':4},it)}
-  if(o.deco){el('circle',{cx:o.x,cy:o.y,r:rr,fill:'none',stroke:'#cbbd9f','stroke-width':16},it);return}
-  const HIT=QQ&&o.label.replace(/\n/g,'').includes(QQ);if(QQ&&!HIT)it.setAttribute('opacity','.25');
-  if(HIT)el('circle',{cx:o.x,cy:o.y,r:rr+38,fill:'#ffe14d',stroke:'#e8202a','stroke-width':14},it);
-  el('circle',{cx:o.x,cy:o.y,r:rr,fill:col,stroke:S?'#c8371d':'#6b5a48','stroke-width':S?14:5},it);
-  const nd=o.label.match(/^(.{3,})(\d)$/),ls=o.label.includes('\n')?o.label.split('\n'):nd?[nd[1],nd[2]]:o.label.length>4?[o.label.slice(0,Math.ceil(o.label.length/2)),o.label.slice(Math.ceil(o.label.length/2))]:[o.label],mc=Math.max(...ls.map(x=>x.length)),fs=Math.min(72,(o.w*0.84)/mc,(o.w*0.8)/ls.length/1.12);
-  const t=el('text',{x:o.x,y:o.y+fs*0.36-(ls.length-1)*fs*0.56,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:tc},it);
-  ls.forEach((x,i)=>{const sp=el('tspan',{x:o.x,dy:i?fs*1.12:0},t);sp.textContent=x});
- }else{
-  const [a,b,c,d]=box(o),w=c-a,h=d-b;
-  const fill=(o.t=='block'&&o.zone!='lift')?col+'33':col;
-  el('rect',{x:a,y:b,width:w,height:h,rx:o.t=='door'?0:12,fill:o.zone=='door'?col:fill,stroke:S?'#c8371d':col,'stroke-width':S?14:(o.t=='block'?8:4),'stroke-dasharray':o.zone=='queue'?'30 18':''},it);
-  if(o.t=='long'&&o.seats>0){const n=o.seats,hor=w>=h;for(let i=0;i<n;i++){const f=(i+.5)/n;el('circle',{cx:hor?a+w*f:a-26,cy:hor?b-26:b+h*f,r:17,fill:'#fff',stroke:'#a89a88','stroke-width':4},it)}}
-  const big1=o.t=='long'&&/^\d$/.test(o.label);
-  const vert=!big1&&((h>w*1.6&&w<140)||(h>w*2.5)), fs=big1?Math.min(w,h)*0.95:Math.max(30,Math.min(60,(vert?w:h)*0.55,(vert?h:w)/Math.max(2,o.label.length)*1.05));
-  let lines=[o.label],f=fs;const along=vert?h:w;
-  if(o.t=='long'&&o.label.length>3&&along/o.label.length*1.05<46){const m=o.label.search(/[・（]/);if(m>0){lines=[o.label.slice(0,m),o.label.slice(m).replace(/^・/,'')];f=Math.max(38,Math.min(52,along/Math.max(...lines.map(x=>x.length))*1.05))}else f=Math.max(38,fs)}
-  const t=el('text',{x:a+w/2,y:b+h/2+f*0.35-(lines.length-1)*f*0.55,'text-anchor':'middle','font-size':f,'font-weight':700,fill:(o.t=='block'&&o.zone!='lift')?shade(col):tc},it);
-  if(vert){t.setAttribute('transform',`rotate(90 ${a+w/2} ${b+h/2})`)}
-  if(lines.length==1)t.textContent=o.label;else lines.forEach((x,i)=>{const sp=el('tspan',{x:a+w/2,dy:i?f*1.1:0},t);sp.textContent=x});
- }
-}
-const shade=c=>c;
-function signList(){const l=D.items.filter(o=>o.t=='sign');document.getElementById('signs').innerHTML=l.length?`<div class="sl"><h3>指示牌清單（${l.length}）</h3>${l.map(o=>{const ls=String(o.note||'').split('\n').map(x=>x.trim()).filter(Boolean);let c=[],t=[];ls.forEach(x=>{if(x.startsWith('提醒：'))t.push(x.slice(3));else c.push(x.replace(/^內容：/,''))});return `<div><b>${esc2(o.label)}</b><span>${esc2(c.join(c.length>2?' → ':'　'))}${t.length?`<i>${esc2(t.join('；'))}</i>`:''}</span></div>`}).join('')}</div>`:''}
-const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function stats(){
- const r=D.items.filter(o=>o.t=='round'&&o.zone!='outside'),c=z=>r.filter(o=>o.zone==z).length;
- const used=r.filter(o=>o.zone!='spare'),seats=used.reduce((s,o)=>s+(+o.seats||0),0);
- const lg=D.items.filter(o=>o.t=='long').length,sn=D.items.filter(o=>o.t=='sign').length;
- document.getElementById('stats').innerHTML=`圓桌共 <b>${r.length}</b> 張：主桌 <b>${c('main')}</b>、一般 <b>${c('guest')}</b>、樂團 <b>${c('band')}</b>、備用 <b>${c('spare')}</b>｜使用中 <b>${used.length}</b> 桌、約 <b>${seats}</b> 位｜長桌 <b>${lg}</b> 張｜指示牌 <b>${sn}</b> 個`;signList();
-}
-document.getElementById('legend').innerHTML=Object.entries(Z).map(([k,[n,c]])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');
-const zsel=document.getElementById('fZone');zsel.innerHTML=Object.entries(Z).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('');
-
-function tabs(){const t=document.getElementById('tabs');t.innerHTML=Object.entries(LAYOUTS).map(([k,v])=>`<button data-k="${k}" class="${k==cur?'on':''}">${v.name}</button>`).join('');
- const n=document.getElementById('note');n.hidden=!LAYOUTS[cur].note;n.textContent=LAYOUTS[cur].note||'';}
-document.getElementById('tabs').onclick=e=>{const k=e.target.dataset.k;if(!k||k==cur)return;cur=k;D=load(k);sel=null;save();tabs();form();draw()};
-
-// 編輯
-const ed=document.getElementById('ed');
-document.getElementById('edit').onclick=e=>{editing=!editing;e.target.classList.toggle('on',editing);e.target.textContent=editing?'結束編輯':'編輯';ed.classList.toggle('show',editing);svg.classList.toggle('editing',editing);if(!editing)sel=null;form();draw()};
-const pt=ev=>{const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
-let drag=null;
-const REG=[['后豐區','豐原、后里'],['甲安埔區','大甲、大安、外埔'],['海線區','清水、梧棲、沙鹿'],['大烏龍','龍井、大肚、烏日'],['南區','南區、南屯'],['西北區','西區、北區、西屯、北屯'],['潭雅神','潭子、大雅、神岡'],['屯區','東區、太平、大里、霧峰']];
-function showRegions(){dform.innerHTML=`<b style="font-size:20px;color:#7a3e00">金手獎各區範圍</b><img src="regions.jpg" alt="金手獎分區地圖" style="display:block;width:min(900px,86vw);margin:10px 0;border-radius:8px"><table style="font-size:17px;border-collapse:collapse;margin-bottom:10px">${REG.map(r=>`<tr><td style="padding:3px 12px 3px 0;font-weight:700;white-space:nowrap">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><button style="font:inherit;padding:6px 14px">關閉</button>`;dform.onsubmit=null;dlg.showModal()}
-document.getElementById('regBtn').onclick=showRegions;
-svg.addEventListener('click',ev=>{if(editing)return;const g=ev.target.closest('[data-id]');if(!g)return;const o=D.items.find(x=>x.id===g.dataset.id);if(o&&o.t=='legend'){if(!o.nolink)showRegions();return}if(!o||o.t!='sign')return;
- dform.innerHTML=`<b style="font-size:19px;color:#7a3e00">${esc2(o.label)}</b><p style="white-space:pre-wrap;font-size:17px;margin:10px 0">${esc2(o.note||'')}</p><button style="font:inherit;padding:6px 14px">關閉</button>`;dform.onsubmit=null;dlg.showModal()});
-svg.addEventListener('pointerdown',ev=>{
- if(!editing)return;
- const g=ev.target.closest('[data-id]');
- if(!g){sel=null;form();draw();return}
- sel=D.items.find(o=>o.id===g.dataset.id);const p=pt(ev);
- drag={dx:p.x-sel.x,dy:p.y-sel.y,moved:false};svg.setPointerCapture(ev.pointerId);form();draw();ev.preventDefault();
+const API='https://script.google.com/macros/s/AKfycbybG5-z0mf7LYHUXNruA1S1RQp3xMECVfN5ugjVkGoZAWl4mOOnIFq8bQ9qcvc7zBXb/exec';const PW0='12345';
+let cur='',pt='',seg=0,gk=0,ph=0;
+const items=F.map((x,i)=>{
+ x.i=i; if(x.h){cur=x.h.replace(/（.*/,'');return x}
+ x.part=cur; if(!x.sub)pt=x.t; x.tt=x.t||pt||'時間未定';
+ x.lab=x.n?`第 ${x.n} 項`:'';
+ if(!x.sub){seg=x.ti=='卸任理事長感恩敘獎'?1:0;if(seg)x.seg=1;if(/各界致贈卸任/.test(x.ti))x.love=1;
+  // 階段：0=感恩敘獎前 1、2=市長到場後 3=感恩敘獎（續）之後
+  x.ph=ph; if(seg)ph=1; if(/致贈花束/.test(x.ti))ph=2; if(x.love)ph=3}
+ else if(seg){x.g='g'+(++gk);x.gs=1}
+ else if(x.pp===att)x.att=1;
+ return x;
 });
-svg.addEventListener('pointermove',ev=>{if(!drag||!sel)return;const p=pt(ev);sel.x=Math.round((p.x-drag.dx)/10)*10;sel.y=Math.round((p.y-drag.dy)/10)*10;drag.moved=true;draw()});
-const end=()=>{if(drag&&drag.moved)save();drag=null};
-svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
-
-const f={label:fLabel,zone:fZone,seats:fSeats,w:fW,h:fH};
-function form(){
- const s=document.getElementById('sel');s.classList.toggle('show',!!sel);document.getElementById('hint').style.display=sel?'none':'flex';
- if(!sel)return;
- fLabel.value=sel.label;fZone.value=sel.zone;fSeats.value=sel.seats;fW.value=sel.w;fH.value=sel.h;
- fNote.value=sel.note||'';const isS=sel.t=='sign',isA=sel.t=='arrow';document.getElementById('rNote').style.display=isS?'flex':'none';document.getElementById('rSeats').style.display=(isS)?'none':'flex';fSeats.style.display=(sel.t=='round'||sel.t=='long')?'':'none';
- const rd=sel.t=='round';fH.hidden=rd;document.getElementById('lSize').textContent=rd?'直徑 cm':'寬 × 長 cm';
- document.getElementById('rot').hidden=rd||isS;if(isA)document.getElementById('rot').hidden=false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chips=(arr,k0,meK)=>`<div class="names">${arr.map((p,j)=>`<span${N(p.n)===meK?' class="me"':''}><i>${k0+j+1}</i>${esc(p.n)}</span>`).join('')}</div>`;
+const tm=s=>{const [h,m]=s.split(':').map(Number);return h*60+m},fm=v=>{v=Math.round(v);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0')};
+const shiftT=(t,a,b)=>t?t.replace(/(\d{1,2}:\d\d)(–(\d{1,2}:\d\d))?/,(all,x,y,z)=>fm(tm(x)+a)+(z?'–'+fm(tm(z)+b):'')):t;
+// 感恩敘獎全部約 33 分鐘（原本 10＋23），依人數平均分給每一項
+const G=items.filter(x=>x.g),NG=G.reduce((a,x)=>a+x.pp.length,0);G.forEach(x=>x.dur=33*x.pp.length/NG);
+const PLAN=tm('18:15'),gnum=x=>x.ti.match(/^\(\d+\)/)[0];
+let ST={s:{},v:0},admin=false,sync='';
+function calc(){
+ const arr=ST.s.arrive?tm(ST.s.arrive):null,T=arr??PLAN,d=T-PLAN;
+ const left=G.filter(x=>ST.s[x.g]!='done'),rem=arr!=null?Math.max(35-(T-tm('17:55')),5):15;
+ const sh={0:0,1:d,2:d,3:d+rem-15},love=items.find(x=>x.love),le=tm(love.t.split('–')[1])+sh[2];
+ return {arr,T,sh,rem,left,M:{a:le,b:le+rem,prep:fm(tm(love.t.split('–')[0])+sh[2])}};
 }
-fLabel.oninput=()=>{sel.label=fLabel.value;save();draw()};
-fNote.oninput=()=>{sel.note=fNote.value;save();signList()};
-fZone.onchange=()=>{sel.zone=fZone.value;save();draw()};
-fSeats.oninput=()=>{sel.seats=Math.max(0,Math.min(20,+fSeats.value||0));save();draw()};
-fW.oninput=()=>{const v=+fW.value;if(v>=30){sel.w=v;if(sel.t=='round')sel.h=v;save();draw()}};
-fH.oninput=()=>{const v=+fH.value;if(v>=20){sel.h=v;save();draw()}};
-document.getElementById('rot').onclick=()=>{if(sel.t=='arrow'){const n={up:'right',right:'down',down:'left',left:'up'}[sel.dir||'up'];const v=(n=='up'||n=='down');const L=Math.max(sel.w,sel.h);sel.dir=n;sel.w=v?120:L;sel.h=v?L:120}else sel.rot=(sel.rot+90)%180;save();draw()};
-document.getElementById('del').onclick=()=>{D.items=D.items.filter(o=>o!==sel);sel=null;save();form();draw()};
-document.getElementById('dup').onclick=()=>{const c={...sel,id:id(),x:sel.x+(sel.t=='round'?sel.w+60:40),y:sel.y+(sel.t=='round'?0:40)};D.items.push(c);sel=c;save();form();draw()};
-document.getElementById('done').onclick=()=>{sel=null;form();draw()};
-function center(){const r=wrap.getBoundingClientRect();return pt({clientX:r.left+r.width/2,clientY:r.top+Math.min(r.height,svg.getBoundingClientRect().height)/2})}
-document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
- const c=center(),t=b.dataset.add;let o;
- if(t=='round')o=R(Math.round(c.x/10)*10,Math.round(c.y/10)*10,180,'新','guest');
- else if(t=='long')o=L(Math.round(c.x/10)*10,Math.round(c.y/10)*10,183,76,'長桌','other');
- else if(t=='sign')o=SG(Math.round(c.x/10)*10,Math.round(c.y/10)*10,'新指示牌','內容：\n提醒：');
- else if(t=='arrow')o=AR(Math.round(c.x/10)*10,Math.round(c.y/10)*10,500,'up');
- else o=B(Math.round(c.x/10)*10,Math.round(c.y/10)*10,300,200,'區塊','other');
- D.items.push(o);sel=o;save();form();draw();
-});
-document.getElementById('renum').onclick=()=>{
- const r=D.items.filter(o=>o.t=='round'&&(o.zone=='guest'||o.zone=='band')&&/^\d+$/.test(o.label));
- r.sort((a,b)=>Math.abs(a.y-b.y)>120?a.y-b.y:a.x-b.x).forEach((o,i)=>o.label=String(i+1));save();draw();
- alert(`已依「由前到後、由左到右」重新編號：1～${r.length} 號（主桌、備用桌不編號）`);
-};
-const dlg=document.getElementById('dlg'),dform=document.getElementById('dform');
-document.getElementById('room').onclick=()=>{
- dform.innerHTML='<b>廳的尺寸（cm）</b>'+D.rooms.map((r,i)=>`<div style="margin-top:8px">${r.label}<br>寬 <input type="number" data-i="${i}" data-k="w" value="${r.w}" style="width:90px;display:inline"> 長 <input type="number" data-i="${i}" data-k="h" value="${r.h}" style="width:90px;display:inline"><br>名稱 <input data-i="${i}" data-k="label" value="${r.label}"></div>`).join('')+'<button style="font:inherit;padding:6px 14px;margin-top:6px">確定</button>';
- dform.onsubmit=roomSubmit;dlg.showModal();
-};
-const roomSubmit=()=>{dform.querySelectorAll('input').forEach(i=>{const r=D.rooms[i.dataset.i];r[i.dataset.k]=i.dataset.k=='label'?i.value:+i.value||r[i.dataset.k]});
- let x=0;D.rooms.forEach(r=>{r.x=x;x+=r.w});save();draw()};
+let C;
+function render(){
+ C=calc();const {arr,T,sh,left,M}=C,moved=arr!=null?left:[];
+ let par=null;
+ items.forEach(x=>{if(x.h)return;if(!x.sub)par=x;const v=sh[par.ph];x.T=shiftT(x.t,v,v);x.P=x.prep?shiftT(x.prep,v,v):'';
+  if(x.seg)x.T=arr!=null?`17:55–${fm(T)}`:'17:55 起';
+  if(x.g){const k=G.indexOf(x),st=ST.s[x.g];
+   if(st=='done'){x.T='';x.tt='已頒完';x.P=''}
+   else if(arr!=null){x.tt=fm(M.a)+'–'+fm(M.b);x.P=`約 ${fm(M.a-10)} 到舞台右側排隊（晚宴各界致贈時）`}
+   else{x.tt='17:55 開始';x.P=k==0?'17:45 請到舞台右側排隊':`第 ${gnum(G[k-1])} 項上台時，請到舞台右側排隊`}}
+  else x.tt=x.T||(par.T)||'時間未定';
+  if(x.att){x.T=fm(M.a)+'–'+fm(M.b);x.tt=x.T;x.P=`約 ${fm(M.a-10)} 到舞台右側排隊（感恩敘獎（續）的最後一項）`}});
+ const end=items.find(x=>x.ti=='禮成');document.getElementById('endT').textContent=end.T;
+ const ppl=x=>x.pp.length>3?`<details class="ppl"><summary>名單（${x.pp.length} 位）</summary>${x.pp.map(p=>esc(p.n)).join('、')}</details>`:x.pp.length?`<div class="ds">${x.pp.map(p=>esc(p.r)+'：'+esc(p.n)).join('　')}</div>`:'';
+ const btn=x=>admin&&x.g?`<div class="ab">${ST.s[x.g]=='done'?`<button data-g="${x.g}" data-op="">取消已頒完</button>`:`<button data-g="${x.g}" data-op="done">已頒完</button>`}</div>`:'';
+ const row=(x,id=1)=>`<div class="it${x.sub?' sub':''}${ST.s[x.g]=='done'?' dn':''}"${id?` id="s${x.i}"`:''}><div class="tm">${esc(x.sub?(x.t?x.T:''):x.T||'')}</div><div class="nm">${x.n?esc(x.n)+'. ':(x.sub?'・':'')}${esc(x.ti)}${x.seg?' <span class="mov">時間會變動</span>':''}${ST.s[x.g]=='done'?' <span class="ok">✓ 已頒完</span>':''}</div>${x.ds?`<div class="ds">${esc(x.ds)}</div>`:''}${ppl(x)}${btn(x)}</div>`;
+ let h='';
+ items.forEach(x=>{
+  if(x.h){h+=`<h2>${x.h.replace('19:12',end.T)}</h2>`;return}
+  if(x.att)return;
+  const rng=L=>{const runs=[];L.map(m=>+gnum(m).slice(1,-1)).forEach(n=>{const r=runs[runs.length-1];if(r&&r[1]==n-1)r[1]=n;else runs.push([n,n])});return runs.map(r=>r[0]==r[1]?`(${r[0]})`:r[1]==r[0]+1?`(${r[0]})(${r[1]})`:`(${r[0]})～(${r[1]})`).join('、')};
+  if(x.g&&moved.includes(x)){if(x!==moved[0])return;h+=`<div class="it sub gone"><div class="tm"></div><div class="nm">・${rng(moved)}　→ 改到晚宴頒</div></div>`;return}
+  if(x.g&&!admin&&ST.s[x.g]=='done'){const dn=G.filter(g=>ST.s[g.g]=='done');if(x!==dn[0])return;h+=`<div class="it sub dn"><div class="tm"></div><div class="nm">・${rng(dn)}　<span class="ok">✓ 已頒完</span></div></div>`;return}
+  h+=row(x);
+  if(x.love){const A=items.find(q=>q.att);h+=`<div class="make"><div class="it"><div class="tm">${fm(M.a)}–${fm(M.b)}</div><div class="nm">★ 感恩敘獎（續）</div><div class="ds">${moved.length?'上半場還沒頒到的，接著頒；最後頒全勤獎':(arr!=null?'上半場已全部頒完，直接頒全勤獎':'上半場還沒頒到的，接著頒；最後頒全勤獎')}</div></div>${moved.map(x=>row(x)).join('')}${row(A)}</div>`}
+ });
+ document.getElementById('list').innerHTML=h;
+ const SN={'報到開始':'報到','開場表演｜金手獎薩克斯風樂團':'開場表演','理事長進場（星光大道）':'典禮開始・進場','新卸任理事長印信交接':'印信交接','頒發理事長當選證書・披掛職務肩帶':'第21屆理事長當選證書・披肩帶','監交人 臺中市盧秀燕市長致詞':'盧秀燕市長致詞','頒發第21屆當選證書・幹部聘書':'第21屆當選證書・幹部聘書','晚宴開場・市長當選人何欣純致詞':'晚宴開場・何欣純致詞','感謝今日交接典禮贊助廠商':'感謝贊助廠商','11、12 月份壽星慶生':'11、12 月壽星慶生','世代傳承活力表演・薩克斯風表演':'世代傳承表演','典禮圓滿':'圓滿','各界致贈新任理事長紀念品':'各界致贈新任理事長禮','各界致贈卸任理事長紀念品':'各界致贈卸任理事長禮','新、卸任理事長互贈紀念品':'新卸任理事長互贈禮'};
+ const K=['理事長進場（星光大道）','新卸任理事長印信交接','餐敘開始（上菜）','禮成','典禮圓滿'],st0=t=>((t||'').match(/\d{1,2}:\d\d/)||[''])[0];
+ let col=0;const cols=['',''];
+ items.forEach(x=>{if(x.h){if(/晚宴/.test(x.h))col=1;return}if(x.sub||x.ti=='典禮開始')return;
+  const nm=/全勤/.test(x.ti)?'月例會出席全勤獎':(SN[x.ti]||x.ti);
+  if(x.seg){const allDone=G.every(g=>ST.s[g.g]=='done');cols[0]+=`<div class="bx" id="ovA"><div class="r" style="border:0;padding:0"><b>${st0(x.T)}</b><span>卸任理事長感恩敘獎<small>${arr!=null?`市長 ${fm(T)} 到場，暫停`:allDone?'已全部頒完':'(1)～(9) 照順序頒・時間會變動'}</small></span></div></div>`;return}
+  let tt=st0(x.T);if(/印信交接/.test(x.ti)&&arr==null)tt='市長到';
+  if(/頒發第21屆當選證書/.test(x.ti)){cols[col]+=`<div class="bx b"><div class="r" style="border:0;padding:0"><b>${tt}</b><span><b style="color:inherit;width:auto">${esc(nm)}</b><small>理事、監事、秘書處、委員會、召集人、顧問</small></span></div></div>`;return}
+  cols[col]+=`<div class="r${K.includes(x.ti)?' k':''}"><b>${tt}</b><span>${esc(nm)}</span></div>`;
+  if(x.love)cols[1]+=`<div class="bx d" id="ovB"><div class="r" style="border:0;padding:0"><b>${fm(M.a)}</b><span>感恩敘獎（續）<small>${moved.length?moved.map(gnum).join(' ')+'＋全勤獎':arr!=null?'全勤獎':'典禮沒頒到的＋全勤獎'}</small></span></div></div>`;
+ });
+ document.getElementById('ov').innerHTML=`<p class="live">● 即時更新　${arr!=null?`市長 ${fm(T)} 已到場`:'時間以市長 18:15 到場估算'}</p><div class="cols"><div><h3>典禮</h3>${cols[0]}</div><div><h3>晚宴</h3>${cols[1]}</div><svg></svg></div>`;
+ drawArrow();
+ document.getElementById('admBar').hidden=!admin;{const ab=document.getElementById('admArrive');ab.textContent=arr!=null?`市長 ${fm(T)} 已到場（按這裡可取消）`:'市長到場';ab.classList.toggle('on',arr!=null);ab.dataset.arrive=arr!=null?'':'1'}
+ document.getElementById('admSync').textContent=sync;
+}
 
-// 縮放
-function zoom(f){const cx=(wrap.scrollLeft+wrap.clientWidth/2)/svg.clientWidth,cy=(wrap.scrollTop+wrap.clientHeight/2)/Math.max(1,svg.clientHeight);
- scale=Math.min(5,Math.max(1,scale*f));draw();wrap.scrollLeft=cx*svg.clientWidth-wrap.clientWidth/2;wrap.scrollTop=cy*svg.clientHeight-wrap.clientHeight/2}
-document.getElementById('zin').onclick=()=>zoom(1.4);
-document.getElementById('zout').onclick=()=>zoom(1/1.4);
-const setView=v=>{view=v;scale=1;document.getElementById('vmain').classList.toggle('on',v=='main');document.getElementById('vall').classList.toggle('on',v=='all');document.getElementById('vchk').classList.toggle('on',v=='check');draw();wrap.scrollTo(0,0)};
-document.getElementById('vmain').onclick=()=>setView('main');
-document.getElementById('vall').onclick=()=>setView('all');document.getElementById('vchk').onclick=()=>setView('check');
-addEventListener('resize',()=>draw());
-
-// 檔案
-const dl=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-document.getElementById('exp').onclick=()=>dl(new Blob([JSON.stringify({layout:cur,...D},null,1)],{type:'application/json'}),`場地圖-${LAYOUTS[cur].name}.json`);
-document.getElementById('imp').onclick=()=>document.getElementById('file').click();
-document.getElementById('file').onchange=e=>{const fl=e.target.files[0];if(!fl)return;fl.text().then(t=>{try{const d=JSON.parse(t);if(d.layout&&LAYOUTS[d.layout])cur=d.layout;d.items.forEach(o=>o.id=id());D={rooms:d.rooms,items:d.items};sel=null;save();tabs();form();draw()}catch(err){alert('檔案格式不對')}});e.target.value=''};
-document.getElementById('reset').onclick=()=>{if(confirm(`把「${LAYOUTS[cur].name}」還原成預設規劃？您改過的內容會不見。`)){D=LAYOUTS[cur].make();sel=null;save();form();draw()}};
-document.getElementById('png').onclick=()=>{
- const s=sel;sel=null;draw();
- const pv=view;view='all';draw();const c=svg.cloneNode(true),[x0,y0,x1,y1]=[-150,2990,5120,5160],W=3600,H=Math.round(W*(y1-y0)/(x1-x0));
- c.setAttribute('viewBox',`${x0} ${y0} ${x1-x0} ${y1-y0}`);c.setAttribute('width',W);c.setAttribute('height',H);c.querySelectorAll('text').forEach(t=>t.setAttribute('font-family','Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif'));
- const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle='#efe4d0';x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);cv.toBlob(b=>dl(b,`場地圖-${LAYOUTS[cur].name}.png`))};
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c));
- view=pv;sel=s;draw();
-};
-tabs();form();draw();
+function drawArrow(){const o=document.getElementById('ov');if(o.hidden)return;const c=o.querySelector('.cols'),A=document.getElementById('ovA'),B=document.getElementById('ovB'),sv=o.querySelector('svg');if(!A||!B){sv.innerHTML='';return}
+ const C=c.getBoundingClientRect(),a=A.getBoundingClientRect(),b=B.getBoundingClientRect(),x1=a.right-C.left,y1=a.top+a.height/2-C.top,x2=b.left-C.left-1,y2=b.top+b.height/2-C.top,mx=(x1+x2)/2;
+ sv.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#d85a30"/></marker></defs><path d="M${x1},${y1} C${mx+12},${y1} ${mx-12},${y2} ${x2},${y2}" fill="none" stroke="#d85a30" stroke-width="3.5" stroke-dasharray="7 4" marker-end="url(#ah)"/>`}
+document.getElementById('ovBtn').onclick=()=>{const o=document.getElementById('ov'),b=document.getElementById('ovBtn');o.hidden=!o.hidden;b.textContent=o.hidden?'看流程總表':'收起流程總表';drawArrow()};
+addEventListener('resize',drawArrow);
+const R=document.getElementById('res'),Q=document.getElementById('q');
+function run(){
+ const q=N(Q.value);
+ document.querySelectorAll('.it.on').forEach(e=>e.classList.remove('on'));
+ if(q.length<2){R.innerHTML=q?'<p class="msg">請輸入兩個字以上。</p>':'';return}
+ const hits=[];
+ items.forEach(x=>{if(!x.pp)return;x.pp.forEach((p,k)=>{if(N(p.n).includes(q)||(p.co&&N(p.co).includes(q)))hits.push({x,p,k})})});
+ if(!hits.length){R.innerHTML=`<p class="msg">流程名單中找不到「${esc(Q.value.trim())}」。<br>可試試只輸入名字中的兩個字，或洽詢秘書處。</p>`;return}
+ const by={};hits.forEach(h=>{(by[N(h.p.n)]=by[N(h.p.n)]||[]).push(h)});
+ const many=Object.keys(by).length>1;
+ R.innerHTML=Object.entries(by).map(([key,hs])=>{
+  const name=hs[0].p.n.replace(/眞/g,'真'), nOrd=hs.filter(h=>h.x.ord).length;
+  return `<div class="who"><b>${esc(name)}</b><span>共 ${hs.length} 段上台</span></div>`
+  +(nOrd?`<div class="tip">頒獎請<b>提前到舞台右側</b>排隊，點下方項目看位置。${hs.some(h=>h.x.g)?'<br><span class="mov">時間會變動</span> 市長到了就暫停，沒領到的改晚宴頒。':''}</div>`:'')
+  +hs.map(({x,p,k},j)=>{
+   const isAtt=x.pp===att, b=isAtt?p.b:0, st=ST.s[x.g];
+   const list=isAtt?(b==2?att.slice(40):att.slice(b*20,b*20+20)):x.pp, k0=isAtt?b*20:0;
+   const qi=isAtt?k-b*20:k, pos=st=='done'?'已頒完':x.ord?`第 ${qi+1} 位`:'';
+   const ex=isAtt?`第 ${b+1} 梯次（${b*20+1}–${b==2?att.length:b*20+20} 號）・本梯第 ${qi+1} 位`:x.ord?`本項共 ${x.pp.length} 位，您是第 ${k+1} 位上台`:(x.ds||'');
+   const mvd=x.g&&st!='done'&&C.arr!=null?`<div class="qq" style="background:#fbe0d6"><b>改到晚宴「各界致贈」之後頒</b></div>`:'';
+   const ql=x.ord&&st!='done'?`<div class="qq">${x.P}：<b>第 ${Math.floor(qi/11)+1} 排・第 ${qi%11+1} 位</b><br><small>舞台右側排 3 排、每排 11 人，第 1 位最靠右邊樓梯</small></div>`:'';
+   const showList=x.ord||(x.pp.length>1&&x.pp.length<=20);
+   return `<details class="hit"${!many&&hs.length===1?' open':''}><summary><span class="t">${esc(x.tt)}</span><span class="ti">${x.g&&st!='done'?'<span class="mov">時間會變動</span><br>':''}${esc(x.ti)}</span><span class="n">${pos}</span></summary><div class="d"><div class="ro">${esc(p.r)}</div>${mvd}${ql}<div class="ex">${x.g&&st!='done'&&C.arr!=null?'晚宴・愛心捐贈之後':x.part+(x.lab?'・'+x.lab:'')}　${esc(ex)}</div>${showList?chips(list,k0,key):''}</div></details>`}).join('');
+ }).join('');
+ hits.forEach(h=>{const e=document.getElementById('s'+h.x.i);e&&e.classList.add('on')});
+}
+// 同步：大家共用的狀態
+const now=()=>new Date().toTimeString().slice(0,8);
+function apply(d){if(d&&d.s&&d.v!==ST.v){ST={s:d.s,v:d.v};render();run()}}
+async function pull(){if(!API)return;try{const r=await fetch(API+'?t='+Date.now());apply(await r.json());sync='已同步 '+now()}catch(e){sync='連線失敗，稍後自動重試'}if(admin)document.getElementById('admSync').textContent=sync}
+async function push(body){
+ if(!API){sync='（測試：只改了這支手機）';ST.v=Date.now();render();run();return}
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pw:localStorage.getItem('adm_pw'),...body})});const d=await r.json();
+  if(d.error){alert('密碼錯誤，請重新登入');setAdmin(false);return}ST={s:d.s,v:d.v};sync='已存好 '+now();render();run()}catch(e){alert('沒有存成功，請檢查網路後再按一次');pull()}}
+function setAdmin(on){admin=on;if(!on)localStorage.removeItem('adm_pw');document.getElementById('admBtn').textContent=on?'離開管理':'管理';render();if(on){document.getElementById('flow').open=true;document.getElementById('admBar').scrollIntoView({behavior:'smooth'})}}
+document.getElementById('admBtn').onclick=async()=>{
+ if(admin)return setAdmin(false);
+ const pw=prompt('輸入管理密碼');if(pw==null)return;
+ if(API){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pw,ping:1})});const d=await r.json();if(d.error)return alert('密碼不對');apply(d)}catch(e){return alert('連不上管理後台，請檢查網路')}}
+ else if(pw!==PW0)return alert('密碼不對');
+ localStorage.setItem('adm_pw',pw);setAdmin(true)};
+let busy=Promise.resolve();
+const send=(key,op)=>{if(op)ST.s[key]=op;else delete ST.s[key];render();run();sync='儲存中…';document.getElementById('admSync').textContent=sync;busy=busy.then(()=>push({key,op}))};
+const onClick=e=>{
+ const a=e.target.closest('button[data-arrive]');
+ if(a){if(a.dataset.arrive){const t=prompt('市長到場時間（可修改）',new Date().toTimeString().slice(0,5));if(!t)return;if(!/^\d{1,2}:\d\d$/.test(t.trim()))return alert('時間格式請像 18:12');send('arrive',t.trim())}else if(confirm('取消市長到場？')) send('arrive','');return}
+ const b=e.target.closest('button[data-g]');if(b)send(b.dataset.g,b.dataset.op)};document.getElementById('list').addEventListener('click',onClick);document.getElementById('admArrive').addEventListener('click',onClick);
+document.getElementById('admReset').onclick=()=>{if(confirm('把所有「已頒完」「拉到晚宴」都清掉，回到原本流程？')){ST.s={};render();run();push({reset:1})}};
+if(localStorage.getItem('adm_pw'))admin=true,document.getElementById('admBtn').textContent='離開管理',document.getElementById('flow').open=true;
+window.__slips=()=>{const by={};items.forEach(x=>{if(!x.pp)return;x.pp.forEach((p,k)=>{const key=N(p.n);(by[key]=by[key]||{n:p.n.replace(/眞/g,'真'),r:new Set,e:[]});
+ const isAtt=x.pp===att,b=isAtt?p.b:0,qi=isAtt?k-b*20:k;
+ by[key].e.push({ti:x.ti.replace(/（\d+ 位）/,''),t:x.g?'':(x.T||x.tt),g:!!x.g,pos:x.ord?`第 ${Math.floor(qi/11)+1} 排 第 ${qi%11+1} 位`:'',bat:isAtt?`第 ${b+1} 梯`:'',prep:x.ord?x.P:'',role:p.r,i:x.i,no:x.ord?qi+1:0,prev:x.ord&&qi>0?(isAtt?att[b*20+qi-1].n:x.pp[k-1].n):'',prev2:x.ord&&qi>1?(isAtt?att[b*20+qi-2].n:x.pp[k-2].n):''})})});
+ return Object.values(by).map(o=>({n:o.n,e:o.e.sort((a,b)=>a.i-b.i)}))};
+render();pull();setInterval(pull,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();run();Q.blur()});
+Q.addEventListener('input',run);
 }
 </script>
 </body>
